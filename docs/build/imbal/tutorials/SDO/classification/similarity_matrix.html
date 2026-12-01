@@ -41,8 +41,6 @@
     <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'imbal/tutorials/SDO/classification/similarity_matrix';</script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
@@ -346,9 +344,9 @@
 <p>This tutorial will explain how to use the <code class="docutils literal notranslate"><span class="pre">plot_similarity_matrix</span></code> function within <code class="docutils literal notranslate"><span class="pre">imbal</span></code>, extending
 the code from the <a class="reference internal" href="balanced_fit.html"><span class="std std-doc">Balanced Fit</span></a> tutorial.</p>
 <p>All the source code in the tutorial can be found at <code class="docutils literal notranslate"><span class="pre">imbal/tutorials/SDO/classification/similarity_matrix.py</span></code>.</p>
-<section id="visualizing-with-t-sne">
-<h2>Visualizing with t-SNE<a class="headerlink" href="#visualizing-with-t-sne" title="Link to this heading">#</a></h2>
-<p>First, we will use the code provided in the <a class="reference internal" href="balanced_fit_val.html"><span class="std std-doc">Balanced Fit with Validation</span></a> tutorial
+<section id="visualizing-with-similarity-matrix">
+<h2>Visualizing with Similarity Matrix<a class="headerlink" href="#visualizing-with-similarity-matrix" title="Link to this heading">#</a></h2>
+<p>First, we will use the code provided in the <a class="reference internal" href="balanced_fit.html"><span class="std std-doc">Balanced Fit</span></a> tutorial
 to train a model on the SDOBenchmark dataset. Then, we can use
 <a class="reference internal" href="../../../regression/plot_similarity_matrix.html"><span class="std std-doc">imbal.regression.plot_similarity_matrix</span></a>
 function built into <code class="docutils literal notranslate"><span class="pre">imbal</span></code> to easily generate a similarity matrix plot for our model.</p>
@@ -357,26 +355,31 @@ the layer to visualize representations. This means that the predictions made by
 the model are the result of a linear combination of relations shown in the
 similarity matrix plot.</p>
 <p>We add the following code at the end of the original tutorial code:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">imbal</span><span class="o">.</span><span class="n">regression</span><span class="o">.</span><span class="n">plot_similarity_matrix</span><span class="p">(</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">imbal</span><span class="o">.</span><span class="n">classification</span><span class="o">.</span><span class="n">plot_similarity_matrix</span><span class="p">(</span>
+    <span class="n">model</span><span class="p">,</span>
+    <span class="n">x_train</span><span class="p">,</span>
+    <span class="n">y_train</span><span class="p">,</span>
+    <span class="n">save_figure</span><span class="o">=</span><span class="s1">&#39;similarity-matrix-train.png&#39;</span>
+<span class="p">)</span>
+
+<span class="n">imbal</span><span class="o">.</span><span class="n">classification</span><span class="o">.</span><span class="n">plot_similarity_matrix</span><span class="p">(</span>
     <span class="n">model</span><span class="p">,</span>
     <span class="n">x_test</span><span class="p">,</span>
     <span class="n">y_test</span><span class="p">,</span>
-    <span class="n">bins</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span>
-    <span class="n">save_figure</span><span class="o">=</span><span class="s1">&#39;similarity-matrix-visualization.png&#39;</span>
+    <span class="n">save_figure</span><span class="o">=</span><span class="s1">&#39;similarity-matrix-test.png&#39;</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>which results in the following plot:</p>
 <div style="display: flex; gap: 8px; max-width: 100%;">
-<img style="flex:1; max-width: 49%;" src="../../../../_static/tutorials/SDO/similarity-matrix-visualization.png"/>
+<img style="flex:1; max-width: 49%;" src="../../../../_static/tutorials/SDO/similarity-matrix-classification-train.png"/>
 </div>
-<p>Note that the plot contains some gaps. This is due to the fact that in the
-test set, there are some label ranges for which there are no samples with said
-label. For example, there are no samples with a label between <span class="math notranslate nohighlight">\(-8\)</span> and <span class="math notranslate nohighlight">\(-7\)</span>,
-therefore the corresponding regions in the plots contain a gap.</p>
-<p>This similarity matrix indicates that in general, the model is unable to achieve great results on the test
-data. There is only a small region of labels that have low distance with other nearby labels, indicating that
-in general, the model’s representations are not tight for samples with the same label.</p>
+<div style="display: flex; gap: 8px; max-width: 100%;">
+<img style="flex:1; max-width: 49%;" src="../../../../_static/tutorials/SDO/similarity-matrix-classification-test.png"/>
+</div>
+<p>This similarity matrices indicates that in general, the model, which was trained on a small subset of the SDO
+dataset, is unable to achieve good results on both the training and test data. This could potentially indicate
+that a larger subset, or more channels of the SDO dataset, are necessary to achieve good results.</p>
 </section>
 </section>
 
@@ -409,7 +412,7 @@ in general, the model’s representations are not tight for samples with the sam
   </div>
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-with-t-sne">Visualizing with t-SNE</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-with-similarity-matrix">Visualizing with Similarity Matrix</a></li>
 </ul>
   </nav></div>
 

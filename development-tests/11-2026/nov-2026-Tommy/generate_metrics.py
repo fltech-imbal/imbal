@@ -7,7 +7,7 @@ import gc
 
 MODE = 'E'
 
-if MODE == 'C':
+if MODE == 'E':
     PATH = 'models-sep-e'
     OUTPUT_PATH = 'results-sep-e/true-vs-predicted'
     DATA_PATH = 'cleaned-dtw-SEP-EC-data'
@@ -34,8 +34,6 @@ outputs = []
 count = 0
 for index, filename in enumerate(os.listdir(PATH)):
 
-    if 'normalized' not in filename:
-        continue
     if '1' not in filename:
         continue
 
@@ -59,16 +57,13 @@ for index, filename in enumerate(os.listdir(PATH)):
 
         test_predictions = model.predict(x_test).reshape(-1)
 
-        common_predictions = test_predictions[y_test < np.log(10)]
         rare_predictions = test_predictions[y_test >= np.log(10)]
-        y_test_common = y_test[y_test < np.log(10)]
         y_test_rare = y_test[y_test >= np.log(10)]
 
-        common_mae = np.mean(np.abs(common_predictions - y_test_common))
         rare_mae = np.mean(np.abs(rare_predictions - y_test_rare))
         overall_mae = np.mean(np.abs(test_predictions - y_test))
 
-        aore = (common_mae + rare_mae) / 2
+        aore = (overall_mae + rare_mae) / 2
 
         maes.append(overall_mae)
         mae_rs.append(rare_mae)

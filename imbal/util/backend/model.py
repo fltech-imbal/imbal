@@ -981,6 +981,8 @@ class Model(keras.Model):
                 weights = sample_weight
         else:
             if self._mode_enum == ModelType.CLASSIFICATION:
+                if not is_binary_classification(self):
+                    return None, None, None
                 compare_metric = keras.metrics.F1Score(threshold=0.5)
             else:
                 compare_metric = keras.metrics.MeanAbsoluteError()
@@ -1752,3 +1754,16 @@ def _generate_representation_model(model):
         raise RuntimeError('Model\'s "inputs" and "outputs" fields are not set.')
 
     model._representation_model = model.__class__(inputs=model.inputs, outputs=model.outputs + [representation_layer.output])
+
+def is_binary_classification(model):
+    loss_name = ""
+    if model.loss is not None:
+        if isinstance(model.loss, str):
+            loss_name = model.loss.lower()
+        elif hasattr(model.loss, "name"):
+            loss_name = model.loss.name.lower()
+        elif hasattr(model.loss, "__class__"):
+            loss_name = model.loss.__class__.__name__.lower()
+
+    is_binary_loss = "binary_crossentropy" in loss_name or "binarycrossentropy" in loss_name
+    return is_binary_loss

@@ -31,10 +31,10 @@ print(np.min(y_test), np.max(y_test))
 count = 0
 for index, filename in enumerate(os.listdir(PATH)):
 
-    if 'normalized_normalized' not in filename and 'clustered_normalized' not in filename:
-        continue
+    # if 'normalized' in filename:
+    #     continue
     count += 1
-    if count > 25 or count <= 10:
+    if count < 15:
         continue
 
     file_prefix = filename.split('.')[0]
@@ -54,7 +54,7 @@ for index, filename in enumerate(os.listdir(PATH)):
     rare_mae = np.mean(np.abs(rare_predictions - y_test_rare))
     overall_mae = np.mean(np.abs(test_predictions - y_test))
 
-    aore = (common_mae + rare_mae) / 2
+    aore = (overall_mae + rare_mae) / 2
 
     imbal.regression.plot_true_vs_predictions(
         y_test,

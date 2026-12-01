@@ -5,7 +5,7 @@ the code from the [Balanced Fit with Validation](balanced_fit_val.md) tutorial.
 
 All the source code in the tutorial can be found at `imbal/tutorials/SDO/regression/similarity_matrix.py`.
 
-## Visualizing with t-SNE
+## Visualizing with Similarity Matrix
 
 First, we will use the code provided in the [Balanced Fit with Validation](balanced_fit_val.md) tutorial
 to train a model on the SDOBenchmark dataset. Then, we can use

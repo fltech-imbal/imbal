@@ -421,18 +421,16 @@
 <hr class="docutils" />
 <section id="similarity-matrix-visualization">
 <h2>2. Similarity Matrix Visualization<a class="headerlink" href="#similarity-matrix-visualization" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">imbal</span><span class="o">.</span><span class="n">regression</span><span class="o">.</span><span class="n">plot_similarity_matrix</span><span class="p">(</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">imbal</span><span class="o">.</span><span class="n">classification</span><span class="o">.</span><span class="n">plot_similarity_matrix</span><span class="p">(</span>
     <span class="n">model</span><span class="p">,</span>
     <span class="n">x_train</span><span class="p">,</span>
-    <span class="n">y_train</span><span class="p">,</span>
-    <span class="n">bins</span><span class="o">=</span><span class="mi">32</span>
+    <span class="n">y_train</span>
 <span class="p">)</span>
 
-<span class="n">imbal</span><span class="o">.</span><span class="n">regression</span><span class="o">.</span><span class="n">plot_similarity_matrix</span><span class="p">(</span>
+<span class="n">imbal</span><span class="o">.</span><span class="n">classification</span><span class="o">.</span><span class="n">plot_similarity_matrix</span><span class="p">(</span>
     <span class="n">model</span><span class="p">,</span>
     <span class="n">x_test</span><span class="p">,</span>
-    <span class="n">y_test</span><span class="p">,</span>
-    <span class="n">bins</span><span class="o">=</span><span class="mi">32</span>
+    <span class="n">y_test</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -456,7 +454,7 @@ low similarity (high distance).</p>
 </section>
 <section id="testing-data">
 <h3>Testing Data<a class="headerlink" href="#testing-data" title="Link to this heading">#</a></h3>
-<p><img alt="Model Results" src="../../../../_images/sep-c-classification-train-similarity-matrix.png" /></p>
+<p><img alt="Model Results" src="../../../../_images/sep-c-classification-test-similarity-matrix.png" /></p>
 <hr class="docutils" />
 </section>
 </section>

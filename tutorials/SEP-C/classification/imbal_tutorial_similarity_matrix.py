@@ -23,12 +23,9 @@ train_data = pd.read_csv("../../data/SEP-C/sep_model_training_regression.csv")
 test_data  = pd.read_csv("../../data/SEP-C/sep_model_testing_regression.csv")
 
 y_train = train_data[target_column].values.astype("float32")
-y_train = np.eye(3)[np.digitize(y_train, [-1.609, np.log(10)])]
+y_train = np.digitize(y_train, [-1.609, np.log(10)])
 y_test  = test_data[target_column].values.astype("float32")
-y_test = np.eye(3)[np.digitize(y_test, [-1.609, np.log(10)])]
-
-print(y_test)
-
+y_test = np.digitize(y_test, [-1.609, np.log(10)])
 
 x_train = train_data.drop(columns=[target_column]).values.astype(np.float32)
 x_test  = test_data.drop(columns=[target_column]).values.astype(np.float32)
@@ -53,7 +50,7 @@ model = build_model(x_train.shape[1])
 # Training
 # ----------------------------
 model.compile(
-    loss="categorical_crossentropy",
+    loss="sparse_categorical_crossentropy",
     optimizer="adam"
 )
 

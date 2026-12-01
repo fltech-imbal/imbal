@@ -86,13 +86,11 @@ model.balanced_fit(
 imbal.classification.plot_similarity_matrix(
     model,
     x_train,
-    y_train,
-    save_figure='temp-train.png'
+    y_train
 )
 
 imbal.classification.plot_similarity_matrix(
     model,
     x_test,
-    y_test,
-    save_figure='temp-test.png'
+    y_test
 )

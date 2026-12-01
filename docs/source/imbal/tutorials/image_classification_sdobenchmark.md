@@ -34,6 +34,7 @@ Each row corresponds to some additional modification to the approach:
 
 - [Using `imbal.metrics` in model classification](SDO/classification/metrics.md)
 - [Model representation visualization using t-SNE](SDO/classification/visualization.md)
+- [Model representation visualization using similarity matrix](SDO/classification/similarity_matrix.md)
 - [Prediction explanation using LIME](SDO/classification/explanation_lime.md)
 - [Prediction explanation using GradCAM on Binary Classification](SDO/classification/grad-cam-binary-classification-tutorial.md)
 - [Prediction explanation using GradCam on Multiple Classification](SDO/classification/grad-cam-softmax-tutorial.md)

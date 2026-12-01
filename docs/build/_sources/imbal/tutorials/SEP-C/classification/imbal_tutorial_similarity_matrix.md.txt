@@ -84,18 +84,16 @@ model.balanced_fit(
 ## 2. Similarity Matrix Visualization
 
 ```python
-imbal.regression.plot_similarity_matrix(
+imbal.classification.plot_similarity_matrix(
     model,
     x_train,
-    y_train,
-    bins=32
+    y_train
 )
 
-imbal.regression.plot_similarity_matrix(
+imbal.classification.plot_similarity_matrix(
     model,
     x_test,
-    y_test,
-    bins=32
+    y_test
 )
 ```
 
@@ -119,7 +117,7 @@ low similarity (high distance).
 
 ### Testing Data
 
-![Model Results](../../../../_static/tutorials/SEP-C/sep-c-classification-train-similarity-matrix.png)
+![Model Results](../../../../_static/tutorials/SEP-C/sep-c-classification-test-similarity-matrix.png)
 
 ---
 

@@ -35,10 +35,7 @@ for index, filename in enumerate(os.listdir(PATH)):
     if not '.' in filename:
         continue
 
-    # if 'normalized_normalized' not in filename and 'clustered_normalized' not in filename:
-    #     continue
-
-    if 'normalized' in filename or 'clustered' in filename:
+    if 'normalized' not in filename:
         continue
     count += 1
     if count <= 10:
