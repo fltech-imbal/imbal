@@ -39,30 +39,33 @@ for index, filename in enumerate(os.listdir(PATH)):
 
     file_prefix = filename.split('.')[0]
 
-    bin_similarities = [[] for i in range(3)]
+    bin_similarities = []
+    num_bins = 0
     epochs = []
     with open(f"{PATH}/{filename}", 'r') as f:
-        for line in f.readlines():
+        for index, line in enumerate(f.readlines()):
+            line = line.strip()
             values = line.split(',')
+            if index == 0:
+                num_bins = int(values[-1][13:-11]) + 1
+                bin_similarities = [[] for i in range(num_bins)]
             try:
                 values = [float(x) for x in values]
             except ValueError:
                 continue
             if values[1] != BATCHES_PER_EPOCH:
                 continue
-            bin_similarities[0].append(values[8])
-            bin_similarities[1].append(values[9])
-            bin_similarities[2].append(values[10])
+
+            for i in range(num_bins):
+                bin_similarities[i].append(values[2+2*num_bins+i])
             epochs.append(values[0])
 
-    for i in range(3):
+    for i in range(num_bins):
         bin_similarities[i] = pd.Series(bin_similarities[i]).rolling(window=10, center=True, min_periods=1).mean()
 
-
     bin_similarities = np.array(bin_similarities)
-    plt.plot(epochs, bin_similarities[0], label=f'Bin 0')
-    plt.plot(epochs, bin_similarities[1], label=f'Bin 1')
-    plt.plot(epochs, bin_similarities[2], label=f'Bin 2')
+    for i in range(num_bins):
+        plt.plot(epochs, bin_similarities[i], label=f'Bin {i}')
     plt.ylabel('Cosine Similarity')
     plt.xlabel('Epoch')
     plt.legend()

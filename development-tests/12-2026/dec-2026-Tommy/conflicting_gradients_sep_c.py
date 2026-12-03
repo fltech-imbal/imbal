@@ -30,7 +30,7 @@ def run_model(
 
     CONFLICT_REDUCTION_METHOD=None,
     GRADIENT_BINNING_METHOD='label',
-    NUM_CLASSES=3,
+    BIN_THRESHOLDS = [-1.609, np.log(10)],
     NORMALIZE_GRADIENTS_BEFORE_REDUCTION=False,
     USE_SAMPLE_WEIGHTS=False,
     EARLY_STOPPING_DELTA=0
@@ -42,9 +42,10 @@ def run_model(
 
     print(x_train[0].shape)
 
-    y_train_pseudo_class = np.digitize(y_train, bins=[-1.609, np.log(10)])
-    y_test_pseudo_class = np.digitize(y_test, bins=[-1.609, np.log(10)])
-    y_val_pseudo_class = np.digitize(y_val, bins=[-1.609, np.log(10)])
+    y_train_pseudo_class = np.digitize(y_train, bins=BIN_THRESHOLDS)
+    y_test_pseudo_class = np.digitize(y_test, bins=BIN_THRESHOLDS)
+    y_val_pseudo_class = np.digitize(y_val, bins=BIN_THRESHOLDS)
+    num_pseudo_classes = len(BIN_THRESHOLDS) + 1
 
     """
     Build model
@@ -97,7 +98,7 @@ def run_model(
     conflict_reduction_function = conflict_reduction_builder(
         conflict_reduction_method=CONFLICT_REDUCTION_METHOD,
         binning_method=GRADIENT_BINNING_METHOD,
-        num_classes=NUM_CLASSES,
+        num_classes=num_pseudo_classes,
         normalize_before_conflict_reduction=NORMALIZE_GRADIENTS_BEFORE_REDUCTION,
         use_sample_weights=USE_SAMPLE_WEIGHTS,
     )
@@ -112,7 +113,7 @@ def run_model(
     best_model_weights = model.get_weights()
 
     output_file = open(f"{OUTPUT_PATH}/log_{DATA_PREFIX}_{OUTPUT_POSTFIX}.txt", 'w')
-    output_file.write(f"epoch,batch{''.join([f',bin_{x}_magnitude' for x in range(NUM_CLASSES)])}{''.join([f',original_to_bin_{x}_similarity' for x in range(NUM_CLASSES)])}{''.join([f',final_to_bin_{x}_similarity' for x in range(NUM_CLASSES)])}\n")
+    output_file.write(f"epoch,batch{''.join([f',bin_{x}_magnitude' for x in range(num_pseudo_classes)])}{''.join([f',original_to_bin_{x}_similarity' for x in range(num_pseudo_classes)])}{''.join([f',final_to_bin_{x}_similarity' for x in range(num_pseudo_classes)])}\n")
 
     for epoch in range(EPOCHS):
         total_loss = 0.0
@@ -150,9 +151,9 @@ def run_model(
             output_file.write(
                 f"{epoch+1},"
                 f"{i+1}"
-                f"{''.join([f',{round(float(tf.norm(binned_centroids[x])), 5)}' for x in range(NUM_CLASSES)])}"
-                f"{''.join([f',{round(float(cosine_similarity(original_gradient, binned_centroids[x])), 5)}' for x in range(NUM_CLASSES)])}"
-                f"{''.join([f',{round(float(cosine_similarity(final_gradient, binned_centroids[x])), 5)}' for x in range(NUM_CLASSES)])}"
+                f"{''.join([f',{round(float(tf.norm(binned_centroids[x])), 5)}' for x in range(num_pseudo_classes)])}"
+                f"{''.join([f',{round(float(cosine_similarity(original_gradient, binned_centroids[x])), 5)}' for x in range(num_pseudo_classes)])}"
+                f"{''.join([f',{round(float(cosine_similarity(final_gradient, binned_centroids[x])), 5)}' for x in range(num_pseudo_classes)])}"
             )
             output_file.flush()
 

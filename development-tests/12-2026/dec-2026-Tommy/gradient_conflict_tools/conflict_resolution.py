@@ -200,70 +200,31 @@ def strict_conflict_reduction(vectors, num_classes):
 
     return tf.where(all_positive | all_negative, average, 0.0)
 
-# def mini_model_loss(vectors, weights):
-#     vectors = vectors[0]
-#     weights = weights[0]
-#
-#     combined = tf.reduce_sum(
-#         vectors * weights[:, None],
-#         axis=0
-#     )
-#
-#     vectors = tf.linalg.l2_normalize(vectors, axis=1)
-#     combined = tf.linalg.l2_normalize(combined)
-#
-#     cosine_similarities = tf.reduce_sum(vectors * combined[None, :], axis=1)
-#     return -tf.reduce_mean(cosine_similarities)
-#
-# import keras
-# from keras import layers
-#
-# def mini_model(vectors, num_classes):
-#
-#     inputs = keras.Input(shape=(num_classes, int(tf.size(vectors[0]))))
-#
-#     x = layers.Dense(128, activation='relu')(inputs)
-#     x = layers.Dense(64, activation='relu')(x)
-#
-#     x = layers.Flatten()(x)
-#     x = layers.Dense(128, activation='relu')(x)
-#     x = layers.Dense(64, activation='relu')(x)
-#
-#     outputs = layers.Dense(num_classes, activation='softmax')(x)
-#
-#     model = keras.Model(inputs=inputs, outputs=outputs)
-#
-#     model.compile(
-#         optimizer=keras.optimizers.Adam(learning_rate=1e-4),
-#         loss=mini_model_loss
-#     )
-#
-#     vectors = tf.expand_dims(vectors, axis=0)
-#     model.fit(
-#         x=vectors,
-#         y=vectors,
-#         epochs=10000,
-#         callbacks=[keras.callbacks.EarlyStopping(monitor='loss', patience=10, min_delta=0.001)]
-#     )
-#
-#     result = model(vectors)[0]
-#     vectors = vectors[0]
-#     scaled = vectors * result[:, None]
-#     combined = tf.reduce_sum(scaled * vectors, axis=0)
-#     return combined
 
 # @tf.function(reduce_retracing=True)
-def mini_model(vectors, num_classes, iterations=200, learning_rate=1e-2):
+def mini_model(
+    vectors,
+    num_classes,
+    iterations=500,
+    learning_rate=1e-2,
+    max_patience=20,
+    min_delta=1e-3
+):
 
     vectors = tf.convert_to_tensor(vectors, dtype=tf.float32)
-    vectors = tf.linalg.l2_normalize(vectors, axis=1)
+    vectors_normalized = tf.linalg.l2_normalize(vectors, axis=1)
+
 
     logits = tf.Variable(tf.zeros(num_classes))
     optimizer = tf.keras.optimizers.Adam(learning_rate)
 
     loss=0
+    patience=0
+    best_loss=None
+    best_weights=None
+    max_iterations=0
 
-    for _ in range(iterations):
+    for i in range(iterations):
 
         with tf.GradientTape() as tape:
 
@@ -274,25 +235,50 @@ def mini_model(vectors, num_classes, iterations=200, learning_rate=1e-2):
                 axis=0
             )
 
-            combined = tf.linalg.l2_normalize(combined)
+            combined_normalized = tf.linalg.l2_normalize(combined)
 
             cosine_similarities = tf.reduce_sum(
-                vectors * combined[None, :],
+                vectors_normalized * combined_normalized[None, :],
                 axis=1
             )
 
             loss = -tf.reduce_mean(cosine_similarities)
 
-        gradients = tape.gradient(loss, [logits])
-        optimizer.apply_gradients(zip(gradients, [logits]))
+            gradients = tape.gradient(loss, [logits])
+            optimizer.apply_gradients(zip(gradients, [logits]))
 
-    weights = tf.nn.softmax(logits)
+        max_iterations = i + 1
+        if best_loss is None or loss < best_loss - min_delta:
+            best_loss = loss
+            best_weights = weights
+            patience = 0
+        else:
+            patience += 1
+
+        if patience == max_patience:
+            break
+
+        # print(
+        #     f"Iteration {i}: "
+        #     f"loss={loss.numpy():.8f}, "
+        #     f"weights={weights.numpy()}, "
+        #     f"gradient={gradients[0].numpy()}"
+        # )
+
+    weights = best_weights
 
     combined = tf.reduce_sum(
         vectors * weights[:, None],
         axis=0
     )
-    print(loss)
+    combined_normalized = tf.linalg.l2_normalize(combined)
+
+    cosine_similarities = tf.reduce_sum(
+        vectors_normalized * combined_normalized[None, :],
+        axis=1
+    )
+
+    print(max_iterations - max_patience, tf.reduce_mean(cosine_similarities))
     return combined
 
 def conflict_reduction_builder(

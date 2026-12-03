@@ -22,27 +22,35 @@ $$
 | $w_i \cdot g_i$            | changing magnitude in order to change the direction     |
 | $\max \sum_i\cos(g', g_i)$ | only direction, no magnitude                            |
 ## TODO:
-- Add magnitude to conflict plots (per 11/19/26 email)
-- Focus on **row two**, and related papers
+- **Row three**
+	- Try to create a model that learns $w$ values
+		- Save binned gradients from normal training to use as training data for $w$ model
+- New mini-model loss: Minimize $\theta^2$ between $g'$ and all $g_i$
+- Switch from label-based binning to clustering
+
+# Top priority
+- Add magnitude to conflict plots (per 11/19/26 email, use right y-axis with different scale)
+	- Also, plot $w_i$ from mini model
+- **Focus on row two, and related papers**
 	- Maybe read papers which methods pull from (CAGrad)
 	- What is an alternative (third) heuristic to optimize to find the weights (something other than the "row 3" heuristic)
 	- Look at spreadsheet from 11/25 meeting
 		- What could be **bin weight** and **bin gradient**
 	- Can we combine sample weights / density with a method that considers **direction** to determine $w_i$
-- **Row three**
-	- Try to create a model that learns $w$ values
-		- Save binned gradients from normal training to use as training data for $w$ model
-		- Alternatively, training a tiny model per batch to find $w$
-			- Until convergence, or some small maximum number of steps
-			- Maybe see how long it takes to converge on average.
-## Things to try:
-- Inside sum implementations, weighted by density-based weight $\checkmark$
+
+Dimensions:
+- Previous paper (row 1) vs row2? (11/26 email,  sample-weighted bin gradient) vs row 3 (mini model with cos, or with $\theta^2$)
+- Label vs. cluster-based binning
+- With spare time
+	- sample weights in row 3 method
+	- number of bins
+	- General $g'$ model
+## Things to try
 - Loss-based weighting (?)
-- Zero-out conflicting gradient dimensions $\checkmark$
 
 ---
 ## Paper
-- ...
+- Edit Figure 8 description to clarify that features could be used for common, more general samples. But in this case, these same features result in high error (the features may not be used well/properly in these samples)
 
 ---
 ## NASA
