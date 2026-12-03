@@ -33,7 +33,9 @@ def run_model(
     GRADIENT_BINNING_METHOD='label',
     NORMALIZE_GRADIENTS_BEFORE_REDUCTION=False,
     USE_SAMPLE_WEIGHTS=False,
-    EARLY_STOPPING_DELTA=0
+    EARLY_STOPPING_DELTA=0,
+    INCLUDE_SECONDARY_OUTPUT=False,
+    SECONDARY_FIELD_NAMES=[]
 ):
 
 
@@ -119,7 +121,17 @@ def run_model(
     best_model_weights = model.get_weights()
 
     output_file = open(f"{OUTPUT_PATH}/log_{DATA_PREFIX}_{OUTPUT_POSTFIX}.txt", 'w')
-    output_file.write(f"epoch,batch{''.join([f',bin_{x}_magnitude' for x in range(pseudo_class_bins)])}{''.join([f',original_to_bin_{x}_similarity' for x in range(pseudo_class_bins)])}{''.join([f',final_to_bin_{x}_similarity' for x in range(pseudo_class_bins)])}\n")
+    secondary_output_file = None
+    if INCLUDE_SECONDARY_OUTPUT:
+        secondary_output_file = open(f"{OUTPUT_PATH}/log_{DATA_PREFIX}_{OUTPUT_POSTFIX}_secondary.txt", 'w')
+        secondary_output_file.write(f"epoch,batch")
+        for field in SECONDARY_FIELD_NAMES:
+            secondary_output_file.write(''.join([f',bin_{x}_{field}' for x in range(pseudo_class_bins)]))
+        secondary_output_file.write('\n')
+
+    output_file.write(
+        f"epoch,batch{''.join([f',bin_{x}_magnitude' for x in range(pseudo_class_bins)])}{''.join([f',original_to_bin_{x}_similarity' for x in range(pseudo_class_bins)])}{''.join([f',final_to_bin_{x}_similarity' for x in range(pseudo_class_bins)])}\n")
+
 
     for epoch in range(EPOCHS):
         total_loss = 0.0
@@ -129,7 +141,7 @@ def run_model(
             (x_batch, y_batch, w_batch) = dataset[i]
             (y_reg_batch, y_pseudo_class_batch) = y_batch
 
-            loss, original_gradient, final_gradient, binned_centroids = conflict_reduction_function(
+            loss, original_gradient, final_gradient, binned_centroids, secondaries = conflict_reduction_function(
                 x_batch,
                 y_reg_batch,
                 y_pseudo_class_batch,
@@ -163,6 +175,16 @@ def run_model(
             )
             output_file.flush()
 
+            if INCLUDE_SECONDARY_OUTPUT:
+                secondary_output_file.write(
+                    f"{epoch + 1},"
+                    f"{i + 1}"
+                )
+                for field in SECONDARY_FIELD_NAMES:
+                    secondary_output_file.write(''.join([f',{round(float(secondaries[field][x]), 5)}' for x in range(pseudo_class_bins)]))
+                secondary_output_file.write('\n')
+                secondary_output_file.flush()
+
             if i < len(dataset) - 1:
                 output_file.write(",-1\n")
 
@@ -191,6 +213,8 @@ def run_model(
         if patience > EARLY_STOPPING_PATIENCE:
             break
     output_file.close()
+    if secondary_output_file is not None:
+        secondary_output_file.close()
     print(f"Restoring weights from epoch {best_loss_epoch}...")
     model.set_weights(best_model_weights)
     print(f"Saving model...")

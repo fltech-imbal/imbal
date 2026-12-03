@@ -106,7 +106,7 @@ def middle_sum(class_gradients, num_classes, conflict_only=False):
             class_gradients, i, num_classes, conflict_only=conflict_only
         ),
         tf.range(num_classes)
-    )
+    ), dict()
 
 @tf.function(reduce_retracing=True)
 def gi_minus_sum_proj_gj(vectors, index, num_classes, conflict_only=False):
@@ -135,14 +135,14 @@ def gi_minus_sum_proj_gj(vectors, index, num_classes, conflict_only=False):
 
 @tf.function(reduce_retracing=True)
 def two_fists_one_heart(class_gradients, num_classes):
-    return tf.reduce_sum(middle_sum(class_gradients, num_classes), axis=0)
+    return tf.reduce_sum(middle_sum(class_gradients, num_classes), axis=0), dict()
 
 @tf.function(reduce_retracing=True)
 def ts_mof(class_gradients, num_classes):
     middle_sums = middle_sum(class_gradients, num_classes, conflict_only=True)
     existence = tf.cast(class_gradients != 0, class_gradients.dtype)
 
-    return tf.reduce_sum(middle_sums * existence, axis=0) / (tf.reduce_sum(existence, axis=0) + 1e-8)
+    return tf.reduce_sum(middle_sums * existence, axis=0) / (tf.reduce_sum(existence, axis=0) + 1e-8), dict()
 
 def end_sum(class_gradients, num_classes):
     end_sums = tf.vectorized_map(
@@ -151,7 +151,7 @@ def end_sum(class_gradients, num_classes):
         ),
         tf.range(num_classes)
     )
-    return tf.reduce_sum(end_sums, axis=0)
+    return tf.reduce_sum(end_sums, axis=0), dict()
 
 def end_sum_w_cosine(class_gradients, num_classes):
     end_sums = tf.vectorized_map(
@@ -160,7 +160,7 @@ def end_sum_w_cosine(class_gradients, num_classes):
         ),
         tf.range(num_classes)
     )
-    return tf.reduce_sum(end_sums, axis=0)
+    return tf.reduce_sum(end_sums, axis=0), dict()
 
 
 @tf.function(reduce_retracing=True)
@@ -198,7 +198,7 @@ def strict_conflict_reduction(vectors, num_classes):
 
     average = tf.reduce_mean(vectors, axis=0)
 
-    return tf.where(all_positive | all_negative, average, 0.0)
+    return tf.where(all_positive | all_negative, average, 0.0), dict()
 
 
 # @tf.function(reduce_retracing=True)
@@ -278,8 +278,10 @@ def mini_model(
         axis=1
     )
 
-    print(max_iterations - max_patience, tf.reduce_mean(cosine_similarities))
-    return combined
+    print(max_iterations - max_patience, tf.reduce_mean(cosine_similarities), weights)
+    return combined, dict(
+        weight=weights
+    )
 
 def conflict_reduction_builder(
     binning_method='label',
@@ -334,20 +336,23 @@ def conflict_reduction_builder(
         else:
             raise NotImplementedError
 
+        secondaries = dict()
+
         if normalize_before_conflict_reduction:
             binned_centroids = tf.linalg.l2_normalize(binned_centroids, axis=1)
 
         if conflict_reduction_method is None:
             final_gradient = original_gradient
         else:
-            final_gradient = conflict_reduction_method(binned_centroids, num_classes)
+            final_gradient, secondaries = conflict_reduction_method(binned_centroids, num_classes)
             final_gradient = tf.linalg.l2_normalize(final_gradient) * tf.norm(original_gradient)
 
         return (
             batch_loss,
             original_gradient,
             final_gradient,
-            binned_centroids
+            binned_centroids,
+            secondaries
         )
 
     return function
