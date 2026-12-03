@@ -29,8 +29,8 @@ $$
 - Switch from label-based binning to clustering
 
 # Top priority
-- Add magnitude to conflict plots (per 11/19/26 email, use right y-axis with different scale)
-	- Also, plot $w_i$ from mini model
+- Add magnitude to conflict plots (per 11/19/26 email, use right y-axis with different scale) $\checkmark$
+	- Also, plot $w_i$ from mini model $\checkmark$
 - **Focus on row two, and related papers**
 	- Maybe read papers which methods pull from (CAGrad)
 	- What is an alternative (third) heuristic to optimize to find the weights (something other than the "row 3" heuristic)
@@ -50,7 +50,7 @@ Dimensions:
 
 ---
 ## Paper
-- Edit Figure 8 description to clarify that features could be used for common, more general samples. But in this case, these same features result in high error (the features may not be used well/properly in these samples)
+- Edit Figure 8 description to clarify that features could be used for common, more general samples. But in this case, these same features result in high error (the features may not be used well/properly in these samples) $\checkmark$
 
 ---
 ## NASA
