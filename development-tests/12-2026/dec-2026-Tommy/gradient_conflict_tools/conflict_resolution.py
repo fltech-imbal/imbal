@@ -27,7 +27,7 @@ def get_class_centroids(gradients, loss, labels, sample_weights, num_classes):
         data=weighted_gradients,
         segment_ids=labels,
         num_segments=num_classes
-    )
+    ) / tf.cast(tf.shape(gradients)[0], dtype=tf.float32)
 
     per_bin_loss = tf.math.unsorted_segment_sum(
         data=loss,
@@ -68,7 +68,7 @@ def spherical_kmeans(vectors, loss, num_classes, max_iterations=100, tolerance=1
             normalized_vectors,
             labels,
             num_classes
-        )
+        ) / tf.cast(n, dtype=tf.float32)
 
         # Preserve old centroids for empty clusters
         counts = tf.math.unsorted_segment_sum(
@@ -265,12 +265,13 @@ def mini_model(
         #     f"gradient={gradients[0].numpy()}"
         # )
 
-    weights = best_weights
+    weights = best_weights * num_classes
 
     combined = tf.reduce_sum(
         vectors * weights[:, None],
         axis=0
     )
+
     combined_normalized = tf.linalg.l2_normalize(combined)
 
     cosine_similarities = tf.reduce_sum(
@@ -278,7 +279,7 @@ def mini_model(
         axis=1
     )
 
-    print(max_iterations - max_patience, tf.reduce_mean(cosine_similarities), weights)
+    # print(max_iterations - max_patience, tf.reduce_mean(cosine_similarities), weights)
     return combined, dict(
         weight=weights
     )
@@ -336,6 +337,7 @@ def conflict_reduction_builder(
         else:
             raise NotImplementedError
 
+        original_binned_centroids = binned_centroids
         secondaries = dict()
 
         if normalize_before_conflict_reduction:
@@ -345,13 +347,14 @@ def conflict_reduction_builder(
             final_gradient = original_gradient
         else:
             final_gradient, secondaries = conflict_reduction_method(binned_centroids, num_classes)
+            print(tf.linalg.norm(final_gradient), tf.linalg.norm(original_gradient))
             final_gradient = tf.linalg.l2_normalize(final_gradient) * tf.norm(original_gradient)
 
         return (
             batch_loss,
             original_gradient,
             final_gradient,
-            binned_centroids,
+            original_binned_centroids,
             secondaries
         )
 

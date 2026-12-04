@@ -37,7 +37,7 @@ count = 0
 for index, filename in enumerate(os.listdir(PATH)):
     if not '.' in filename or 'secondary' in filename:
         continue
-    if 'clustered_normalized_end_sum_with_cosine' not in filename:
+    if 'baseline' not in filename:
         continue
 
     file_prefix = filename.split('.')[0]

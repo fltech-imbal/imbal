@@ -90,7 +90,57 @@ $$
 - Switch from label-based binning to clustering
 
 # Top priority
-- Do the magnitudes of g (original gradient) and g' (weighted sum of bin gs * bin count) differ a lot?
+- Do the magnitudes of g (original gradient) and g' (weighted sum of bin gs * bin count) differ a lot? $\checkmark$
+```
+tf.Tensor(1.1544604, shape=(), dtype=float32) tf.Tensor(5.327531, shape=(), dtype=float32)
+tf.Tensor(1.3229932, shape=(), dtype=float32) tf.Tensor(5.234365, shape=(), dtype=float32)
+tf.Tensor(1.2937046, shape=(), dtype=float32) tf.Tensor(5.1848564, shape=(), dtype=float32)
+tf.Tensor(1.3246806, shape=(), dtype=float32) tf.Tensor(5.29319, shape=(), dtype=float32)
+tf.Tensor(1.406819, shape=(), dtype=float32) tf.Tensor(5.4461813, shape=(), dtype=float32)
+tf.Tensor(1.5513319, shape=(), dtype=float32) tf.Tensor(5.608426, shape=(), dtype=float32)
+tf.Tensor(1.6599963, shape=(), dtype=float32) tf.Tensor(5.6983995, shape=(), dtype=float32)
+tf.Tensor(1.665396, shape=(), dtype=float32) tf.Tensor(5.771486, shape=(), dtype=float32)
+Epoch 1/10000, Training Loss: 12.368636, Validation Loss: 12.112300
+tf.Tensor(1.7445959, shape=(), dtype=float32) tf.Tensor(5.9213896, shape=(), dtype=float32)
+tf.Tensor(1.7672094, shape=(), dtype=float32) tf.Tensor(6.0219307, shape=(), dtype=float32)
+tf.Tensor(1.9230613, shape=(), dtype=float32) tf.Tensor(6.1835747, shape=(), dtype=float32)
+tf.Tensor(2.0252512, shape=(), dtype=float32) tf.Tensor(6.3247004, shape=(), dtype=float32)
+tf.Tensor(2.0980968, shape=(), dtype=float32) tf.Tensor(6.485156, shape=(), dtype=float32)
+tf.Tensor(2.1171029, shape=(), dtype=float32) tf.Tensor(6.629335, shape=(), dtype=float32)
+tf.Tensor(2.2253306, shape=(), dtype=float32) tf.Tensor(6.8086104, shape=(), dtype=float32)
+tf.Tensor(2.292046, shape=(), dtype=float32) tf.Tensor(7.0397787, shape=(), dtype=float32)
+Epoch 2/10000, Training Loss: 11.995884, Validation Loss: 11.575554
+tf.Tensor(2.3541758, shape=(), dtype=float32) tf.Tensor(7.322179, shape=(), dtype=float32)
+tf.Tensor(2.4805806, shape=(), dtype=float32) tf.Tensor(7.66319, shape=(), dtype=float32)
+tf.Tensor(2.5886645, shape=(), dtype=float32) tf.Tensor(8.019176, shape=(), dtype=float32)
+tf.Tensor(2.632392, shape=(), dtype=float32) tf.Tensor(8.4244995, shape=(), dtype=float32)
+tf.Tensor(2.7277052, shape=(), dtype=float32) tf.Tensor(8.826315, shape=(), dtype=float32)
+tf.Tensor(2.8360512, shape=(), dtype=float32) tf.Tensor(9.341478, shape=(), dtype=float32)
+tf.Tensor(2.8827415, shape=(), dtype=float32) tf.Tensor(9.987648, shape=(), dtype=float32)
+tf.Tensor(3.0342395, shape=(), dtype=float32) tf.Tensor(10.652778, shape=(), dtype=float32)
+Epoch 3/10000, Training Loss: 11.256647, Validation Loss: 10.477418
+tf.Tensor(3.129432, shape=(), dtype=float32) tf.Tensor(11.222991, shape=(), dtype=float32)
+tf.Tensor(3.2733078, shape=(), dtype=float32) tf.Tensor(11.798117, shape=(), dtype=float32)
+tf.Tensor(3.4320638, shape=(), dtype=float32) tf.Tensor(12.243324, shape=(), dtype=float32)
+tf.Tensor(3.4968758, shape=(), dtype=float32) tf.Tensor(12.832471, shape=(), dtype=float32)
+tf.Tensor(3.6265552, shape=(), dtype=float32) tf.Tensor(13.418707, shape=(), dtype=float32)
+tf.Tensor(3.8042321, shape=(), dtype=float32) tf.Tensor(14.067651, shape=(), dtype=float32)
+tf.Tensor(3.945608, shape=(), dtype=float32) tf.Tensor(14.864415, shape=(), dtype=float32)
+tf.Tensor(4.158556, shape=(), dtype=float32) tf.Tensor(15.661078, shape=(), dtype=float32)
+Epoch 4/10000, Training Loss: 9.759416, Validation Loss: 8.397055                 
+tf.Tensor(4.2494574, shape=(), dtype=float32) tf.Tensor(16.46708, shape=(), dtype=float32)
+tf.Tensor(4.3525934, shape=(), dtype=float32) tf.Tensor(17.276691, shape=(), dtype=float32)
+tf.Tensor(4.231729, shape=(), dtype=float32) tf.Tensor(18.10261, shape=(), dtype=float32)
+tf.Tensor(4.2679133, shape=(), dtype=float32) tf.Tensor(18.966082, shape=(), dtype=float32)
+tf.Tensor(4.2448773, shape=(), dtype=float32) tf.Tensor(19.78127, shape=(), dtype=float32)
+tf.Tensor(4.180283, shape=(), dtype=float32) tf.Tensor(20.321306, shape=(), dtype=float32)
+tf.Tensor(3.8144355, shape=(), dtype=float32) tf.Tensor(21.093435, shape=(), dtype=float32)
+tf.Tensor(3.2892172, shape=(), dtype=float32) tf.Tensor(21.656603, shape=(), dtype=float32)
+Epoch 5/10000, Training Loss: 7.130991, Validation Loss: 5.122536
+```
+
+**Question:** When combining gradient across samples, do we use the sum or the mean? My intuition is mean, but we have been saying sum, and these things produce different results. Also, if mean, mean per bin or divide by total?
+
 - **Focus on row two, and related papers**
 	- Maybe read papers which methods pull from (CAGrad)
 	- What is an alternative (third) heuristic to optimize to find the weights (something other than the "row 3" heuristic)

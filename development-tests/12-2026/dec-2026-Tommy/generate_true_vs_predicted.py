@@ -32,7 +32,7 @@ count = 0
 for index, filename in enumerate(os.listdir(PATH)):
     if not '.' in filename:
         continue
-    if 'mini_model' not in filename:
+    if 'clustered_mini_model' not in filename:
         continue
 
     file_prefix = filename.split('.')[0]
