@@ -47,14 +47,29 @@ Label-based binning
 #     gc.collect()
 
 
+for i in range(5):
+    run_model(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=2e-4,
+        OUTPUT_POSTFIX=f'mini_model_unscaled_{i+1}',
+        CONFLICT_REDUCTION_METHOD=mini_model,
+        BATCH_SIZE=4096,
+        INCLUDE_SECONDARY_OUTPUT=True,
+        SECONDARY_FIELD_NAMES=['weight'],
+        SCALE_TO_ORIGINAL=False
+    )
+    gc.collect()
+
 # for i in range(5):
 #     run_model(
 #         EPOCHS=10000,
 #         EARLY_STOPPING_PATIENCE=25,
 #         EARLY_STOPPING_DELTA=1e-4,
 #         LEARNING_RATE=2e-4,
-#         OUTPUT_POSTFIX=f'mini_model_{i+1}',
-#         CONFLICT_REDUCTION_METHOD=mini_model,
+#         OUTPUT_POSTFIX=f'mini_model_reciprocal_{i+1}',
+#         CONFLICT_REDUCTION_METHOD=mini_model_reciprocal,
 #         BATCH_SIZE=4096,
 #         INCLUDE_SECONDARY_OUTPUT=True,
 #         SECONDARY_FIELD_NAMES=['weight']
@@ -76,19 +91,19 @@ Label-based binning
 #     )
 #     gc.collect()
 
-for i in range(1):
-    run_model(
-        EPOCHS=10000,
-        EARLY_STOPPING_PATIENCE=25,
-        EARLY_STOPPING_DELTA=1e-4,
-        LEARNING_RATE=2e-4,
-        OUTPUT_POSTFIX=f'tempdelete_{i+1}',
-        CONFLICT_REDUCTION_METHOD=mini_model,
-        BATCH_SIZE=4096,
-        INCLUDE_SECONDARY_OUTPUT=True,
-        SECONDARY_FIELD_NAMES=['weight']
-    )
-    gc.collect()
+# for i in range(1):
+#     run_model(
+#         EPOCHS=10000,
+#         EARLY_STOPPING_PATIENCE=25,
+#         EARLY_STOPPING_DELTA=1e-4,
+#         LEARNING_RATE=2e-4,
+#         OUTPUT_POSTFIX=f'tempdelete_{i+1}',
+#         CONFLICT_REDUCTION_METHOD=mini_model,
+#         BATCH_SIZE=4096,
+#         INCLUDE_SECONDARY_OUTPUT=True,
+#         SECONDARY_FIELD_NAMES=['weight']
+#     )
+#     gc.collect()
 
 
 # for i in range(1):

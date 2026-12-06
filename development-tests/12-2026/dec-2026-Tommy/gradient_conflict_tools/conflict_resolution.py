@@ -201,6 +201,30 @@ def strict_conflict_reduction(vectors, num_classes):
     return tf.where(all_positive | all_negative, average, 0.0), dict()
 
 
+def log_loss(cosine_similarities):
+    return tf.reduce_mean(-tf.math.log((cosine_similarities + 1.0) / 2.0))
+
+def reciprocal_loss(cosine_similarities):
+    return tf.reduce_mean(1 / (cosine_similarities + 1) - 0.5)
+
+def mini_model_reciprocal(
+    vectors,
+    num_classes,
+    iterations=500,
+    learning_rate=1e-2,
+    max_patience=20,
+    min_delta=1e-3,
+):
+    return mini_model(
+        vectors,
+        num_classes,
+        iterations,
+        learning_rate,
+        max_patience,
+        min_delta,
+        loss_function=reciprocal_loss,
+    )
+
 # @tf.function(reduce_retracing=True)
 def mini_model(
     vectors,
@@ -208,7 +232,8 @@ def mini_model(
     iterations=500,
     learning_rate=1e-2,
     max_patience=20,
-    min_delta=1e-3
+    min_delta=1e-3,
+    loss_function=log_loss,
 ):
 
     vectors = tf.convert_to_tensor(vectors, dtype=tf.float32)
@@ -228,7 +253,10 @@ def mini_model(
 
         with tf.GradientTape() as tape:
 
-            weights = tf.nn.softmax(logits)
+            weights = tf.math.sigmoid(logits)
+            weights /= tf.reduce_sum(weights)
+
+            # weights = tf.nn.softmax(logits)
 
             combined = tf.reduce_sum(
                 vectors * weights[:, None],
@@ -242,7 +270,7 @@ def mini_model(
                 axis=1
             )
 
-            loss = -tf.reduce_mean(cosine_similarities)
+            loss = loss_function(cosine_similarities)
 
             gradients = tape.gradient(loss, [logits])
             optimizer.apply_gradients(zip(gradients, [logits]))
@@ -265,10 +293,10 @@ def mini_model(
         #     f"gradient={gradients[0].numpy()}"
         # )
 
-    weights = best_weights * num_classes
+    weights = best_weights
 
     combined = tf.reduce_sum(
-        vectors * weights[:, None],
+        vectors * weights[:, None] * num_classes,
         axis=0
     )
 
@@ -279,7 +307,7 @@ def mini_model(
         axis=1
     )
 
-    # print(max_iterations - max_patience, tf.reduce_mean(cosine_similarities), weights)
+    print(max_iterations - max_patience, cosine_similarities, weights)
     return combined, dict(
         weight=weights
     )
@@ -289,7 +317,8 @@ def conflict_reduction_builder(
     conflict_reduction_method=None,
     num_classes=3,
     normalize_before_conflict_reduction=False,
-    use_sample_weights=False
+    use_sample_weights=False,
+    scale_to_original=True
 ):
 
     def function(
@@ -347,8 +376,9 @@ def conflict_reduction_builder(
             final_gradient = original_gradient
         else:
             final_gradient, secondaries = conflict_reduction_method(binned_centroids, num_classes)
-            print(tf.linalg.norm(final_gradient), tf.linalg.norm(original_gradient))
-            final_gradient = tf.linalg.l2_normalize(final_gradient) * tf.norm(original_gradient)
+            # print(tf.linalg.norm(final_gradient), tf.linalg.norm(original_gradient))
+            if scale_to_original:
+                final_gradient = tf.linalg.l2_normalize(final_gradient) * tf.norm(original_gradient)
 
         return (
             batch_loss,

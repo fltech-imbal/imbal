@@ -36,7 +36,7 @@ count = 0
 for index, filename in enumerate(os.listdir(PATH)):
     if not '.' in filename or 'secondary' in filename:
         continue
-    if 'clustered_mini_model' not in filename:
+    if 'unscaled' not in filename:
         continue
 
     file_prefix = filename.split('.')[0]
@@ -99,7 +99,7 @@ for index, filename in enumerate(os.listdir(PATH)):
     ax1.set_ylabel('Cosine Similarity / Weight')
     ax1.set_xlabel('Epoch')
 
-    ax1.set_ylim(bottom=min(0.0, np.min(bin_similarities)))
+    ax1.set_ylim(bottom=min(0.0, np.min(bin_similarities)), top=max(np.max(secondary_data), np.max(bin_similarities)))
     ax2 = ax1.twinx()
     ax2.ticklabel_format(axis='y', style='sci', scilimits=(0, 0))
     ax2.set_ylabel('Gradient Magnitude')
@@ -112,7 +112,7 @@ for index, filename in enumerate(os.listdir(PATH)):
         for i in range(num_bins):
             ax1.plot(
                 epochs,
-                secondary_data[i],
+                secondary_data[i] / num_bins,
                 color=ax1.lines[i].get_color(),
                 linestyle=':',
                 linewidth=1.2,

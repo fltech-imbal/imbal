@@ -35,7 +35,8 @@ def run_model(
     USE_SAMPLE_WEIGHTS=False,
     EARLY_STOPPING_DELTA=0,
     INCLUDE_SECONDARY_OUTPUT=False,
-    SECONDARY_FIELD_NAMES=[]
+    SECONDARY_FIELD_NAMES=[],
+    SCALE_TO_ORIGINAL=True,
 ):
 
 
@@ -108,7 +109,8 @@ def run_model(
         binning_method=GRADIENT_BINNING_METHOD,
         num_classes=pseudo_class_bins,
         normalize_before_conflict_reduction=NORMALIZE_GRADIENTS_BEFORE_REDUCTION,
-        use_sample_weights=USE_SAMPLE_WEIGHTS
+        use_sample_weights=USE_SAMPLE_WEIGHTS,
+        scale_to_original=SCALE_TO_ORIGINAL
     )
 
     variables = model.trainable_variables
