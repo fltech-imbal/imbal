@@ -149,6 +149,7 @@ Epoch 5/10000, Training Loss: 7.130991, Validation Loss: 5.122536
 	- Can we combine sample weights / density with a method that considers **direction** to determine $w_i$
 
 Dimensions:
+- Nov paper methods with reciprocal sample weights
 - Previous paper (row 1) vs row2? (11/26 email,  sample-weighted bin gradient) vs row 3 (mini model with cos, or with $\theta^2$)
 - Label vs. cluster-based binning
 - With spare time
@@ -165,3 +166,80 @@ Dimensions:
 ---
 ## NASA
 - ...
+
+---
+# 12/4/26
+
+## Thesis 
+
+- Thought: using weights of samples to determine magnitude of each conflict-reduced class gradient before summing to produce final conflict-reduced gradient?
+- What are desirable "bin-level" weights 
+	- Loss-based weighting of bins
+		- Lowest loss gets fixed "1" weight, other bins get higher weight proportionally to lowest loss
+	- Can we "spread out the pain"?
+
+$$
+\begin{array}{l}
+\underset{g'}{\arg\max}\frac{1}{N}\sum_i^N\cos(g',g_i), \\
+
+\text{s.t.} ~~ \forall i, \cos(g', g_i)\ge0
+\end{array}
+$$
+
+| Method                     | Considerations                                          |
+| -------------------------- | ------------------------------------------------------- |
+| November paper             | direction (through orthogonal projection), no magnitude |
+| $w_i \cdot g_i$            | changing magnitude in order to change the direction     |
+| $\max \sum_i\cos(g', g_i)$ | only direction, no magnitude                            |
+## TODO:
+- **Row three**
+	- Try to create a model that learns $w$ values
+		- Save binned gradients from normal training to use as training data for $w$ model
+- New mini-model loss: Minimize $\theta^2$ between $g'$ and all $g_i$
+- Switch from label-based binning to clustering
+
+# Top priority
+
+- Mini-model loss function
+	- Doubling checking on the tiny network:
+		- Custom layer with no input
+		- Sigmoid is used to ensure w_k is between 0 and 1
+		- W_k's sum to 1 via linear normalization: w_k / sum_k w_k
+		- Loss = sum_k h( cos(g', g_k) ) (!!!)
+			- mean of -log, not -log of mean
+		- where h() is a nonlinear function that maps \[-1, 1] to \[large, 0]
+		- And g' = sum_k w_k g_k
+	- **After some runs, are there still negatives? Look at the cosine similarities, draw those cases... and see if there is a better solution? Can we make a loss function that better enforces that situation?**
+
+- **Focus on row two, and related papers**
+	- Maybe read papers which methods pull from (CAGrad)
+	- What is an alternative (third) heuristic to optimize to find the weights (something other than the "row 3" heuristic)
+	- Look at spreadsheet from 11/25 meeting
+		- What could be **bin weight** and **bin gradient**
+	- Can we combine sample weights / density with a method that considers **direction** to determine $w_i$
+
+Dimensions:
+- Previous paper (row 1) vs row2? (11/26 email,  sample-weighted bin gradient) vs row 3 (mini model with cos, or with $\theta^2$)
+- Label vs. cluster-based binning
+- With spare time
+	- sample weights in row 3 method
+	- number of bins
+	- General $g'$ model
+## Things to try
+- Loss-based weighting (?)
+
+---
+## Paper
+- ...
+
+---
+## NASA
+- Start preparing presentation for January/February
+	- Can follow paper outline
+		- Brief overview of components
+		- ~60% of presentation is the `imbal` tool applied to SEP-C regression, SEP-C classification, and SEP-E regression
+		- Confusion matrix for classification was taken out in paper, but can be included in the presentation
+		- ~40 minute presentation
+	- Even though there have been additions, we are *strictly* sticking to content within the `imbal` paper
+
+
