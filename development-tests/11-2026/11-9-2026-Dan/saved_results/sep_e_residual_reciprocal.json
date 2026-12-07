@@ -1,19 +1,19 @@
 {
-  "median_seed": 44,
+  "median_seed": 45,
   "average_test": {
     "routed": {
-      "aore": 0.3428202761146574,
-      "overall_mae": 0.3390074594949638,
-      "common_mae": 0.3375308195324235,
-      "rare_mae": 0.34663309273435106,
-      "overall_mse": 0.30283459517697076
+      "aore": 0.3829079573719294,
+      "overall_mae": 0.359211313385559,
+      "common_mae": 0.35003400039661786,
+      "rare_mae": 0.4066046013582999,
+      "overall_mse": 0.33401031443183576
     },
     "full_sum": {
-      "aore": 0.34827843153581145,
-      "overall_mae": 0.3512793950699583,
-      "common_mae": 0.35244161794156426,
-      "rare_mae": 0.3452774680016646,
-      "overall_mse": 0.31120236754601527
+      "aore": 0.38929721076932833,
+      "overall_mae": 0.3719189017377588,
+      "common_mae": 0.3651885739625267,
+      "rare_mae": 0.4066755198008979,
+      "overall_mse": 0.34203261782502337
     }
   },
   "runs": [
@@ -70,8 +70,8 @@
           "accepted": true
         },
         {
-          "validation_mse": 0.2035595160012766,
-          "validation_aore": 0.2699704167930984,
+          "validation_mse": 0.20815308568636096,
+          "validation_aore": 0.26932484201162155,
           "accepted": false,
           "held_out_comparison": {
             "expert_1": {
@@ -82,25 +82,25 @@
               "overall_mse": 0.18336623758548368
             },
             "two_expert_sum": {
-              "aore": 0.2699704167930984,
-              "overall_mae": 0.2727180531575877,
-              "common_mae": 0.273147625726111,
-              "rare_mae": 0.2672227804286092,
-              "overall_mse": 0.2035595160012766
+              "aore": 0.26932484201162155,
+              "overall_mae": 0.29114162448379305,
+              "common_mae": 0.29455251662534754,
+              "rare_mae": 0.24750805953945007,
+              "overall_mse": 0.20815308568636096
             },
             "oracle": {
-              "aore": 0.18530504903149414,
-              "overall_mae": 0.19351656339608328,
-              "common_mae": 0.1948003727686232,
-              "rare_mae": 0.17709353466690497,
-              "overall_mse": 0.14345197257677297
+              "aore": 0.16888552344641902,
+              "overall_mae": 0.1887258776222523,
+              "common_mae": 0.19182776985729327,
+              "rare_mae": 0.14904516927058575,
+              "overall_mse": 0.1333913199777633
             },
             "rare_rows": 2876,
-            "rare_improved": 1235,
-            "rare_worsened": 1641,
+            "rare_improved": 1386,
+            "rare_worsened": 1490,
             "rare_tied": 0,
-            "median_rare_error_reduction": -0.04541957378387451,
-            "largest_share_of_rare_gains": 0.00470445748604927
+            "median_rare_error_reduction": -0.011341333389282227,
+            "largest_share_of_rare_gains": 0.006139836587543962
           }
         }
       ],
@@ -139,8 +139,8 @@
     },
     {
       "seed": 43,
-      "accepted_experts": 3,
-      "attempted_experts": 4,
+      "accepted_experts": 1,
+      "attempted_experts": 2,
       "validation_history": [
         {
           "rarity_search": {
@@ -190,9 +190,9 @@
           "accepted": true
         },
         {
-          "validation_mse": 0.19719255433354746,
-          "validation_aore": 0.23974527857635997,
-          "accepted": true,
+          "validation_mse": 0.2027653783005857,
+          "validation_aore": 0.2686313008090343,
+          "accepted": false,
           "held_out_comparison": {
             "expert_1": {
               "aore": 0.2509133992240992,
@@ -202,68 +202,58 @@
               "overall_mse": 0.18703670458771562
             },
             "two_expert_sum": {
-              "aore": 0.23974527857635997,
-              "overall_mae": 0.2622820741126359,
-              "common_mae": 0.2658055349569907,
-              "rare_mae": 0.21720848304008408,
-              "overall_mse": 0.19719255433354746
+              "aore": 0.2686313008090343,
+              "overall_mae": 0.27603782407540256,
+              "common_mae": 0.2771957790597234,
+              "rare_mae": 0.26122477754266604,
+              "overall_mse": 0.2027653783005857
             },
             "oracle": {
-              "aore": 0.1852606798862911,
-              "overall_mae": 0.2036314350248605,
-              "common_mae": 0.20650356634928907,
-              "rare_mae": 0.1668899247477217,
-              "overall_mse": 0.1465254119988685
+              "aore": 0.17709753946870344,
+              "overall_mae": 0.19786064817053856,
+              "common_mae": 0.20110680623237312,
+              "rare_mae": 0.15633443076686832,
+              "overall_mse": 0.1443615901289373
             },
             "rare_rows": 2876,
-            "rare_improved": 1748,
-            "rare_worsened": 1128,
+            "rare_improved": 1483,
+            "rare_worsened": 1393,
             "rare_tied": 0,
-            "median_rare_error_reduction": 0.08452475070953369,
-            "largest_share_of_rare_gains": 0.0015263274082571038
+            "median_rare_error_reduction": 0.01883828639984131,
+            "largest_share_of_rare_gains": 0.005975006569962308
           }
-        },
-        {
-          "validation_mse": 0.19050912481462895,
-          "validation_aore": 0.22368281289811628,
-          "accepted": true
-        },
-        {
-          "validation_mse": 0.19062693987362506,
-          "validation_aore": 0.23451258065832709,
-          "accepted": false
         }
       ],
       "training": {
         "routed": {
-          "aore": 0.23899658067237917,
-          "overall_mae": 0.3059066769150249,
-          "common_mae": 0.3163675742428414,
-          "rare_mae": 0.17208648442973348,
-          "overall_mse": 0.2407419073199894
+          "aore": 0.4155196242360557,
+          "overall_mae": 0.36983741401728987,
+          "common_mae": 0.3626953392387206,
+          "rare_mae": 0.4612018344548216,
+          "overall_mse": 0.4397566004067175
         },
         "full_sum": {
-          "aore": 0.24219697987196176,
-          "overall_mae": 0.31116609080080193,
-          "common_mae": 0.3219488998047075,
-          "rare_mae": 0.17322786894312156,
-          "overall_mse": 0.25616130680896076
+          "aore": 0.4155196242360557,
+          "overall_mae": 0.36983741401728987,
+          "common_mae": 0.3626953392387206,
+          "rare_mae": 0.4612018344548216,
+          "overall_mse": 0.4397566004067175
         }
       },
       "test": {
         "routed": {
-          "aore": 0.24854627822187092,
-          "overall_mae": 0.29883563716649375,
-          "common_mae": 0.3183118628849315,
-          "rare_mae": 0.1982569192772481,
-          "overall_mse": 0.2685161112898657
+          "aore": 0.4465984429187434,
+          "overall_mae": 0.3913806003803028,
+          "common_mae": 0.3699956555821784,
+          "rare_mae": 0.501816285457184,
+          "overall_mse": 0.41892166088200933
         },
         "full_sum": {
-          "aore": 0.24446238711254042,
-          "overall_mae": 0.29780057082425543,
-          "common_mae": 0.31845755526752073,
-          "rare_mae": 0.1911242034008254,
-          "overall_mse": 0.2720913061607837
+          "aore": 0.4465984429187434,
+          "overall_mae": 0.3913806003803028,
+          "common_mae": 0.3699956555821784,
+          "rare_mae": 0.501816285457184,
+          "overall_mse": 0.41892166088200933
         }
       }
     },
@@ -320,8 +310,8 @@
           "accepted": true
         },
         {
-          "validation_mse": 0.19155602938516972,
-          "validation_aore": 0.2509774554973394,
+          "validation_mse": 0.18615803974485004,
+          "validation_aore": 0.24647016143196482,
           "accepted": false,
           "held_out_comparison": {
             "expert_1": {
@@ -332,25 +322,25 @@
               "overall_mse": 0.1768789677198142
             },
             "two_expert_sum": {
-              "aore": 0.2509774554973394,
-              "overall_mae": 0.26116191021750323,
-              "common_mae": 0.2627541741828856,
-              "rare_mae": 0.2407930007771756,
-              "overall_mse": 0.19155602938516972
+              "aore": 0.24647016143196482,
+              "overall_mae": 0.2654123080931287,
+              "common_mae": 0.26837377224455206,
+              "rare_mae": 0.22752801477080095,
+              "overall_mse": 0.18615803974485004
             },
             "oracle": {
-              "aore": 0.16369870101541334,
-              "overall_mae": 0.17940052174058704,
-              "common_mae": 0.18185538496287507,
-              "rare_mae": 0.14799688029023966,
-              "overall_mse": 0.1327333403836654
+              "aore": 0.16566723739906364,
+              "overall_mae": 0.18894522891763157,
+              "common_mae": 0.19258457025694833,
+              "rare_mae": 0.1423892458804957,
+              "overall_mse": 0.13853174586310177
             },
             "rare_rows": 2876,
-            "rare_improved": 1583,
-            "rare_worsened": 1293,
+            "rare_improved": 1554,
+            "rare_worsened": 1322,
             "rare_tied": 0,
-            "median_rare_error_reduction": 0.04902505874633789,
-            "largest_share_of_rare_gains": 0.006378931452871379
+            "median_rare_error_reduction": 0.0399622917175293,
+            "largest_share_of_rare_gains": 0.0029578031081563413
           }
         }
       ],
@@ -440,8 +430,8 @@
           "accepted": true
         },
         {
-          "validation_mse": 0.1584751731828753,
-          "validation_aore": 0.23754091636057056,
+          "validation_mse": 0.15641064049526093,
+          "validation_aore": 0.2456748870721385,
           "accepted": true,
           "held_out_comparison": {
             "expert_1": {
@@ -452,63 +442,63 @@
               "overall_mse": 0.15209663687059014
             },
             "two_expert_sum": {
-              "aore": 0.23754091636057056,
-              "overall_mae": 0.2447259157229902,
-              "common_mae": 0.24584923708779785,
-              "rare_mae": 0.23035591699815094,
-              "overall_mse": 0.1584751731828753
+              "aore": 0.2456748870721385,
+              "overall_mae": 0.2420353971712986,
+              "common_mae": 0.24146638991654523,
+              "rare_mae": 0.2493143769729784,
+              "overall_mse": 0.15641064049526093
             },
             "oracle": {
-              "aore": 0.16522427100611287,
-              "overall_mae": 0.17108393624157087,
-              "common_mae": 0.1720000514445921,
-              "rare_mae": 0.1593646057706549,
-              "overall_mse": 0.10556460447581453
+              "aore": 0.16904320778635323,
+              "overall_mae": 0.17127621473160126,
+              "common_mae": 0.17162532880702913,
+              "rare_mae": 0.1668102008411052,
+              "overall_mse": 0.10598192919939846
             },
             "rare_rows": 2876,
-            "rare_improved": 1488,
-            "rare_worsened": 1388,
+            "rare_improved": 1447,
+            "rare_worsened": 1429,
             "rare_tied": 0,
-            "median_rare_error_reduction": 0.020915985107421875,
-            "largest_share_of_rare_gains": 0.0017437889992349205
+            "median_rare_error_reduction": 0.0024881362915039062,
+            "largest_share_of_rare_gains": 0.0019696569730969587
           }
         },
         {
-          "validation_mse": 0.1628776449349361,
-          "validation_aore": 0.2983778595826333,
+          "validation_mse": 0.16186997502413972,
+          "validation_aore": 0.26068113216178623,
           "accepted": false
         }
       ],
       "training": {
         "routed": {
-          "aore": 0.36983332925029916,
-          "overall_mae": 0.2708055528728566,
-          "common_mae": 0.2553232944476154,
-          "rare_mae": 0.4688611056277417,
-          "overall_mse": 0.17902766984832894
+          "aore": 0.3751041594668584,
+          "overall_mae": 0.28513781744570893,
+          "common_mae": 0.27107224708052036,
+          "rare_mae": 0.4650705014880078,
+          "overall_mse": 0.19040014014673495
         },
         "full_sum": {
-          "aore": 0.40822407646347136,
-          "overall_mae": 0.34758704729920104,
-          "common_mae": 0.3381068974866685,
-          "rare_mae": 0.4688611056277417,
-          "overall_mse": 0.22138332859952958
+          "aore": 0.4129736417972794,
+          "overall_mae": 0.360876782106551,
+          "common_mae": 0.3527318244554659,
+          "rare_mae": 0.4650705014880078,
+          "overall_mse": 0.23238769224417477
         }
       },
       "test": {
         "routed": {
-          "aore": 0.3949187880719667,
-          "overall_mae": 0.3239876542804629,
-          "common_mae": 0.29651721518201923,
-          "rare_mae": 0.4658499218634705,
-          "overall_mse": 0.24140945802459599
+          "aore": 0.3973050296614541,
+          "overall_mae": 0.3324619605196299,
+          "common_mae": 0.3073493268057442,
+          "rare_mae": 0.46214809880327823,
+          "overall_mse": 0.24688250470677747
         },
         "full_sum": {
-          "aore": 0.4221850373547732,
-          "overall_mae": 0.3785201528460759,
-          "common_mae": 0.36160947503056884,
-          "rare_mae": 0.4658499218634705,
-          "overall_mse": 0.2744026441678468
+          "aore": 0.42514287771615467,
+          "overall_mae": 0.38813765662903116,
+          "common_mae": 0.37380615482072316,
+          "rare_mae": 0.46214809880327823,
+          "overall_mse": 0.28172354084166157
         }
       }
     },
@@ -647,18 +637,18 @@
       "overall_mse": 0.17026259635766566
     },
     "two_expert_sum": {
-      "aore": 0.24634256639818947,
-      "overall_mae": 0.25722843651934285,
-      "common_mae": 0.25893036158082183,
-      "rare_mae": 0.23545669627703608,
-      "overall_mse": 0.18131205926837796
+      "aore": 0.25271599121766763,
+      "overall_mae": 0.263976276641924,
+      "common_mae": 0.2657367387592985,
+      "rare_mae": 0.24145570579341125,
+      "overall_mse": 0.18185283353321563
     },
     "oracle": {
-      "aore": 0.174272913215838,
-      "overall_mae": 0.18539111544283665,
-      "common_mae": 0.18712936390603954,
-      "rare_mae": 0.16315471098883924,
-      "overall_mse": 0.12707729258233535
+      "aore": 0.17051387464808357,
+      "overall_mae": 0.18522621805062106,
+      "common_mae": 0.18752638383169243,
+      "rare_mae": 0.155801531245546,
+      "overall_mse": 0.12587554372915122
     }
   }
 }

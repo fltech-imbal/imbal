@@ -1,6 +1,6 @@
 # November 8 · SEP-C sequential expert regression
 
-Run `sequential_ensemble_runner_sep_c.py` in PyCharm with the project interpreter. Edit
+Run `sequential_weighted_kde_ensemble_runner_sep_c.py` in PyCharm with the project interpreter. Edit
 `create_settings()` in the runner to change the experiment. The default
 reads October 7's pseudolabeled training and testing CSVs, using the 22 normalized
 input columns and the logarithmic target `ln_peak_intensity`.

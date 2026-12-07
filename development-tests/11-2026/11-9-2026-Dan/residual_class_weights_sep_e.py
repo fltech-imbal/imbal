@@ -12,7 +12,7 @@ def create_settings():
         run_name="sep_e_residual_class_weights",
         expert_mode="residual_class",
         rarity_candidates=tuple(float(weight) for weight in range(1, 11)),
-        minimum_relative_improvement=0.01,
+        minimum_relative_improvement=0.005,
         load_saved_model=False,
     )
 

@@ -39,7 +39,11 @@ def expert_weights(targets, previous_predictions, settings, rarity=None):
         return rarity
 
     errors = error_weights(targets, prefix_prediction(previous_predictions, settings.residual))
-    return errors if rarity is None else rarity * errors
+    if rarity is None:
+        return errors
+    # Each component already averages one; their product must be rescaled too.
+    weights = rarity.astype("float64") * errors
+    return (weights / weights.mean()).astype("float32")
 
 
 def router_targets(targets, expert_predictions, prefix_size, residual=False):
@@ -88,7 +92,17 @@ def fit_for_validation(model, features, targets, weights, validation_data, setti
     if not np.isfinite(losses).all():
         raise ValueError(f"Nonfinite validation loss while fitting {model.name}.")
 
-    return int(np.argmin(losses) + 1)
+    best_epoch = int(np.argmin(losses) + 1)
+    if stopping.stopped_epoch > 0:
+        print(f"{model.name}: training stopped at epoch {stopping.stopped_epoch + 1}: "
+              f"validation loss did not improve for {settings.early_stopping_patience} epochs. "
+              f"Best validation loss {losses[best_epoch - 1]:.6f} at epoch {best_epoch}; "
+              "restored best weights.")
+    else:
+        print(f"{model.name}: training stopped after reaching the epoch limit "
+              f"({settings.maximum_epochs}); best validation loss "
+              f"{losses[best_epoch - 1]:.6f} at epoch {best_epoch}.")
+    return best_epoch
 
 
 def fit_expert_candidate(features, targets, folds, seed, settings, expert_number):
@@ -163,6 +177,17 @@ def select_experts(features, targets, folds, seed, settings):
         print(f"Expert {expert_number}: validation ensemble {score_name} {score:.6f}, "
               f"accepted={accepted}")
         if not accepted:
+            if score > previous_score:
+                reason = (f"validation {score_name} worsened from "
+                          f"{previous_score:.6f} to {score:.6f}")
+            elif previous_score == 0:
+                reason = f"previous validation {score_name} is already zero"
+            else:
+                improvement = (previous_score - score) / previous_score
+                reason = (f"validation {score_name} improvement {improvement:.3%} "
+                          f"was below the required {settings.minimum_relative_improvement:.1%} "
+                          f"({previous_score:.6f} -> {score:.6f})")
+            print(f"Stopping ensemble growth and rejecting expert {expert_number}: {reason}.")
             break
 
         selected_epochs.append(candidate.epochs)
@@ -170,11 +195,15 @@ def select_experts(features, targets, folds, seed, settings):
         for fold, predictions in zip(folds, candidate.fold_predictions):
             fold.predictions = predictions
         if settings.rarity_weighted and score == 0:
+            print(f"Stopping ensemble growth: validation {score_name} is zero; "
+                  "no further improvement is possible.")
             break
         if not meets_growth_threshold:
-            print(f"Keeping expert {expert_number} and stopping: validation MSE improvement "
+            print(f"Keeping expert {expert_number} and stopping ensemble growth: validation MSE improvement "
                   f"was below {settings.minimum_relative_improvement:.1%}.")
             break
+    else:
+        print(f"Stopping ensemble growth: reached the maximum of {settings.maximum_experts} experts.")
 
     return selected_epochs, validation_history
 
