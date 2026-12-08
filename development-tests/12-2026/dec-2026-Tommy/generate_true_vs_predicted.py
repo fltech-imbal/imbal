@@ -5,7 +5,7 @@ import numpy as np
 import imbal
 import gc
 
-MODE = 'E'
+MODE = 'C'
 
 if MODE == 'E':
     PATH = 'models-sep-e'
@@ -31,8 +31,6 @@ print(np.min(y_test), np.max(y_test))
 count = 0
 for index, filename in enumerate(os.listdir(PATH)):
     if not '.' in filename:
-        continue
-    if 'unscaled' not in filename:
         continue
 
     file_prefix = filename.split('.')[0]

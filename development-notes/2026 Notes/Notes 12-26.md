@@ -193,23 +193,23 @@ $$
 | $\max \sum_i\cos(g', g_i)$ | only direction, no magnitude                            |
 ## TODO:
 - **Row three**
-	- Try to create a model that learns $w$ values
+	- Try to create a model that learns $w$ values 
 		- Save binned gradients from normal training to use as training data for $w$ model
-- New mini-model loss: Minimize $\theta^2$ between $g'$ and all $g_i$
-- Switch from label-based binning to clustering
+- New mini-model loss: Minimize $\theta^2$ between $g'$ and all $g_i$ $\checkmark$
+- Switch from label-based binning to clustering $\checkmark$
 
 # Top priority
 
-- Mini-model loss function
-	- Doubling checking on the tiny network:
-		- Custom layer with no input
-		- Sigmoid is used to ensure w_k is between 0 and 1
-		- W_k's sum to 1 via linear normalization: w_k / sum_k w_k
-		- Loss = sum_k h( cos(g', g_k) ) (!!!)
-			- mean of -log, not -log of mean
-		- where h() is a nonlinear function that maps \[-1, 1] to \[large, 0]
-		- And g' = sum_k w_k g_k
-	- **After some runs, are there still negatives? Look at the cosine similarities, draw those cases... and see if there is a better solution? Can we make a loss function that better enforces that situation?**
+- Mini-model loss function $\checkmark$
+	- Doubling checking on the tiny network: $\checkmark$
+		- Custom layer with no input $\checkmark$
+		- Sigmoid is used to ensure w_k is between 0 and 1 $\checkmark$
+		- W_k's sum to 1 via linear normalization: w_k / sum_k w_k $\checkmark$
+		- Loss = sum_k h( cos(g', g_k) ) (!!!) $\checkmark$
+			- mean of -log, not -log of mean $\checkmark$
+		- where h() is a nonlinear function that maps \[-1, 1] to \[large, 0] $\checkmark$
+		- And g' = sum_k w_k g_k $\checkmark$
+	- **After some runs, are there still negatives? Look at the cosine similarities, draw those cases... and see if there is a better solution? Can we make a loss function that better enforces that situation?** $\checkmark$
 
 - **Focus on row two, and related papers**
 	- Maybe read papers which methods pull from (CAGrad)
@@ -219,14 +219,14 @@ $$
 	- Can we combine sample weights / density with a method that considers **direction** to determine $w_i$
 
 Dimensions:
-- Previous paper (row 1) vs row2? (11/26 email,  sample-weighted bin gradient) vs row 3 (mini model with cos, or with $\theta^2$)
-- Label vs. cluster-based binning
+- Previous paper (row 1) vs row2? (11/26 email,  sample-weighted bin gradient) vs row 3 (mini model with cos, or with $\theta^2$) $\checkmark$
+- Label vs. cluster-based binning $\checkmark$
 - With spare time
 	- sample weights in row 3 method
 	- number of bins
 	- General $g'$ model
 ## Things to try
-- Loss-based weighting (?)
+- Loss-based weighting (?, doesn't work for k-means clustering)
 
 ---
 ## Paper
@@ -234,12 +234,95 @@ Dimensions:
 
 ---
 ## NASA
-- Start preparing presentation for January/February
-	- Can follow paper outline
-		- Brief overview of components
-		- ~60% of presentation is the `imbal` tool applied to SEP-C regression, SEP-C classification, and SEP-E regression
-		- Confusion matrix for classification was taken out in paper, but can be included in the presentation
-		- ~40 minute presentation
-	- Even though there have been additions, we are *strictly* sticking to content within the `imbal` paper
+- Start preparing presentation for January/February $\checkmark$
+	- Can follow paper outline $\checkmark$
+		- Brief overview of components $\checkmark$
+		- ~60% of presentation is the `imbal` tool applied to SEP-C regression, SEP-C classification, and SEP-E regression $\checkmark$
+		- Confusion matrix for classification was taken out in paper, but can be included in the presentation $\checkmark$
+		- ~40 minute presentation $\checkmark$
+	- Even though there have been additions, we are *strictly* sticking to content within the `imbal` paper $\checkmark$
 
+---
 
+# 12/8/26
+
+## Thesis 
+
+- Thought: using weights of samples to determine magnitude of each conflict-reduced class gradient before summing to produce final conflict-reduced gradient?
+- What are desirable "bin-level" weights 
+	- Loss-based weighting of bins
+		- Lowest loss gets fixed "1" weight, other bins get higher weight proportionally to lowest loss
+	- Can we "spread out the pain"?
+
+$$
+\begin{array}{l}
+\underset{g'}{\arg\max}\frac{1}{N}\sum_i^N\cos(g',g_i), \\
+
+\text{s.t.} ~~ \forall i, \cos(g', g_i)\ge0
+\end{array}
+$$
+
+| Method                     | Considerations                                          |
+| -------------------------- | ------------------------------------------------------- |
+| November paper             | direction (through orthogonal projection), no magnitude |
+| $w_i \cdot g_i$            | changing magnitude in order to change the direction     |
+| $\max \sum_i\cos(g', g_i)$ | only direction, no magnitude                            |
+
+### SEP-E
+
+| Method                | Bin method | Normalization before conflict reduction | Weights?      | MAE    | MAE_R  | AORE       |
+| --------------------- | ---------- | --------------------------------------- | ------------- | ------ | ------ | ---------- |
+| End Sum               | Label      |                                         | Sample (RI)   | 0.2464 | 0.2297 | 0.2381     |
+| End Sum               | Label      |                                         | Centroid (RI) | 0.2336 | 0.2293 | **0.2315** |
+| End Sum               | Label      | $\checkmark$                            | Sample (RI)   | 0.241  | 0.2244 | 0.2327     |
+| End Sum               | Label      | $\checkmark$                            | Centroid (RI) | 0.2480 | 0.2746 | 0.2613     |
+| End Sum               | Cluster    |                                         | Sample (RI)   | 0.2605 | 0.2227 | 0.2416     |
+| End Sum               | Cluster    |                                         | Centroid (RI) | 0.2752 | 0.2833 | 0.2792     |
+| End Sum               | Cluster    | $\checkmark$                            | Sample (RI)   | 0.2950 | 0.2144 | 0.2547     |
+| End Sum               | Cluster    | $\checkmark$                            | Centroid (RI) | 0.2706 | 0.2917 | 0.2811     |
+| Mini Model (Cos)      | Label      |                                         | 1             | 0.2363 | 0.2481 | 0.2422     |
+| Mini Model (Cos)      | Cluster    |                                         | 1             | 0.2566 | 0.3041 | 0.2804     |
+| Mini Model ($\theta$) | Label      |                                         | 1             | 0.2405 | 0.2612 | 0.2508     |
+| Mini Model ($\theta$) | Cluster    |                                         | 1             | 0.2515 | 0.268  | 0.2598     |
+### SEP-C
+| Method                | Bin method | Normalization before conflict reduction | Weights?      | MAE    | MAE_R  | AORE       |
+| --------------------- | ---------- | --------------------------------------- | ------------- | ------ | ------ | ---------- |
+| End Sum               | Label      |                                         | Sample (RI)   | 0.2346 | 3.0155 | 1.625      |
+| End Sum               | Label      |                                         | Centroid (RI) | 0.2458 | 3.2648 | 1.7553     |
+| End Sum               | Label      | $\checkmark$                            | Sample (RI)   | 0.5752 | 2.8699 | 1.7225     |
+| End Sum               | Label      | $\checkmark$                            | Centroid (RI) | 0.2754 | 3.3368 | 1.8061     |
+| End Sum               | Cluster    |                                         | Sample (RI)   | 0.2186 | 2.7889 | **1.5038** |
+| End Sum               | Cluster    |                                         | Centroid (RI) | 0.3046 | 3.3096 | 1.8071     |
+| End Sum               | Cluster    | $\checkmark$                            | Sample (RI)   | 0.2748 | 3.5715 | 1.9231     |
+| End Sum               | Cluster    | $\checkmark$                            | Centroid (RI) | 0.5766 | 2.8349 | 1.7058     |
+| Mini Model (Cos)      | Label      |                                         | 1             | 0.7518 | 2.4533 | 1.6025     |
+| Mini Model (Cos)      | Cluster    |                                         | 1             | 0.2736 | 4.5386 | 2.4061     |
+| Mini Model ($\theta$) | Label      |                                         | 1             | 1.4796 | 4.0701 | 2.7749     |
+| Mini Model ($\theta$) | Cluster    |                                         | 1             | 0.5753 | 4.0704 | 2.3228     |
+
+# Top priority
+
+- **Focus on row two, and related papers**
+	- Maybe read papers which methods pull from (CAGrad)
+	- What is an alternative (third) heuristic to optimize to find the weights (something other than the "row 3" heuristic)
+	- Look at spreadsheet from 11/25 meeting
+		- What could be **bin weight** and **bin gradient**
+	- Can we combine sample weights / density with a method that considers **direction** to determine $w_i$
+
+Dimensions:
+- Previous paper (row 1) vs row2? (11/26 email,  sample-weighted bin gradient) vs row 3 (mini model with cos, or with $\theta^2$) $\checkmark$
+- Label vs. cluster-based binning $\checkmark$
+- With spare time
+	- sample weights in row 3 method
+	- number of bins
+	- General $g'$ model
+## Things to try
+- Loss-based weighting (?, doesn't work for k-means clustering)
+
+---
+## Paper
+- ...
+
+---
+## NASA
+- Continue working on presentation

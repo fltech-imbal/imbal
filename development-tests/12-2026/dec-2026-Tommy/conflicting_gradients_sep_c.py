@@ -35,7 +35,9 @@ def run_model(
     USE_SAMPLE_WEIGHTS=False,
     EARLY_STOPPING_DELTA=0,
     INCLUDE_SECONDARY_OUTPUT=False,
-    SECONDARY_FIELD_NAMES=[]
+    SECONDARY_FIELD_NAMES=[],
+    SCALE_TO_ORIGINAL=True,
+    WEIGHT_AFTER_CENTROIDS=False
 ):
 
     (x_train, y_train), (x_val, y_val), (x_test, y_test) = load_sep_c_data(
@@ -91,7 +93,7 @@ def run_model(
         x_train,
         [y_train, y_train_pseudo_class],
         batch_size=BATCH_SIZE,
-        sample_weight=training_weights,
+        sample_weights=training_weights,
         shuffle=True,
         multi_output=True,
         mode=imbal.util.backend.constants.ModelType.REGRESSION
@@ -103,6 +105,8 @@ def run_model(
         num_classes=num_pseudo_classes,
         normalize_before_conflict_reduction=NORMALIZE_GRADIENTS_BEFORE_REDUCTION,
         use_sample_weights=USE_SAMPLE_WEIGHTS,
+        scale_to_original=SCALE_TO_ORIGINAL,
+        weight_after_centroids=WEIGHT_AFTER_CENTROIDS
     )
 
     variables = model.trainable_variables

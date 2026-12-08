@@ -1,0 +1,24 @@
+sep_c_end_sum_clustered_normalized_weighted_centroids
+119.0 0.5766 2.8349 1.7058
+sep_c_end_sum_clustered_normalized_weighted_gradients
+171.6 0.2748 3.5715 1.9231
+sep_c_end_sum_clustered_weighted_centroids
+136.2 0.3046 3.3096 1.8071
+sep_c_end_sum_clustered_weighted_gradients
+201.0 0.2186 2.7889 1.5038
+sep_c_end_sum_normalized_weighted_centroids
+376.2 0.2754 3.3368 1.8061
+sep_c_end_sum_normalized_weighted_gradients
+209.8 0.5752 2.8699 1.7225
+sep_c_end_sum_weighted_centroids
+200.0 0.2458 3.2648 1.7553
+sep_c_end_sum_weighted_gradients
+303.8 0.2346 3.0155 1.625
+sep_c_mini_model
+380.2 0.7518 2.4533 1.6025
+sep_c_mini_model_arccos
+65.4 1.4796 4.0701 2.7749
+sep_c_mini_model_arccos_clustered
+245.8 0.5753 4.0704 2.3228
+sep_c_mini_model_clustered
+391.2 0.2736 4.5386 2.4061

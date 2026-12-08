@@ -37,6 +37,7 @@ def run_model(
     INCLUDE_SECONDARY_OUTPUT=False,
     SECONDARY_FIELD_NAMES=[],
     SCALE_TO_ORIGINAL=True,
+    WEIGHT_AFTER_CENTROIDS=False
 ):
 
 
@@ -110,7 +111,8 @@ def run_model(
         num_classes=pseudo_class_bins,
         normalize_before_conflict_reduction=NORMALIZE_GRADIENTS_BEFORE_REDUCTION,
         use_sample_weights=USE_SAMPLE_WEIGHTS,
-        scale_to_original=SCALE_TO_ORIGINAL
+        scale_to_original=SCALE_TO_ORIGINAL,
+        weight_after_centroids=WEIGHT_AFTER_CENTROIDS
     )
 
     variables = model.trainable_variables

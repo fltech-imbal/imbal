@@ -1,5 +1,5 @@
 import tensorflow as tf
-
+import math
 
 @tf.function(reduce_retracing=True)
 def cosine_similarity(a, b):
@@ -18,10 +18,13 @@ def project(vec_1, vec_2):
     ) * vec_2
 
 @tf.function(reduce_retracing=True)
-def get_class_centroids(gradients, loss, labels, sample_weights, num_classes):
+def get_class_centroids(gradients, loss, labels, sample_weights, num_classes, weight_after_centroids):
     labels = tf.reshape(labels, [-1])
 
-    weighted_gradients = gradients * sample_weights
+    if weight_after_centroids:
+        weighted_gradients = gradients
+    else:
+        weighted_gradients = gradients * sample_weights
 
     centroids = tf.math.unsorted_segment_sum(
         data=weighted_gradients,
@@ -35,9 +38,15 @@ def get_class_centroids(gradients, loss, labels, sample_weights, num_classes):
         num_segments=num_classes
     )
 
-    return centroids, per_bin_loss
+    centroid_weights = tf.math.unsorted_segment_mean(
+        data=sample_weights,
+        segment_ids=labels,
+        num_segments=num_classes
+    )
 
-def spherical_kmeans(vectors, loss, num_classes, max_iterations=100, tolerance=1e-5):
+    return centroids, per_bin_loss, centroid_weights
+
+def spherical_kmeans(vectors, loss, num_classes, sample_weights, weight_after_centroids, max_iterations=100, tolerance=1e-5, ):
     vectors = tf.convert_to_tensor(vectors, dtype=tf.float32)
 
     normalized_vectors = tf.math.l2_normalize(vectors, axis=1)
@@ -51,6 +60,7 @@ def spherical_kmeans(vectors, loss, num_classes, max_iterations=100, tolerance=1
     labels = None
 
     for _ in tf.range(max_iterations):
+
         similarities = tf.matmul(
             normalized_vectors,
             centroids,
@@ -63,22 +73,32 @@ def spherical_kmeans(vectors, loss, num_classes, max_iterations=100, tolerance=1
             output_type=tf.int32
         )
 
-        # Sum vectors within each cluster
-        new_centroids = tf.math.unsorted_segment_sum(
-            normalized_vectors,
-            labels,
-            num_classes
-        ) / tf.cast(n, dtype=tf.float32)
+        if weight_after_centroids:
+            centroid_vectors = normalized_vectors
+            aggregation_weights = tf.ones([n, 1], dtype=tf.float32)
+        else:
+            centroid_vectors = normalized_vectors
+            aggregation_weights = sample_weights
 
-        # Preserve old centroids for empty clusters
-        counts = tf.math.unsorted_segment_sum(
-            tf.ones([n], dtype=tf.float32),
-            labels,
-            num_classes
+        new_centroids = tf.math.unsorted_segment_sum(
+            data=centroid_vectors * aggregation_weights,
+            segment_ids=labels,
+            num_segments=num_classes
+        )
+
+        weight_sums = tf.math.unsorted_segment_sum(
+            data=aggregation_weights,
+            segment_ids=labels,
+            num_segments=num_classes
+        )
+
+        new_centroids = new_centroids / tf.maximum(
+            weight_sums,
+            1e-12
         )
 
         new_centroids = tf.where(
-            counts[:, None] > 0,
+            weight_sums > 0,
             new_centroids,
             centroids
         )
@@ -91,13 +111,26 @@ def spherical_kmeans(vectors, loss, num_classes, max_iterations=100, tolerance=1
         if converged:
             break
 
-    per_bin_loss = tf.math.unsorted_segment_sum(
-        data=loss,
+    if weight_after_centroids:
+        per_bin_loss = tf.math.unsorted_segment_sum(
+            data=loss,
+            segment_ids=labels,
+            num_segments=num_classes
+        )
+    else:
+        per_bin_loss = tf.math.unsorted_segment_sum(
+            data=loss * sample_weights,
+            segment_ids=labels,
+            num_segments=num_classes
+        )
+
+    centroid_weights = tf.math.unsorted_segment_mean(
+        data=sample_weights,
         segment_ids=labels,
         num_segments=num_classes
     )
 
-    return centroids, per_bin_loss
+    return centroids, per_bin_loss, centroid_weights
 
 @tf.function(reduce_retracing=True)
 def middle_sum(class_gradients, num_classes, conflict_only=False):
@@ -204,10 +237,13 @@ def strict_conflict_reduction(vectors, num_classes):
 def log_loss(cosine_similarities):
     return tf.reduce_mean(-tf.math.log((cosine_similarities + 1.0) / 2.0))
 
+def arccos_loss(cosine_similarities):
+    return tf.reduce_mean(-tf.math.log(1 - tf.math.acos(cosine_similarities)/math.pi))
+
 def reciprocal_loss(cosine_similarities):
     return tf.reduce_mean(1 / (cosine_similarities + 1) - 0.5)
 
-def mini_model_reciprocal(
+def mini_model_arccos(
     vectors,
     num_classes,
     iterations=500,
@@ -222,7 +258,7 @@ def mini_model_reciprocal(
         learning_rate,
         max_patience,
         min_delta,
-        loss_function=reciprocal_loss,
+        loss_function=arccos_loss,
     )
 
 # @tf.function(reduce_retracing=True)
@@ -318,6 +354,7 @@ def conflict_reduction_builder(
     num_classes=3,
     normalize_before_conflict_reduction=False,
     use_sample_weights=False,
+    weight_after_centroids=False,
     scale_to_original=True
 ):
 
@@ -360,9 +397,9 @@ def conflict_reduction_builder(
 
         original_gradient = tf.reduce_mean(per_sample_gradients, axis=0)
         if binning_method == 'label':
-            binned_centroids, binned_loss = get_class_centroids(per_sample_gradients, per_sample_loss, y_pseudo_class_batch, batch_weights, num_classes)
+            binned_centroids, binned_loss, centroid_weights = get_class_centroids(per_sample_gradients, per_sample_loss, y_pseudo_class_batch, batch_weights, num_classes, weight_after_centroids)
         elif binning_method == 'clustering':
-            binned_centroids, binned_loss = spherical_kmeans(per_sample_gradients, per_sample_loss, num_classes)
+            binned_centroids, binned_loss, centroid_weights = spherical_kmeans(per_sample_gradients, per_sample_loss, num_classes, batch_weights, weight_after_centroids)
         else:
             raise NotImplementedError
 

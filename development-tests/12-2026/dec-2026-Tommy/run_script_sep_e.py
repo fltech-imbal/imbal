@@ -14,51 +14,114 @@ Label-based binning
 #         EPOCHS=10000,
 #         EARLY_STOPPING_PATIENCE=25,
 #         EARLY_STOPPING_DELTA=1e-4,
-#         LEARNING_RATE=2e-4,
-#         OUTPUT_POSTFIX=f'baseline_{i+1}',
-#         CONFLICT_REDUCTION_METHOD=None,
-#         BATCH_SIZE=4096
-#     )
-#     gc.collect()
-
-# for i in range(1):
-#     run_model(
-#         EPOCHS=10000,
-#         EARLY_STOPPING_PATIENCE=25,
-#         EARLY_STOPPING_DELTA=1e-4,
 #         LEARNING_RATE=5e-5,
-#         OUTPUT_POSTFIX=f'weighted_gradients_{i+1}',
+#         OUTPUT_POSTFIX=f'end_sum_weighted_gradients_{i+1}',
 #         CONFLICT_REDUCTION_METHOD=end_sum,
 #         USE_SAMPLE_WEIGHTS=True,
 #         BATCH_SIZE=4096
 #     )
 #     gc.collect()
 
-# for i in range(1):
+# for i in range(5):
 #     run_model(
 #         EPOCHS=10000,
 #         EARLY_STOPPING_PATIENCE=25,
 #         EARLY_STOPPING_DELTA=1e-4,
-#         LEARNING_RATE=4e-4,
-#         OUTPUT_POSTFIX=f'strict_conflict_reduction_{i+1}',
-#         CONFLICT_REDUCTION_METHOD=strict_conflict_reduction,
+#         LEARNING_RATE=5e-5,
+#         OUTPUT_POSTFIX=f'end_sum_clustered_weighted_gradients_{i+1}',
+#         CONFLICT_REDUCTION_METHOD=end_sum,
+#         USE_SAMPLE_WEIGHTS=True,
+#         BATCH_SIZE=4096,
+#         GRADIENT_BINNING_METHOD='clustering'
+#     )
+#     gc.collect()
+#
+# for i in range(5):
+#     run_model(
+#         EPOCHS=10000,
+#         EARLY_STOPPING_PATIENCE=25,
+#         EARLY_STOPPING_DELTA=1e-4,
+#         LEARNING_RATE=5e-5,
+#         OUTPUT_POSTFIX=f'end_sum_normalized_weighted_gradients_{i + 1}',
+#         CONFLICT_REDUCTION_METHOD=end_sum,
+#         NORMALIZE_GRADIENTS_BEFORE_REDUCTION=True,
+#         USE_SAMPLE_WEIGHTS=True,
 #         BATCH_SIZE=4096
 #     )
 #     gc.collect()
-
+#
+# for i in range(5):
+#     run_model(
+#         EPOCHS=10000,
+#         EARLY_STOPPING_PATIENCE=25,
+#         EARLY_STOPPING_DELTA=1e-4,
+#         LEARNING_RATE=5e-5,
+#         OUTPUT_POSTFIX=f'end_sum_clustered_normalized_weighted_gradients_{i + 1}',
+#         CONFLICT_REDUCTION_METHOD=end_sum,
+#         NORMALIZE_GRADIENTS_BEFORE_REDUCTION=True,
+#         USE_SAMPLE_WEIGHTS=True,
+#         BATCH_SIZE=4096,
+#         GRADIENT_BINNING_METHOD='clustering'
+#     )
+#     gc.collect()
+#
+# for i in range(5):
+#     run_model(
+#         EPOCHS=10000,
+#         EARLY_STOPPING_PATIENCE=25,
+#         EARLY_STOPPING_DELTA=1e-4,
+#         LEARNING_RATE=5e-5,
+#         OUTPUT_POSTFIX=f'end_sum_weighted_centroids_{i+1}',
+#         CONFLICT_REDUCTION_METHOD=end_sum,
+#         USE_SAMPLE_WEIGHTS=True,
+#         BATCH_SIZE=4096,
+#         WEIGHT_AFTER_CENTROIDS=True
+#     )
+#     gc.collect()
 
 for i in range(5):
     run_model(
         EPOCHS=10000,
         EARLY_STOPPING_PATIENCE=25,
         EARLY_STOPPING_DELTA=1e-4,
-        LEARNING_RATE=2e-4,
-        OUTPUT_POSTFIX=f'mini_model_unscaled_{i+1}',
-        CONFLICT_REDUCTION_METHOD=mini_model,
+        LEARNING_RATE=5e-5,
+        OUTPUT_POSTFIX=f'end_sum_clustered_weighted_centroids_{i+1}',
+        CONFLICT_REDUCTION_METHOD=end_sum,
+        USE_SAMPLE_WEIGHTS=True,
         BATCH_SIZE=4096,
-        INCLUDE_SECONDARY_OUTPUT=True,
-        SECONDARY_FIELD_NAMES=['weight'],
-        SCALE_TO_ORIGINAL=False
+        GRADIENT_BINNING_METHOD='clustering',
+        WEIGHT_AFTER_CENTROIDS=True
+    )
+    gc.collect()
+
+for i in range(5):
+    run_model(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=5e-5,
+        OUTPUT_POSTFIX=f'end_sum_normalized_weighted_centroids_{i + 1}',
+        CONFLICT_REDUCTION_METHOD=end_sum,
+        NORMALIZE_GRADIENTS_BEFORE_REDUCTION=True,
+        USE_SAMPLE_WEIGHTS=True,
+        BATCH_SIZE=4096,
+        WEIGHT_AFTER_CENTROIDS=True
+    )
+    gc.collect()
+
+for i in range(5):
+    run_model(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=5e-5,
+        OUTPUT_POSTFIX=f'end_sum_clustered_normalized_weighted_centroids_{i + 1}',
+        CONFLICT_REDUCTION_METHOD=end_sum,
+        NORMALIZE_GRADIENTS_BEFORE_REDUCTION=True,
+        USE_SAMPLE_WEIGHTS=True,
+        BATCH_SIZE=4096,
+        GRADIENT_BINNING_METHOD='clustering',
+        WEIGHT_AFTER_CENTROIDS=True
     )
     gc.collect()
 
@@ -68,22 +131,7 @@ for i in range(5):
 #         EARLY_STOPPING_PATIENCE=25,
 #         EARLY_STOPPING_DELTA=1e-4,
 #         LEARNING_RATE=2e-4,
-#         OUTPUT_POSTFIX=f'mini_model_reciprocal_{i+1}',
-#         CONFLICT_REDUCTION_METHOD=mini_model_reciprocal,
-#         BATCH_SIZE=4096,
-#         INCLUDE_SECONDARY_OUTPUT=True,
-#         SECONDARY_FIELD_NAMES=['weight']
-#     )
-#     gc.collect()
-
-# for i in range(5):
-#     run_model(
-#         EPOCHS=10000,
-#         EARLY_STOPPING_PATIENCE=25,
-#         EARLY_STOPPING_DELTA=1e-4,
-#         LEARNING_RATE=2e-4,
-#         OUTPUT_POSTFIX=f'clustered_mini_model_{i+1}',
-#         GRADIENT_BINNING_METHOD='clustering',
+#         OUTPUT_POSTFIX=f'mini_model_{i+1}',
 #         CONFLICT_REDUCTION_METHOD=mini_model,
 #         BATCH_SIZE=4096,
 #         INCLUDE_SECONDARY_OUTPUT=True,
@@ -91,33 +139,105 @@ for i in range(5):
 #     )
 #     gc.collect()
 
-# for i in range(1):
-#     run_model(
-#         EPOCHS=10000,
-#         EARLY_STOPPING_PATIENCE=25,
-#         EARLY_STOPPING_DELTA=1e-4,
-#         LEARNING_RATE=2e-4,
-#         OUTPUT_POSTFIX=f'tempdelete_{i+1}',
-#         CONFLICT_REDUCTION_METHOD=mini_model,
-#         BATCH_SIZE=4096,
-#         INCLUDE_SECONDARY_OUTPUT=True,
-#         SECONDARY_FIELD_NAMES=['weight']
-#     )
-#     gc.collect()
+for i in range(5):
+    run_model(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=2e-4,
+        OUTPUT_POSTFIX=f'mini_model_arccos_{i+1}',
+        CONFLICT_REDUCTION_METHOD=mini_model_arccos,
+        BATCH_SIZE=4096,
+        INCLUDE_SECONDARY_OUTPUT=True,
+        SECONDARY_FIELD_NAMES=['weight']
+    )
+    gc.collect()
+
+for i in range(5):
+    run_model(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=2e-4,
+        OUTPUT_POSTFIX=f'mini_model_clustered_{i+1}',
+        CONFLICT_REDUCTION_METHOD=mini_model,
+        BATCH_SIZE=4096,
+        INCLUDE_SECONDARY_OUTPUT=True,
+        SECONDARY_FIELD_NAMES=['weight'],
+        GRADIENT_BINNING_METHOD='clustering'
+    )
+    gc.collect()
+
+for i in range(5):
+    run_model(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=2e-4,
+        OUTPUT_POSTFIX=f'mini_model_arccos_clustered_{i+1}',
+        CONFLICT_REDUCTION_METHOD=mini_model_arccos,
+        BATCH_SIZE=4096,
+        INCLUDE_SECONDARY_OUTPUT=True,
+        SECONDARY_FIELD_NAMES=['weight'],
+        GRADIENT_BINNING_METHOD='clustering'
+    )
+    gc.collect()
 
 
-# for i in range(1):
-#     run_model(
-#         EPOCHS=10000,
-#         EARLY_STOPPING_PATIENCE=25,
-#         EARLY_STOPPING_DELTA=1e-4,
-#         LEARNING_RATE=2e-4,
-#         OUTPUT_POSTFIX=f'tempdelete_{i+1}',
-#         CONFLICT_REDUCTION_METHOD=mini_model,
-#         BATCH_SIZE=4096,
-#         # BIN_THRESHOLDS=[-np.log(10), 0, np.log(10)]
-#         BIN_THRESHOLDS=[-np.log(10), 0, np.log(10)],
-#         INCLUDE_SECONDARY_OUTPUT=True,
-#         SECONDARY_FIELD_NAMES=['weight']
-#     )
-#     gc.collect()
+for i in range(5):
+    run_model(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=2e-4,
+        OUTPUT_POSTFIX=f'mini_model_{i+1}',
+        CONFLICT_REDUCTION_METHOD=mini_model,
+        BATCH_SIZE=4096,
+        INCLUDE_SECONDARY_OUTPUT=True,
+        SECONDARY_FIELD_NAMES=['weight']
+    )
+    gc.collect()
+
+for i in range(5):
+    run_model(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=2e-4,
+        OUTPUT_POSTFIX=f'mini_model_arccos_{i+1}',
+        CONFLICT_REDUCTION_METHOD=mini_model_arccos,
+        BATCH_SIZE=4096,
+        INCLUDE_SECONDARY_OUTPUT=True,
+        SECONDARY_FIELD_NAMES=['weight']
+    )
+    gc.collect()
+
+for i in range(5):
+    run_model(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=2e-4,
+        OUTPUT_POSTFIX=f'mini_model_clustered_{i+1}',
+        CONFLICT_REDUCTION_METHOD=mini_model,
+        BATCH_SIZE=4096,
+        INCLUDE_SECONDARY_OUTPUT=True,
+        SECONDARY_FIELD_NAMES=['weight'],
+        GRADIENT_BINNING_METHOD='clustering'
+    )
+    gc.collect()
+
+for i in range(5):
+    run_model(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=2e-4,
+        OUTPUT_POSTFIX=f'mini_model_arccos_clustered_{i+1}',
+        CONFLICT_REDUCTION_METHOD=mini_model_arccos,
+        BATCH_SIZE=4096,
+        INCLUDE_SECONDARY_OUTPUT=True,
+        SECONDARY_FIELD_NAMES=['weight'],
+        GRADIENT_BINNING_METHOD='clustering'
+    )
+    gc.collect()

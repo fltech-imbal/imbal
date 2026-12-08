@@ -5,7 +5,7 @@ import numpy as np
 import imbal
 import gc
 
-MODE = 'E'
+MODE = 'C'
 
 if MODE == 'E':
     PATH = 'models-sep-e'

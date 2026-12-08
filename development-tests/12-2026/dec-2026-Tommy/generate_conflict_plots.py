@@ -4,10 +4,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import gc
+from pathlib import Path
 
-MODE = 'E'
+MODE = 'C'
 
-SECONDARY_PLOT = 'weight'
+# SECONDARY_PLOT = 'weight'
 
 if MODE == 'E':
     PATH = 'results-sep-e'
@@ -36,8 +37,7 @@ count = 0
 for index, filename in enumerate(os.listdir(PATH)):
     if not '.' in filename or 'secondary' in filename:
         continue
-    if 'unscaled' not in filename:
-        continue
+
 
     file_prefix = filename.split('.')[0]
 
@@ -48,7 +48,8 @@ for index, filename in enumerate(os.listdir(PATH)):
     epochs = []
 
     secondary_file_lines = None
-    if SECONDARY_PLOT is not None:
+    path = Path(f"{PATH}/{filename[:-4]}_secondary.txt")
+    if path.exists():
         with open(f"{PATH}/{filename[:-4]}_secondary.txt", 'r') as f:
             secondary_file_lines = f.readlines()
 
@@ -63,7 +64,8 @@ for index, filename in enumerate(os.listdir(PATH)):
                 bin_similarities = [[] for i in range(num_bins)]
                 magnitudes = [[] for i in range(num_bins)]
                 secondary_data = [[] for i in range(num_bins)]
-                secondary_headers = secondary_file_lines[index].strip().split(',')
+                if path.exists():
+                    secondary_headers = secondary_file_lines[index].strip().split(',')
             try:
                 values = [float(x) for x in values]
             except ValueError:
@@ -74,13 +76,13 @@ for index, filename in enumerate(os.listdir(PATH)):
             for i in range(num_bins):
                 bin_similarities[i].append(values[2+2*num_bins+i])
                 magnitudes[i].append(values[2+i])
-            if SECONDARY_PLOT is not None:
+            if path.exists():
                 secondary_values = secondary_file_lines[index].strip().split(',')
                 current_bin = 0
                 current_value = 0
                 while current_bin < num_bins:
-                    if SECONDARY_PLOT in secondary_headers[current_value]:
-                        secondary_data[current_bin].append(secondary_values[current_value])
+                    if 'weight' in secondary_headers[current_value]:
+                        secondary_data[current_bin].append(float(secondary_values[current_value]))
                         current_bin += 1
                     current_value += 1
             epochs.append(values[0])
@@ -88,7 +90,10 @@ for index, filename in enumerate(os.listdir(PATH)):
     for i in range(num_bins):
         bin_similarities[i] = pd.Series(bin_similarities[i]).rolling(window=10, center=True, min_periods=1).mean()
         magnitudes[i] = pd.Series(magnitudes[i]).rolling(window=10, center=True, min_periods=1).mean()
-        if SECONDARY_PLOT is not None:
+        if path.exists():
+            if secondary_data[0][20] + secondary_data[1][20] + secondary_data[2][20] > 2:
+                for j in range(num_bins):
+                    secondary_data[j] = [secondary_data[j][k] / num_bins for k in range(len(secondary_data[j]))]
             secondary_data[i] = pd.Series(secondary_data[i]).rolling(window=10, center=True, min_periods=1).mean()
 
     fig, ax1 = plt.subplots(figsize=(7, 5))
@@ -99,20 +104,21 @@ for index, filename in enumerate(os.listdir(PATH)):
     ax1.set_ylabel('Cosine Similarity / Weight')
     ax1.set_xlabel('Epoch')
 
-    ax1.set_ylim(bottom=min(0.0, np.min(bin_similarities)), top=max(np.max(secondary_data), np.max(bin_similarities)))
+    if path.exists():
+        ax1.set_ylim(bottom=min(0.0, np.min(bin_similarities)), top=max(np.max(secondary_data), np.max(bin_similarities)))
+    else:
+        ax1.set_ylim(bottom=min(0.0, np.min(bin_similarities)))
     ax2 = ax1.twinx()
-    ax2.ticklabel_format(axis='y', style='sci', scilimits=(0, 0))
     ax2.set_ylabel('Gradient Magnitude')
 
     for i in range(num_bins):
         ax2.plot(epochs, magnitudes[i], linestyle='--', alpha=0.65, label=f'Bin {i}')
 
-
-    if SECONDARY_PLOT is not None:
+    if path.exists():
         for i in range(num_bins):
             ax1.plot(
                 epochs,
-                secondary_data[i] / num_bins,
+                secondary_data[i],
                 color=ax1.lines[i].get_color(),
                 linestyle=':',
                 linewidth=1.2,
