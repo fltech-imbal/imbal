@@ -1,6 +1,6 @@
 # November 9 · SEP-E sequential expert regression
 
-Run `sequential_ensemble_runner_sep_e.py` in PyCharm with the project interpreter. Edit
+Run `sequential_weighted_kde_ensemble_runner_sep_e.py` in PyCharm with the project interpreter. Edit
 `create_settings()` in the runner for this dataset's run.
 
 As in the November 2 experiment, the runner pools October 16's normalized SEP-E

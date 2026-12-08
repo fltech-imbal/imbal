@@ -12,7 +12,7 @@ def create_settings():
         run_name="sep_e_residual_reciprocal",
         expert_mode="residual_reciprocal",
         rarity_candidates=(0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5, 2.0),
-        minimum_relative_improvement=0.01,
+        minimum_relative_improvement=0.005,
         load_saved_model=False,
     )
 

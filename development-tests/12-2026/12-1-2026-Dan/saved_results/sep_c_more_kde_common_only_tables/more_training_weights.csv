@@ -1,0 +1,3 @@
+region,count,mean_pi,min_pi,max_pi,pi_mass_fraction
+common,1501,1.5997317879600979,0.004021506756544113,1.6831694841384888,1.0
+rare,30,0.0,0.0,0.0,0.0

@@ -1,0 +1,703 @@
+{
+  "median_seed": 43,
+  "average_test": {
+    "routed": {
+      "aore": 1.6138612131829544,
+      "overall_mae": 0.20433115115870693,
+      "common_mae": 0.14802502351459587,
+      "rare_mae": 3.0233912752072016,
+      "overall_mse": 0.4137740824598911
+    },
+    "full_quality_weighted": {
+      "aore": 1.6138612131829544,
+      "overall_mae": 0.20433115115870693,
+      "common_mae": 0.14802502351459587,
+      "rare_mae": 3.0233912752072016,
+      "overall_mse": 0.4137740824598911
+    },
+    "full_mean": {
+      "aore": 1.6138612131829544,
+      "overall_mae": 0.20433115115870693,
+      "common_mae": 0.14802502351459587,
+      "rare_mae": 3.0233912752072016,
+      "overall_mse": 0.4137740824598911
+    }
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "accepted_experts": 1,
+      "attempted_experts": 2,
+      "expert_epochs": [
+        76
+      ],
+      "validation_history": [
+        {
+          "expert_number": 1,
+          "validation_mse": 0.40107674861528186,
+          "accepted": true,
+          "relative_improvement": null,
+          "fold_profiles": [
+            {
+              "training_rows": 1224,
+              "weight_sum": 1224.0,
+              "bandwidth": 0.2350083636560028,
+              "maximum_density": 1.5922358289409348
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.2279048433933822,
+              "maximum_density": 1.6267143585379462
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.22574286999163232,
+              "maximum_density": 1.6468147846030132
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.22595798645826395,
+              "maximum_density": 1.6413427938852185
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.23785121276731389,
+              "maximum_density": 1.5640256026551236
+            }
+          ]
+        },
+        {
+          "expert_number": 2,
+          "validation_mse": 0.8510794129031746,
+          "accepted": false,
+          "relative_improvement": -1.1219864174164362,
+          "fold_profiles": [
+            {
+              "training_rows": 1224,
+              "weight_sum": 1224.0,
+              "bandwidth": 0.8316247467290475,
+              "maximum_density": 0.11926159981983765
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.6194137765529426,
+              "maximum_density": 0.2568915146664469
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1224.9999999999998,
+              "bandwidth": 0.8432732488189817,
+              "maximum_density": 0.1538940742855119
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.6853223309530594,
+              "maximum_density": 0.23715609947283012
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.8155622385995767,
+              "maximum_density": 0.14661765169444033
+            }
+          ]
+        }
+      ],
+      "router_epochs": [],
+      "router_label_counts": [],
+      "selection_metric": "quality_weighted_validation_mse",
+      "training": {
+        "routed": {
+          "aore": 1.281860961298031,
+          "overall_mae": 0.19064786887145524,
+          "common_mae": 0.14702842480377068,
+          "rare_mae": 2.373074053724607,
+          "overall_mse": 0.32097803525362134
+        },
+        "full_quality_weighted": {
+          "aore": 1.281860961298031,
+          "overall_mae": 0.19064786887145524,
+          "common_mae": 0.14702842480377068,
+          "rare_mae": 2.373074053724607,
+          "overall_mse": 0.32097803525362134
+        },
+        "full_mean": {
+          "aore": 1.281860961298031,
+          "overall_mae": 0.19064786887145524,
+          "common_mae": 0.14702842480377068,
+          "rare_mae": 2.373074053724607,
+          "overall_mse": 0.32097803525362134
+        }
+      },
+      "test": {
+        "routed": {
+          "aore": 1.3652698075588472,
+          "overall_mae": 0.20896224197068353,
+          "common_mae": 0.16277152696716166,
+          "rare_mae": 2.521577373147011,
+          "overall_mse": 0.3866428685552557
+        },
+        "full_quality_weighted": {
+          "aore": 1.3652698075588472,
+          "overall_mae": 0.20896224197068353,
+          "common_mae": 0.16277152696716166,
+          "rare_mae": 2.521577373147011,
+          "overall_mse": 0.3866428685552557
+        },
+        "full_mean": {
+          "aore": 1.3652698075588472,
+          "overall_mae": 0.20896224197068353,
+          "common_mae": 0.16277152696716166,
+          "rare_mae": 2.521577373147011,
+          "overall_mse": 0.3866428685552557
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "accepted_experts": 1,
+      "attempted_experts": 2,
+      "expert_epochs": [
+        65
+      ],
+      "validation_history": [
+        {
+          "expert_number": 1,
+          "validation_mse": 0.37002036103125785,
+          "accepted": true,
+          "relative_improvement": null,
+          "fold_profiles": [
+            {
+              "training_rows": 1224,
+              "weight_sum": 1224.0,
+              "bandwidth": 0.23411060952904433,
+              "maximum_density": 1.5879960880508108
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.22208747164868003,
+              "maximum_density": 1.673967674112163
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.2425001768156169,
+              "maximum_density": 1.5318763301572698
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.22306887218837995,
+              "maximum_density": 1.6715964245189534
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.2303053311185609,
+              "maximum_density": 1.6137370672668359
+            }
+          ]
+        },
+        {
+          "expert_number": 2,
+          "validation_mse": 0.8556451324633867,
+          "accepted": false,
+          "relative_improvement": -1.312427159626238,
+          "fold_profiles": [
+            {
+              "training_rows": 1224,
+              "weight_sum": 1224.0000000000005,
+              "bandwidth": 0.7832666457347854,
+              "maximum_density": 0.1759281787403146
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0000000000002,
+              "bandwidth": 0.5816597600517405,
+              "maximum_density": 0.23111523797766126
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.797927392035267,
+              "maximum_density": 0.17278812333496352
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.8884095434441669,
+              "maximum_density": 0.12182512895538217
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.7036136543087774,
+              "maximum_density": 0.2293539889220727
+            }
+          ]
+        }
+      ],
+      "router_epochs": [],
+      "router_label_counts": [],
+      "selection_metric": "quality_weighted_validation_mse",
+      "training": {
+        "routed": {
+          "aore": 1.493467468823674,
+          "overall_mae": 0.2050684040897738,
+          "common_mae": 0.1535667759191982,
+          "rare_mae": 2.781866533557574,
+          "overall_mse": 0.3516418212047258
+        },
+        "full_quality_weighted": {
+          "aore": 1.493467468823674,
+          "overall_mae": 0.2050684040897738,
+          "common_mae": 0.1535667759191982,
+          "rare_mae": 2.781866533557574,
+          "overall_mse": 0.3516418212047258
+        },
+        "full_mean": {
+          "aore": 1.493467468823674,
+          "overall_mae": 0.2050684040897738,
+          "common_mae": 0.1535667759191982,
+          "rare_mae": 2.781866533557574,
+          "overall_mse": 0.3516418212047258
+        }
+      },
+      "test": {
+        "routed": {
+          "aore": 1.5256631619132426,
+          "overall_mae": 0.21200318264898993,
+          "common_mae": 0.1595267520525484,
+          "rare_mae": 2.8393231411774953,
+          "overall_mse": 0.37903505426586687
+        },
+        "full_quality_weighted": {
+          "aore": 1.5256631619132426,
+          "overall_mae": 0.21200318264898993,
+          "common_mae": 0.1595267520525484,
+          "rare_mae": 2.8393231411774953,
+          "overall_mse": 0.37903505426586687
+        },
+        "full_mean": {
+          "aore": 1.5256631619132426,
+          "overall_mae": 0.21200318264898993,
+          "common_mae": 0.1595267520525484,
+          "rare_mae": 2.8393231411774953,
+          "overall_mse": 0.37903505426586687
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "accepted_experts": 1,
+      "attempted_experts": 2,
+      "expert_epochs": [
+        187
+      ],
+      "validation_history": [
+        {
+          "expert_number": 1,
+          "validation_mse": 0.3534122397533573,
+          "accepted": true,
+          "relative_improvement": null,
+          "fold_profiles": [
+            {
+              "training_rows": 1224,
+              "weight_sum": 1224.0,
+              "bandwidth": 0.24403997804479513,
+              "maximum_density": 1.5259734797619458
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.20828700371326395,
+              "maximum_density": 1.7738854134299635
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.21984722076557686,
+              "maximum_density": 1.6938028783810137
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.2367868844275077,
+              "maximum_density": 1.5734588597169383
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.2416122564972198,
+              "maximum_density": 1.5401894189630336
+            }
+          ]
+        },
+        {
+          "expert_number": 2,
+          "validation_mse": 0.7935732983770326,
+          "accepted": false,
+          "relative_improvement": -1.2454607088052727,
+          "fold_profiles": [
+            {
+              "training_rows": 1224,
+              "weight_sum": 1223.9999999999998,
+              "bandwidth": 0.5856713672460643,
+              "maximum_density": 0.20899809741122954
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.6131242814867693,
+              "maximum_density": 0.25114411027779365
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.8026992781842859,
+              "maximum_density": 0.15124071669644948
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.5445791942611106,
+              "maximum_density": 0.20870832507650042
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.822601104320907,
+              "maximum_density": 0.1414228433423961
+            }
+          ]
+        }
+      ],
+      "router_epochs": [],
+      "router_label_counts": [],
+      "selection_metric": "quality_weighted_validation_mse",
+      "training": {
+        "routed": {
+          "aore": 0.8980323416522982,
+          "overall_mae": 0.1314797677162969,
+          "common_mae": 0.10083809254230618,
+          "rare_mae": 1.6645849155882995,
+          "overall_mse": 0.1974909959467524
+        },
+        "full_quality_weighted": {
+          "aore": 0.8980323416522982,
+          "overall_mae": 0.1314797677162969,
+          "common_mae": 0.10083809254230618,
+          "rare_mae": 1.6645849155882995,
+          "overall_mse": 0.1974909959467524
+        },
+        "full_mean": {
+          "aore": 0.8980323416522982,
+          "overall_mae": 0.1314797677162969,
+          "common_mae": 0.10083809254230618,
+          "rare_mae": 1.6645849155882995,
+          "overall_mse": 0.1974909959467524
+        }
+      },
+      "test": {
+        "routed": {
+          "aore": 1.3282188879826906,
+          "overall_mae": 0.1751201112825161,
+          "common_mae": 0.12905757692698314,
+          "rare_mae": 2.481317664682865,
+          "overall_mse": 0.38747787071129985
+        },
+        "full_quality_weighted": {
+          "aore": 1.3282188879826906,
+          "overall_mae": 0.1751201112825161,
+          "common_mae": 0.12905757692698314,
+          "rare_mae": 2.481317664682865,
+          "overall_mse": 0.38747787071129985
+        },
+        "full_mean": {
+          "aore": 1.3282188879826906,
+          "overall_mae": 0.1751201112825161,
+          "common_mae": 0.12905757692698314,
+          "rare_mae": 2.481317664682865,
+          "overall_mse": 0.38747787071129985
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "accepted_experts": 1,
+      "attempted_experts": 2,
+      "expert_epochs": [
+        75
+      ],
+      "validation_history": [
+        {
+          "expert_number": 1,
+          "validation_mse": 0.378781534042236,
+          "accepted": true,
+          "relative_improvement": null,
+          "fold_profiles": [
+            {
+              "training_rows": 1224,
+              "weight_sum": 1224.0,
+              "bandwidth": 0.23186766800277372,
+              "maximum_density": 1.6138036766871335
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.2291465580748884,
+              "maximum_density": 1.6204041219023932
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.23918426421538008,
+              "maximum_density": 1.5490628429015862
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.23214570621209807,
+              "maximum_density": 1.5994910899922916
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.21987899913777556,
+              "maximum_density": 1.6929581737751687
+            }
+          ]
+        },
+        {
+          "expert_number": 2,
+          "validation_mse": 0.8198910029122278,
+          "accepted": false,
+          "relative_improvement": -1.164548504153864,
+          "fold_profiles": [
+            {
+              "training_rows": 1224,
+              "weight_sum": 1223.9999999999998,
+              "bandwidth": 0.8634098580936925,
+              "maximum_density": 0.1260191798898582
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0000000000002,
+              "bandwidth": 0.6242295189388296,
+              "maximum_density": 0.2994357717544143
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.6084254869130563,
+              "maximum_density": 0.1867544251958996
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0000000000005,
+              "bandwidth": 0.7667769012947676,
+              "maximum_density": 0.20771842739145158
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1224.9999999999995,
+              "bandwidth": 0.6539875257111966,
+              "maximum_density": 0.24262166100732024
+            }
+          ]
+        }
+      ],
+      "router_epochs": [],
+      "router_label_counts": [],
+      "selection_metric": "quality_weighted_validation_mse",
+      "training": {
+        "routed": {
+          "aore": 1.4239200917881039,
+          "overall_mae": 0.17724738677368687,
+          "common_mae": 0.12741370103027247,
+          "rare_mae": 2.670592796802521,
+          "overall_mse": 0.3145817939232234
+        },
+        "full_quality_weighted": {
+          "aore": 1.4239200917881039,
+          "overall_mae": 0.17724738677368687,
+          "common_mae": 0.12741370103027247,
+          "rare_mae": 2.670592796802521,
+          "overall_mse": 0.3145817939232234
+        },
+        "full_mean": {
+          "aore": 1.4239200917881039,
+          "overall_mae": 0.17724738677368687,
+          "common_mae": 0.12741370103027247,
+          "rare_mae": 2.670592796802521,
+          "overall_mse": 0.3145817939232234
+        }
+      },
+      "test": {
+        "routed": {
+          "aore": 1.5540316579015594,
+          "overall_mae": 0.1992885147077919,
+          "common_mae": 0.1451709457386667,
+          "rare_mae": 2.9087748010953267,
+          "overall_mse": 0.38910473538841833
+        },
+        "full_quality_weighted": {
+          "aore": 1.5540316579015594,
+          "overall_mae": 0.1992885147077919,
+          "common_mae": 0.1451709457386667,
+          "rare_mae": 2.9087748010953267,
+          "overall_mse": 0.38910473538841833
+        },
+        "full_mean": {
+          "aore": 1.5540316579015594,
+          "overall_mae": 0.1992885147077919,
+          "common_mae": 0.1451709457386667,
+          "rare_mae": 2.9087748010953267,
+          "overall_mse": 0.38910473538841833
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "accepted_experts": 1,
+      "attempted_experts": 2,
+      "expert_epochs": [
+        50
+      ],
+      "validation_history": [
+        {
+          "expert_number": 1,
+          "validation_mse": 0.3731255768155373,
+          "accepted": true,
+          "relative_improvement": null,
+          "fold_profiles": [
+            {
+              "training_rows": 1224,
+              "weight_sum": 1224.0,
+              "bandwidth": 0.23833676726615388,
+              "maximum_density": 1.5631917570743075
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.22586000795455163,
+              "maximum_density": 1.6446444506257232
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.22763586803326022,
+              "maximum_density": 1.6306617025833745
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.2261671538540975,
+              "maximum_density": 1.6453040468484765
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.2344628428233321,
+              "maximum_density": 1.587625662227409
+            }
+          ]
+        },
+        {
+          "expert_number": 2,
+          "validation_mse": 0.8011950501708354,
+          "accepted": false,
+          "relative_improvement": -1.147253096420467,
+          "fold_profiles": [
+            {
+              "training_rows": 1224,
+              "weight_sum": 1224.0,
+              "bandwidth": 0.6899365830874425,
+              "maximum_density": 0.22967153804541757
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0000000000005,
+              "bandwidth": 0.701847769507306,
+              "maximum_density": 0.2758299078579278
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0000000000005,
+              "bandwidth": 0.8025549605215689,
+              "maximum_density": 0.12354131242125495
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1225.0,
+              "bandwidth": 0.6682493993879872,
+              "maximum_density": 0.26872293089757426
+            },
+            {
+              "training_rows": 1225,
+              "weight_sum": 1224.9999999999998,
+              "bandwidth": 0.7711708672440708,
+              "maximum_density": 0.14508649101111956
+            }
+          ]
+        }
+      ],
+      "router_epochs": [],
+      "router_label_counts": [],
+      "selection_metric": "quality_weighted_validation_mse",
+      "training": {
+        "routed": {
+          "aore": 2.2559783871552663,
+          "overall_mae": 0.2250501459998527,
+          "common_mae": 0.14386713835873022,
+          "rare_mae": 4.28690662831068,
+          "overall_mse": 0.5001045284470708
+        },
+        "full_quality_weighted": {
+          "aore": 2.2559783871552663,
+          "overall_mae": 0.2250501459998527,
+          "common_mae": 0.14386713835873022,
+          "rare_mae": 4.28690662831068,
+          "overall_mse": 0.5001045284470708
+        },
+        "full_mean": {
+          "aore": 2.2559783871552663,
+          "overall_mae": 0.2250501459998527,
+          "common_mae": 0.14386713835873022,
+          "rare_mae": 4.28690662831068,
+          "overall_mse": 0.5001045284470708
+        }
+      },
+      "test": {
+        "routed": {
+          "aore": 2.2961225505584317,
+          "overall_mae": 0.2262817051835533,
+          "common_mae": 0.14359831588761943,
+          "rare_mae": 4.36596339593331,
+          "overall_mse": 0.526609883378615
+        },
+        "full_quality_weighted": {
+          "aore": 2.2961225505584317,
+          "overall_mae": 0.2262817051835533,
+          "common_mae": 0.14359831588761943,
+          "rare_mae": 4.36596339593331,
+          "overall_mse": 0.526609883378615
+        },
+        "full_mean": {
+          "aore": 2.2961225505584317,
+          "overall_mae": 0.2262817051835533,
+          "common_mae": 0.14359831588761943,
+          "rare_mae": 4.36596339593331,
+          "overall_mse": 0.526609883378615
+        }
+      }
+    }
+  ]
+}

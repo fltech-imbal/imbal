@@ -1,0 +1,6 @@
+# The existing project .venv already contains these dependencies.
+numpy>=1.26,<2
+tensorflow==2.20.0
+pandas>=2.2,<3
+scikit-learn>=1.7,<2
+matplotlib>=3.9,<4
