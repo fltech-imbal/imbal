@@ -74,6 +74,9 @@ def load_median_ensemble(settings, preprocessing):
 
 
 def run_experiment(settings, training, testing, preprocessing):
+    if settings.capture_second_expert:
+        from sep_c_capture import run_diagnostic_capture
+        return run_diagnostic_capture(settings, training, testing, preprocessing)
     if not np.any(testing[1] >= RARE_THRESHOLD):
         raise ValueError("AORE reporting requires at least one rare test sample.")
     if settings.load_saved_model:

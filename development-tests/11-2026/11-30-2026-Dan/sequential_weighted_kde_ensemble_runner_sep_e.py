@@ -23,6 +23,10 @@ def create_settings():
         router_threshold=0.5,
         balance_router_classes=False,
         load_saved_model=True,
+        capture_second_expert=True,  # Run button: replay median folds + diagnostic E2 refit.
+        diagnostic_top_samples=5,
+        saved_evaluation_seeds=(),  # Use median.zip; no representative-seed reselection.
+        top_error_samples=5,
         show_visualizations=False,
     )
 

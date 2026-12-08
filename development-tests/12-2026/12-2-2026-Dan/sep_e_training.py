@@ -4,16 +4,17 @@ import numpy as np
 from sklearn.model_selection import StratifiedKFold
 from tensorflow import keras
 
-from sep_e_metrics import (bin_statistics, correction_metrics, discrepancy_weights,
+from sep_e_metrics import (bin_statistics, correction_metrics,
                            rare_mask, regression_metrics)
 from sep_e_models import build_model, predict_in_batches
+from sep_e_metrics import fit_discrepancy_profile, profile_weights, weight_summary
 
 
 def train_model(features, targets, method, seed, settings):
     """Choose epochs using out-of-fold MSE; never receive test data here.
 
     Stratification uses the two target bins solely to ensure rare examples occur
-    in every fold. Each fold still estimates its OWN training-bin frequencies.
+    in every fold. Each fold fits its OWN training-only density profile.
     All methods use the same folds, initialization seeds, and sample order.
     """
     statistics = bin_statistics(targets)
@@ -28,7 +29,8 @@ def train_model(features, targets, method, seed, settings):
         initialization_seed = seed + 1000 * fold_number
         keras.utils.set_random_seed(initialization_seed)
         fold_statistics = bin_statistics(targets[training])
-        weights = discrepancy_weights(targets[training], fold_statistics)
+        profile = fit_discrepancy_profile(targets[training], settings)
+        weights = profile_weights(targets[training], profile)
         print(f"{method}, seed {seed}, fold {fold_number}/{settings.fold_count}: "
               f"common={fold_statistics['common_count']} ({fold_statistics['common_proportion']:.6f}), "
               f"rare={fold_statistics['rare_count']} ({fold_statistics['rare_proportion']:.6f})", flush=True)
@@ -51,6 +53,9 @@ def train_model(features, targets, method, seed, settings):
                                                       settings.prediction_batch_size, include_specialist=False)
         fold_records.append({"fold": fold_number, "initialization_seed": initialization_seed,
                              "bin_statistics": fold_statistics, "best_epoch": best_epoch,
+                             "discrepancy_profile": {key: value for key, value in profile.items()
+                                                     if key != "training_targets"},
+                             "discrepancy_weights": weight_summary(targets[training], weights),
                              "epochs_run": len(losses), "best_validation_mse": float(losses.min()),
                              "history": {key: [float(value) for value in values]
                                          for key, values in history.history.items()}})
@@ -63,12 +68,16 @@ def train_model(features, targets, method, seed, settings):
     keras.utils.set_random_seed(initialization_seed)
     model = build_model(features.shape[1], method, initialization_seed, len(features), settings)
     print(f"{method}, seed {seed}: refitting all {len(features)} training rows for {refit_epochs} epochs", flush=True)
-    history = model.fit(features, targets, sample_weight=discrepancy_weights(targets, statistics),
+    profile = fit_discrepancy_profile(targets, settings)
+    weights = profile_weights(targets, profile)
+    history = model.fit(features, targets, sample_weight=weights,
                         epochs=refit_epochs, batch_size=settings.training_batch_size,
                         shuffle=False, verbose=settings.verbose_fit)
     details = {
         "selection_metric": "validation_mse", "refit_epochs": refit_epochs,
         "refit_initialization_seed": initialization_seed, "bin_statistics": statistics,
+        "discrepancy_profile": profile,
+        "discrepancy_weights": weight_summary(targets, weights),
         "schedule_horizon_epochs": settings.maximum_epochs,
         "folds": fold_records,
         "refit_history": {key: [float(value) for value in values] for key, values in history.history.items()},

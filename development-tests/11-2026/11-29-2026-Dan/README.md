@@ -4,7 +4,40 @@ This folder contains the SEP-C experiment, all Python helpers, and its two
 input CSVs. It does not import code or read data from another experiment folder
 or from the `imbal` package. Use the existing project Python environment.
 
-## Run in PyCharm
+## Diagnostic expert-2 capture in PyCharm
+
+Open `sequential_weighted_kde_ensemble_runner_sep_c.py` and press Run.
+The current defaults are `capture_second_expert=True`, `load_saved_model=True`,
+and `diagnostic_top_samples=5`. No arguments or working-directory changes are
+needed. This mode DOES train diagnostic candidates when you run it.
+
+It reads the seed and training hyperparameters from the existing `median.zip`
+(currently seed 43), repeats the original five-fold selection through expert 2,
+and saves each fold's experts, KDEs, weights, best epochs, and predictions before
+the original acceptance check. It then trains a supplementary expert 2 against
+the frozen saved expert 1 for the rounded mean of expert 2's best fold epochs.
+The supplementary refit is diagnostic only; it is not promoted into the median.
+No router is trained and test data does not select epochs or weights.
+
+Console output is copied to one file:
+`saved_results/sep_c_sequential_weighted_kde_expert_1_vs_2.txt`.
+It includes validation selection, training/test metrics, and rare-error tables
+with expert 1/2 predictions, KDE trust, normalized pair weights, prediction
+errors and improvements. `Status: COMPLETE` marks a finished run; failures and
+interruptions are recorded. A later run replaces this TXT with its latest output.
+
+Diagnostic artifacts go to a new timestamped folder under
+`diagnostics/sep_c_sequential_weighted_kde/`. Original models, result JSON, and
+input CSVs are never output destinations and are checked for changes by SHA-256.
+Per-epoch CSVs record rare/common weighted and unweighted losses; validation
+weights are diagnostic E1-error weights and do not affect early stopping.
+Early stopping still uses the original unweighted validation MSE. Replay
+scores are compared with the saved scores and any mismatch is shown.
+
+Set `capture_second_expert=False` to return to ordinary saved-median evaluation.
+To run the original training campaign, also set `load_saved_model=False`.
+
+## Original experiment workflow
 
 Open `sequential_weighted_kde_ensemble_runner_sep_c.py` and click its Run button.
 No arguments or special working directory are required. This experiment uses
@@ -13,7 +46,7 @@ No arguments or special working directory are required. This experiment uses
 The runner exposes `create_settings()`. Defaults match the original direct
 sequential experiments: seeds 42–46, 5 folds, up to 500 epochs, patience 100,
 batch size 32, up to 5 experts, and 1% required validation MSE improvement.
-The runner defaults to training (`load_saved_model=False`). A full run can
+The original training mode uses `load_saved_model=False`. A full run can
 take substantial time; the exact KDE is evaluated in bounded
 blocks, without downsampling or approximating the reference distribution.
 

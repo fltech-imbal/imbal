@@ -1,0 +1,108 @@
+SEP_C MORE | kde
+
+Test metrics by seed
+Method  Seed    Mode  overall_mae  common_mae  rare_mae     aore  overall_mse
+  more    42 general     0.237882    0.164547  3.909528 2.073705     0.481445
+  more    42    full     0.220255    0.164424  3.015501 1.617878     0.409373
+  more    43 general     0.174910    0.123410  2.753379 1.464145     0.361000
+  more    43    full     0.173368    0.131042  2.292480 1.232924     0.359660
+  more    44 general     0.208956    0.129991  4.162509 2.185733     0.537056
+  more    44    full     0.214446    0.152647  3.308545 1.761495     0.597699
+  more    45 general     0.240935    0.155163  4.535273 2.388104     0.553101
+  more    45    full     0.235707    0.150097  4.521912 2.378809     0.551617
+  more    46 general     0.204675    0.142996  3.292720 1.748697     0.391022
+  more    46    full     0.207223    0.157817  2.680823 1.444023     0.378415
+
+Test metrics across seeds
+Method    Mode      Metric     Mean      Std
+  more    full overall_mae 0.210200 0.020665
+  more    full  common_mae 0.151205 0.011210
+  more    full    rare_mae 3.163852 0.758930
+  more    full        aore 1.687026 0.388369
+  more    full overall_mse 0.459353 0.096582
+  more general overall_mae 0.213472 0.024228
+  more general  common_mae 0.143221 0.015264
+  more general    rare_mae 3.730682 0.634470
+  more general        aore 1.972077 0.327704
+  more general overall_mse 0.464725 0.076828
+
+Loaded more, median seed 42
+KDE bandwidth: 0.220467; normalization: raw_density
+Refit epochs: 40
+
+Saved fold selection
+ Fold  Best epoch  Epochs run  Validation MSE  KDE bandwidth
+    1          38         138        0.253664       0.229111
+    2          22         122        0.396939       0.238576
+    3          48         148        0.578413       0.218640
+    4          45         145        0.437208       0.232679
+    5          48         148        0.304315       0.233242
+
+Training discrepancy weights
+region  count  mean_pi   min_pi   max_pi  pi_mass_fraction
+common   1501 1.599732 0.004022 1.683169          0.999940
+  rare     30 0.004833 0.001182 0.007063          0.000060
+
+Median model training metrics
+     Metric  Full model  BA disabled
+overall_mae    0.208847     0.232385
+ common_mae    0.156725     0.161052
+   rare_mae    2.816709     3.801447
+       aore    1.512778     2.016916
+overall_mse    0.350313     0.435005
+
+Training BA effects
+Region  Count  General MAE  Full MAE  General MSE  Full MSE  BA MAE benefit  Improved  Worsened  Unchanged  Discrepancy contribution
+common   1501     0.161052  0.156725     0.113366  0.148407        0.004327       946       555          0                  0.006852
+  rare     30     3.801447  2.816709    16.527655 10.452359        0.984737        28         2          0                  0.000109
+
+Top 5 rare training errors (ranked by full)
+ Rank  Index   Target  BA disabled  Full model  General abs error  Full abs error  BA benefit  Full signed error  Correction  Target density       Pi  Pi * correction^2
+    1   1520 4.605170    -1.228927   -1.208448           5.834097        5.813618    0.020479          -5.813618    0.020479        0.005448 0.005448           0.000002
+    2   1530 8.732079     1.638372    3.505871           7.093707        5.226208    1.867499          -5.226208    1.867499        0.001182 0.001182           0.004122
+    3   1529 7.416318     1.364062    2.297337           6.052256        5.118982    0.933275          -5.118982    0.933275        0.002262 0.002262           0.001971
+    4   1514 3.748280    -1.317396   -1.292964           5.065676        5.041244    0.024431          -5.041244    0.024431        0.004353 0.004353           0.000003
+    5   1527 6.868110     0.816101    2.146990           6.052009        4.721119    1.330889          -4.721119    1.330889        0.002271 0.002271           0.004023
+
+Top 5 rare training errors (ranked by general)
+ Rank  Index   Target  BA disabled  Full model  General abs error  Full abs error  BA benefit  Full signed error  Correction  Target density       Pi  Pi * correction^2
+    1   1530 8.732079     1.638372    3.505871           7.093707        5.226208    1.867499          -5.226208    1.867499        0.001182 0.001182           0.004122
+    2   1529 7.416318     1.364062    2.297337           6.052256        5.118982    0.933275          -5.118982    0.933275        0.002262 0.002262           0.001971
+    3   1527 6.868110     0.816101    2.146990           6.052009        4.721119    1.330889          -4.721119    1.330889        0.002271 0.002271           0.004023
+    4   1520 4.605170    -1.228927   -1.208448           5.834097        5.813618    0.020479          -5.813618    0.020479        0.005448 0.005448           0.000002
+    5   1526 6.691625     1.271422    3.618122           5.420203        3.073502    2.346700          -3.073502    2.346700        0.002073 0.002073           0.011413
+
+Median model test metrics
+     Metric  Full model  BA disabled
+overall_mae    0.220255     0.237882
+ common_mae    0.164424     0.164547
+   rare_mae    3.015501     3.909528
+       aore    1.617878     2.073705
+overall_mse    0.409373     0.481445
+
+Test BA effects
+Region  Count  General MAE  Full MAE  General MSE  Full MSE  BA MAE benefit  Improved  Worsened  Unchanged  Discrepancy contribution
+common    751     0.164547  0.164424     0.131839  0.181810        0.000123       489       262          0                  0.006630
+  rare     15     3.909528  3.015501    17.985063 11.802705        0.894027        14         1          0                  0.000070
+
+Top 5 rare test errors (ranked by full)
+ Rank  Index   Target  BA disabled  Full model  General abs error  Full abs error  BA benefit  Full signed error  Correction  Target density       Pi  Pi * correction^2
+    1    765 8.685957     0.769610    2.640166           7.916347        6.045791    1.870556          -6.045791    1.870556        0.001156 0.001156           0.004046
+    2    760 4.591467    -0.980182   -0.383064           5.571648        4.974531    0.597118          -4.974531    0.597118        0.005432 0.005432           0.001937
+    3    761 4.755055    -0.138995    0.012969           4.894050        4.742086    0.151964          -4.742086    0.151964        0.005072 0.005072           0.000117
+    4    757 3.552974    -0.987965   -0.994676           4.540939        4.547649   -0.006711          -4.547649   -0.006711        0.005391 0.005391           0.000000
+    5    751 2.630305    -1.531742   -1.517742           4.162047        4.148047    0.014001          -4.148047    0.014001        0.006355 0.006355           0.000001
+
+Top 5 rare test errors (ranked by general)
+ Rank  Index   Target  BA disabled  Full model  General abs error  Full abs error  BA benefit  Full signed error  Correction  Target density       Pi  Pi * correction^2
+    1    765 8.685957     0.769610    2.640166           7.916347        6.045791    1.870556          -6.045791    1.870556        0.001156 0.001156           0.004046
+    2    760 4.591467    -0.980182   -0.383064           5.571648        4.974531    0.597118          -4.974531    0.597118        0.005432 0.005432           0.001937
+    3    764 6.930690     1.650883    3.219488           5.279807        3.711202    1.568605          -3.711202    1.568605        0.002193 0.002193           0.005396
+    4    761 4.755055    -0.138995    0.012969           4.894050        4.742086    0.151964          -4.742086    0.151964        0.005072 0.005072           0.000117
+    5    763 6.136301     1.456689    3.468186           4.679612        2.668114    2.011497          -2.668114    2.011497        0.000359 0.000359           0.001451
+
+Index: zero-based within split. Training indices use pooled CSV order.
+BA benefit: general absolute error - full absolute error. Positive means improvement.
+Pi: training-target KDE density, masked for common-only. Test Pi is diagnostic only.
+Density is not a correctness probability. MORE has no routing trust or mixture weights.
+Discrepancy contributions exclude scheduled alpha. Prediction MSE includes every sample.

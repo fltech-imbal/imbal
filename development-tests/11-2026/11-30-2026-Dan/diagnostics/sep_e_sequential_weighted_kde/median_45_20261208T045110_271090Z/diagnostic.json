@@ -1,0 +1,114 @@
+{
+  "seed": 45,
+  "refit_epochs": 310,
+  "validation_history": [
+    {
+      "expert_number": 1,
+      "validation_mse": 0.1587303673223041,
+      "accepted": true,
+      "relative_improvement": null,
+      "fold_profiles": [
+        {
+          "training_rows": 31733,
+          "weight_sum": 31733.0,
+          "bandwidth": 0.4331218464060175,
+          "maximum_density": 0.19407413682667146
+        },
+        {
+          "training_rows": 31733,
+          "weight_sum": 31733.0,
+          "bandwidth": 0.43072216478175646,
+          "maximum_density": 0.19424018796698392
+        },
+        {
+          "training_rows": 31734,
+          "weight_sum": 31734.0,
+          "bandwidth": 0.4338835848446655,
+          "maximum_density": 0.19303567832060647
+        },
+        {
+          "training_rows": 31734,
+          "weight_sum": 31734.0,
+          "bandwidth": 0.4336129821761454,
+          "maximum_density": 0.19295979089139098
+        },
+        {
+          "training_rows": 31734,
+          "weight_sum": 31734.0,
+          "bandwidth": 0.43248734111527504,
+          "maximum_density": 0.19325233779538883
+        }
+      ]
+    },
+    {
+      "expert_number": 2,
+      "validation_mse": 0.1600585658404207,
+      "accepted": false,
+      "relative_improvement": -0.008367639667963821,
+      "fold_profiles": [
+        {
+          "training_rows": 31733,
+          "weight_sum": 31732.999999999996,
+          "bandwidth": 0.6805110220063695,
+          "maximum_density": 0.2205183291809447
+        },
+        {
+          "training_rows": 31733,
+          "weight_sum": 31733.000000000007,
+          "bandwidth": 0.7434599631181492,
+          "maximum_density": 0.11417177733967122
+        },
+        {
+          "training_rows": 31734,
+          "weight_sum": 31734.0,
+          "bandwidth": 0.6797561152831522,
+          "maximum_density": 0.1685090385696257
+        },
+        {
+          "training_rows": 31734,
+          "weight_sum": 31733.999999999993,
+          "bandwidth": 0.6795024768249018,
+          "maximum_density": 0.12368583256858606
+        },
+        {
+          "training_rows": 31734,
+          "weight_sum": 31734.0,
+          "bandwidth": 0.6703861140970396,
+          "maximum_density": 0.1600191209692816
+        }
+      ]
+    }
+  ],
+  "validation_comparison": [
+    {
+      "Expert": 1,
+      "Replay prefix MSE": 0.1587303673223041,
+      "Original prefix MSE": 0.1587303673223041,
+      "Replay accepted": true,
+      "Relative gain": null,
+      "Replay matches": true
+    },
+    {
+      "Expert": 2,
+      "Replay prefix MSE": 0.1600585658404207,
+      "Original prefix MSE": 0.1600585658404207,
+      "Replay accepted": false,
+      "Relative gain": -0.008367639667963821,
+      "Replay matches": true
+    }
+  ],
+  "settings": {
+    "fold_count": 5,
+    "maximum_epochs": 500,
+    "early_stopping_patience": 100,
+    "training_batch_size": 32,
+    "prediction_batch_size": 128,
+    "learning_rate": 0.001,
+    "minimum_relative_improvement": 0.01,
+    "density_query_chunk_size": 128,
+    "density_reference_chunk_size": 4096
+  },
+  "original_expert_1_frozen": true,
+  "diagnostic_only": true,
+  "refit_initialization_seed": 2045
+}

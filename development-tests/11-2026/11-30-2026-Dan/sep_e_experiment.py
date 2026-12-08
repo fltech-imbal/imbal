@@ -12,6 +12,7 @@ from tensorflow import keras
 
 from sep_e_metrics import RARE_THRESHOLD, average_metrics, print_metric_summary, regression_metrics
 from sep_e_models import SequentialEnsemble
+from sep_e_diagnostics import report_rare_errors
 from sep_e_training import train_ensemble
 
 
@@ -66,22 +67,39 @@ def show_median_predictions(ensemble, testing):
     plt.show()
 
 
-def load_median_ensemble(settings, preprocessing):
-    ensemble, metadata = SequentialEnsemble.load(settings.model_directory / "median.zip")
+def load_saved_ensemble(settings, preprocessing, seed=None):
+    filename = "median.zip" if seed is None else f"seed_{seed}.zip"
+    ensemble, metadata = SequentialEnsemble.load(settings.model_directory / filename)
     if metadata["preprocessing"] != preprocessing:
         raise ValueError("The evaluation data schema differs from the saved model schema.")
+    if seed is not None and metadata["seed"] != seed:
+        raise ValueError("The archive seed differs from the requested evaluation seed.")
     return ensemble, metadata["seed"]
 
 
+def load_median_ensemble(settings, preprocessing):
+    return load_saved_ensemble(settings, preprocessing)
+
+
 def run_experiment(settings, training, testing, preprocessing):
+    if settings.capture_second_expert:
+        from sep_e_capture import run_diagnostic_capture
+        return run_diagnostic_capture(settings, training, testing, preprocessing)
     if not np.any(testing[1] >= RARE_THRESHOLD):
         raise ValueError("AORE reporting requires at least one rare test sample.")
     if settings.load_saved_model:
-        ensemble, seed = load_median_ensemble(settings, preprocessing)
-        print(f"Loaded median seed {seed}, {len(ensemble.experts)} accepted experts")
-        print_metric_summary("Median model test metrics", report_split(ensemble, testing))
-        if settings.show_visualizations:
-            show_median_predictions(ensemble, testing)
+        for requested_seed in settings.saved_evaluation_seeds or (None,):
+            keras.backend.clear_session()
+            ensemble, seed = load_saved_ensemble(settings, preprocessing, requested_seed)
+            print(f"Loaded saved seed {seed}, {len(ensemble.experts)} accepted experts", flush=True)
+            if settings.top_error_samples:
+                metrics = report_rare_errors(ensemble, training, testing, settings, seed)
+            else:
+                metrics = report_split(ensemble, testing)
+            print_metric_summary(f"Saved seed {seed} test metrics", metrics)
+            if settings.show_visualizations:
+                show_median_predictions(ensemble, testing)
+        # Preserve the runner's existing single-ensemble return contract.
         return ensemble
 
     results = []
@@ -116,6 +134,8 @@ def run_experiment(settings, training, testing, preprocessing):
     print_metric_summary(f"Test averages across {len(results)} seeds", averages)
     print(f"Median seed: {median_seed}; results: {settings.result_path}")
     ensemble, _ = load_median_ensemble(settings, preprocessing)
+    if settings.top_error_samples:
+        report_rare_errors(ensemble, training, testing, settings, median_seed)
     if settings.show_visualizations:
         show_median_predictions(ensemble, testing)
     return ensemble

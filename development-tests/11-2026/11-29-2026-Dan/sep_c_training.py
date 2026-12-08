@@ -47,7 +47,7 @@ def router_weights(labels, settings):
     return (len(labels) / (2 * counts[labels.astype(int)])).astype("float32")
 
 
-def fit_for_validation(model, features, targets, weights, validation_data, settings):
+def fit_for_validation(model, features, targets, weights, validation_data, settings, extra_callbacks=()):
     stopping = keras.callbacks.EarlyStopping(
         monitor="val_loss", patience=settings.early_stopping_patience,
         mode="min", restore_best_weights=True,
@@ -55,7 +55,7 @@ def fit_for_validation(model, features, targets, weights, validation_data, setti
     history = model.fit(
         features, targets, sample_weight=weights, validation_data=validation_data,
         epochs=settings.maximum_epochs, batch_size=settings.training_batch_size,
-        callbacks=[stopping], shuffle=False, verbose=0,
+        callbacks=[stopping, *extra_callbacks], shuffle=False, verbose=0,
     )
     losses = np.asarray(history.history["val_loss"])
     if not np.isfinite(losses).all():
@@ -67,7 +67,7 @@ def fit_for_validation(model, features, targets, weights, validation_data, setti
     return best_epoch
 
 
-def select_experts(features, targets, folds, seed, settings):
+def select_experts(features, targets, folds, seed, settings, capture=None):
     selected_epochs, history = [], []
     previous_score = None
     for number in range(1, settings.maximum_experts + 1):
@@ -83,12 +83,23 @@ def select_experts(features, targets, folds, seed, settings):
             keras.backend.clear_session()
             keras.utils.set_random_seed(seed + number * (len(folds) + 1) + fold_number)
             expert = build_expert(number, features.shape[1], settings)
+            extra_callbacks = ()
+            if capture is not None:
+                # Validation weights are diagnostic only; early stopping stays unweighted.
+                validation_weights = next_sample_weights(
+                    targets[validation], fold.predictions[validation], fold.qualities[validation])
+                extra_callbacks = (capture.epoch_callback(
+                    number, fold_number, features[training], targets[training], weights,
+                    features[validation], targets[validation], validation_weights),)
             fold_epochs.append(fit_for_validation(
                 expert, features[training], targets[training], weights,
-                (features[validation], targets[validation]), settings,
+                (features[validation], targets[validation]), settings, extra_callbacks,
             ))
             predictions = predict_in_batches(expert, features, settings.prediction_batch_size).ravel()
             quality = profile.quality(predictions)
+            if capture is not None:
+                capture.save_fold(number, fold_number, expert, profile, training, validation,
+                                  weights, predictions, quality, fold_epochs[-1])
             candidate_predictions = np.column_stack((fold.predictions, predictions))
             candidate_qualities = np.column_stack((fold.qualities, quality))
             candidate_states.append((candidate_predictions, candidate_qualities))

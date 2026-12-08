@@ -1,0 +1,231 @@
+Status: RUNNING
+Loaded median seed 45, 1 accepted experts
+Diagnostic capture: expert 1/2 folds + separate full-training expert 2
+Artifacts: C:\Users\danie\PycharmProjects\imbal\development-tests\11-2026\11-30-2026-Dan\diagnostics\sep_e_sequential_weighted_kde\median_45_20261208T045110_271090Z
+Trust = KDE quality; weights = normalized pair trust; benefit = |E1-y| - |E2-y|.
+Indices: zero-based; training = original pooled refit order. Router: N/A for diagnostic pair.
+Validation weighted losses: diagnostic E1-error weights; stopping: original unweighted validation MSE.
+Expert 1, fold 1/5: building weighted KDE
+expert_1: early stopping at epoch 461; restored best epoch 361, validation loss 0.147230
+Expert 1, fold 2/5: building weighted KDE
+expert_1: early stopping at epoch 118; restored best epoch 18, validation loss 0.226869
+Expert 1, fold 3/5: building weighted KDE
+expert_1: early stopping at epoch 233; restored best epoch 133, validation loss 0.136513
+Expert 1, fold 4/5: building weighted KDE
+expert_1: early stopping at epoch 184; restored best epoch 84, validation loss 0.147365
+Expert 1, fold 5/5: building weighted KDE
+expert_1: early stopping at epoch 382; restored best epoch 282, validation loss 0.135668
+Expert 1: quality-weighted validation MSE 0.158730, accepted=True
+Expert 2, fold 1/5: building weighted KDE
+expert_2: early stopping at epoch 335; restored best epoch 235, validation loss 0.275711
+Expert 2, fold 2/5: building weighted KDE
+expert_2: early stopping at epoch 461; restored best epoch 361, validation loss 0.193746
+Expert 2, fold 3/5: building weighted KDE
+expert_2: early stopping at epoch 407; restored best epoch 307, validation loss 0.250749
+Expert 2, fold 4/5: building weighted KDE
+expert_2: early stopping at epoch 259; restored best epoch 159, validation loss 0.218259
+Expert 2, fold 5/5: building weighted KDE
+expert_2: epoch limit at epoch 500; restored best epoch 490, validation loss 0.316480
+Expert 2: quality-weighted validation MSE 0.160059, accepted=False
+Stopping and rejecting expert 2: gain was below 1.0% (or validation MSE worsened).
+
+Captured fold epochs
+ expert  fold  best_epoch  epochs_run
+      1     1         361         461
+      1     2          18         118
+      1     3         133         233
+      1     4          84         184
+      1     5         282         382
+      2     1         235         335
+      2     2         361         461
+      2     3         307         407
+      2     4         159         259
+      2     5         490         500
+
+Restored-best epoch losses
+ expert  fold  epoch      split region  count      mae      mse  weighted_mse  weight_mass_fraction  weighted_loss_contribution
+      1     1    361   training    all  31733 0.220008 0.136236      0.136236              1.000000                    0.136236
+      1     1    361   training common  29436 0.225672 0.142908      0.142908              0.927615                    0.132563
+      1     1    361   training   rare   2297 0.147412 0.050731      0.050731              0.072385                    0.003672
+      1     1    361 validation    all   7934 0.227166 0.147230      0.147230              1.000000                    0.147230
+      1     1    361 validation common   7355 0.233100 0.155092      0.155092              0.927023                    0.143774
+      1     1    361 validation   rare    579 0.151797 0.047359      0.047359              0.072977                    0.003456
+      1     2     18   training    all  31733 0.309893 0.217269      0.217269              1.000000                    0.217269
+      1     2     18   training common  29416 0.285006 0.198065      0.198065              0.926985                    0.183603
+      1     2     18   training   rare   2317 0.625851 0.461072      0.461072              0.073015                    0.033665
+      1     2     18 validation    all   7934 0.314505 0.226869      0.226869              1.000000                    0.226869
+      1     2     18 validation common   7375 0.290734 0.209302      0.209302              0.929544                    0.194555
+      1     2     18 validation   rare    559 0.628121 0.458633      0.458633              0.070456                    0.032314
+      1     3    133   training    all  31734 0.223926 0.135081      0.135081              1.000000                    0.135081
+      1     3    133   training common  29437 0.224040 0.138348      0.138348              0.927617                    0.128334
+      1     3    133   training   rare   2297 0.222463 0.093210      0.093210              0.072383                    0.006747
+      1     3    133 validation    all   7933 0.225621 0.136513      0.136513              1.000000                    0.136513
+      1     3    133 validation common   7354 0.226728 0.139939      0.139939              0.927014                    0.129726
+      1     3    133 validation   rare    579 0.211568 0.092997      0.092997              0.072986                    0.006787
+      1     4     84   training    all  31734 0.245509 0.153170      0.153170              1.000000                    0.153170
+      1     4     84   training common  29424 0.241874 0.154820      0.154820              0.927207                    0.143550
+      1     4     84   training   rare   2310 0.291820 0.132148      0.132148              0.072793                    0.009619
+      1     4     84 validation    all   7933 0.242329 0.147365      0.147365              1.000000                    0.147365
+      1     4     84 validation common   7367 0.238036 0.148356      0.148356              0.928652                    0.137771
+      1     4     84 validation   rare    566 0.298215 0.134465      0.134465              0.071348                    0.009594
+      1     5    282   training    all  31734 0.213586 0.123652      0.123652              1.000000                    0.123652
+      1     5    282   training common  29451 0.217488 0.129090      0.129090              0.928058                    0.119803
+      1     5    282   training   rare   2283 0.163239 0.053501      0.053501              0.071942                    0.003849
+      1     5    282 validation    all   7933 0.217837 0.135668      0.135668              1.000000                    0.135668
+      1     5    282 validation common   7340 0.222506 0.142322      0.142322              0.925249                    0.131683
+      1     5    282 validation   rare    593 0.160045 0.053306      0.053306              0.074751                    0.003985
+      2     1    235   training    all  31733 0.358024 0.254306      1.433484              1.000000                    1.433484
+      2     1    235   training common  29436 0.358325 0.258251      1.455956              0.973045                    1.416712
+      2     1    235   training   rare   2297 0.354161 0.203753      0.622250              0.026955                    0.016772
+      2     1    235 validation    all   7934 0.365629 0.275711      1.919016              1.000000                    1.919016
+      2     1    235 validation common   7355 0.366921 0.282163      1.955034              0.976526                    1.909141
+      2     1    235 validation   rare    579 0.349218 0.193739      0.420685              0.023474                    0.009875
+      2     2    361   training    all  31733 0.286057 0.169876      0.604173              1.000000                    0.604173
+      2     2    361   training common  29416 0.289669 0.176046      0.683882              0.845052                    0.577916
+      2     2    361   training   rare   2317 0.240196 0.091547      0.169460              0.154948                    0.026257
+      2     2    361 validation    all   7934 0.296953 0.193746      1.255762              1.000000                    1.255762
+      2     2    361 validation common   7375 0.300805 0.201171      1.434893              0.857567                    1.230517
+      2     2    361 validation   rare    559 0.246137 0.095792      0.177239              0.142433                    0.025245
+      2     3    307   training    all  31734 0.343935 0.232895      0.968065              1.000000                    0.968065
+      2     3    307   training common  29437 0.335627 0.226369      0.976767              0.950054                    0.927981
+      2     3    307   training   rare   2297 0.450401 0.316533      0.802536              0.049946                    0.040084
+      2     3    307 validation    all   7933 0.347177 0.250749      1.973249              1.000000                    1.973249
+      2     3    307 validation common   7354 0.339899 0.245538      2.022623              0.950280                    1.922057
+      2     3    307 validation   rare    579 0.439609 0.316940      1.029595              0.049720                    0.051192
+      2     4    159   training    all  31734 0.324860 0.215651      0.990827              1.000000                    0.990827
+      2     4    159   training common  29424 0.326145 0.220133      1.038441              0.937198                    0.973225
+      2     4    159   training   rare   2310 0.308489 0.158550      0.280287              0.062802                    0.017603
+      2     4    159 validation    all   7933 0.323777 0.218260      1.101761              1.000000                    1.101761
+      2     4    159 validation common   7367 0.323425 0.221361      1.158295              0.934898                    1.082888
+      2     4    159 validation   rare    566 0.328363 0.177889      0.289900              0.065102                    0.018873
+      2     5    490   training    all  31734 0.400948 0.301379      0.872991              1.000000                    0.872991
+      2     5    490   training common  29451 0.384554 0.286100      0.865590              0.968873                    0.838646
+      2     5    490   training   rare   2283 0.612442 0.498488      1.103348              0.031127                    0.034344
+      2     5    490 validation    all   7933 0.401707 0.316480      1.201433              1.000000                    1.201433
+      2     5    490 validation common   7340 0.384015 0.298885      1.208361              0.970629                    1.172870
+      2     5    490 validation   rare    593 0.620692 0.534277      0.972499              0.029371                    0.028563
+
+Validation selection (acceptance rule unchanged)
+ Expert  Replay prefix MSE  Original prefix MSE  Replay accepted  Relative gain  Replay matches
+      1           0.158730             0.158730             True            N/A            True
+      2           0.160059             0.160059            False      -0.008368            True
+
+Out-of-fold validation metrics
+     Metric  Expert 1  Expert 2  Pair KDE
+       aore  0.266210  0.373149  0.269508
+overall_mae  0.245493  0.347048  0.252504
+ common_mae  0.242254  0.342967  0.249845
+   rare_mae  0.286928  0.399251  0.286512
+overall_mse  0.158730  0.250988  0.160059
+
+Out-of-fold validation expert 1 -> 2
+Region  Count  E2 improved  E2 worsened  E2 unchanged
+common  36791        13528        23263             0
+  rare   2876         1116         1760             0
+
+Out-of-fold validation: top 5 rare errors ranked by expert 1
+ Index   Target  Expert 1  Expert 2  Trust 1  Trust 2  Weight 1  Weight 2  Pair prediction  Error 1  Error 2  E2 benefit  Pair error
+ 18897 4.542848  2.615629  3.226930 0.208021 0.504575  0.291920  0.708080         3.048479 1.927219 1.315918    0.611302    1.494369
+ 31369 5.826024  4.094620  4.902051 0.111369 0.265429  0.295567  0.704433         4.663401 1.731403 0.923973    0.807431    1.162622
+ 18651 2.391247  0.680319  1.126296 0.774169 0.479618  0.617465  0.382535         0.850921 1.710928 1.264951    0.445977    1.540326
+ 18900 4.865860  3.220821  3.285472 0.176428 0.134227  0.567922  0.432078         3.248755 1.645038 1.580388    0.064651    1.617104
+ 31372 5.710116  4.107877  4.938608 0.109763 0.257117  0.299179  0.700821         4.690071 1.602239 0.771508    0.830731    1.020045
+
+Out-of-fold validation: top 5 rare errors ranked by diagnostic pair
+ Index   Target  Expert 1  Expert 2  Trust 1  Trust 2  Weight 1  Weight 2  Pair prediction  Error 1  Error 2  E2 benefit  Pair error
+ 27001 3.280964  2.956782 -0.684212 0.181129 0.487764  0.270790  0.729210         0.301731 0.324183 3.965176   -3.640994    2.979233
+ 27002 3.678839  3.504740  0.198429 0.164991 0.527165  0.238373  0.761627         0.986564 0.174099 3.480411   -3.306312    2.692276
+ 31375 5.869026  5.159975  3.577790 0.023192 0.066837  0.257605  0.742395         3.985368 0.709051 2.291236   -1.582185    1.883658
+ 31378 5.628290  5.297699  3.577790 0.018613 0.066837  0.217824  0.782176         3.952426 0.330591 2.050500   -1.719909    1.675864
+ 31373 5.674142  4.933780  3.577790 0.033065 0.066837  0.330974  0.669026         4.026587 0.740362 2.096352   -1.355990    1.647554
+
+Diagnostic expert 2: weighted KDE; refit epochs=310
+
+Training refit metrics
+     Metric  Expert 1  Expert 2  Pair KDE
+       aore  0.303451  0.335593  0.239939
+overall_mae  0.305213  0.413725  0.258960
+ common_mae  0.305488  0.425941  0.261934
+   rare_mae  0.301690  0.257460  0.220917
+overall_mse  0.258501  0.314655  0.160754
+
+Training refit expert 1 -> 2
+Region  Count  E2 improved  E2 worsened  E2 unchanged
+common  36791        13447        23344             0
+  rare   2876         1656         1220             0
+
+Training refit: top 5 rare errors ranked by original final
+ Index   Target  Expert 1  Expert 2  Trust 1  Trust 2  Weight 1  Weight 2  Pair prediction  Error 1  Error 2  E2 benefit  Pair error  Original final  E2 train weight
+ 18900 4.865860  3.078882  4.145783 0.175901 0.048193  0.784942  0.215058         3.308327 1.786978 0.720077    1.066901    1.557532        3.078882        12.353085
+ 18897 4.542848  2.869764  3.630527 0.183437 0.057399  0.761667  0.238333         3.051079 1.673084 0.912321    0.760764    1.491769        2.869764        10.828612
+ 18898 4.367619  2.880128  3.670650 0.182865 0.056767  0.763106  0.236894         3.067398 1.487491 0.696969    0.790522    1.300221        2.880128         8.559446
+ 18901 4.580658  3.126603  4.093357 0.175103 0.049213  0.780608  0.219392         3.338701 1.454055 0.487302    0.966753    1.241957        3.126603         8.178977
+ 18902 4.529921  3.087948  4.070307 0.175731 0.049657  0.779682  0.220318         3.304379 1.441973 0.459613    0.982359    1.225542        3.087948         8.043614
+
+Training refit: top 5 rare errors ranked by expert 1
+ Index   Target  Expert 1  Expert 2  Trust 1  Trust 2  Weight 1  Weight 2  Pair prediction  Error 1  Error 2  E2 benefit  Pair error  Original final  E2 train weight
+ 18900 4.865860  3.078882  4.145783 0.175901 0.048193  0.784942  0.215058         3.308327 1.786978 0.720077    1.066901    1.557532        3.078882        12.353085
+ 18897 4.542848  2.869764  3.630527 0.183437 0.057399  0.761667  0.238333         3.051079 1.673084 0.912321    0.760764    1.491769        2.869764        10.828612
+ 18898 4.367619  2.880128  3.670650 0.182865 0.056767  0.763106  0.236894         3.067398 1.487491 0.696969    0.790522    1.300221        2.880128         8.559446
+ 18901 4.580658  3.126603  4.093357 0.175103 0.049213  0.780608  0.219392         3.338701 1.454055 0.487302    0.966753    1.241957        3.126603         8.178977
+ 18902 4.529921  3.087948  4.070307 0.175731 0.049657  0.779682  0.220318         3.304379 1.441973 0.459613    0.982359    1.225542        3.087948         8.043614
+
+Training refit: top 5 rare errors ranked by diagnostic pair
+ Index   Target  Expert 1  Expert 2  Trust 1  Trust 2  Weight 1  Weight 2  Pair prediction  Error 1  Error 2  E2 benefit  Pair error  Original final  E2 train weight
+ 18900 4.865860  3.078882  4.145783 0.175901 0.048193  0.784942  0.215058         3.308327 1.786978 0.720077    1.066901    1.557532        3.078882        12.353085
+ 18897 4.542848  2.869764  3.630527 0.183437 0.057399  0.761667  0.238333         3.051079 1.673084 0.912321    0.760764    1.491769        2.869764        10.828612
+ 18651 2.391247  1.122184  0.331330 0.656677 0.139550  0.824736  0.175264         0.983575 1.269063 2.059916   -0.790854    1.407671        1.122184         6.230219
+ 18898 4.367619  2.880128  3.670650 0.182865 0.056767  0.763106  0.236894         3.067398 1.487491 0.696969    0.790522    1.300221        2.880128         8.559446
+ 29250 2.886442  1.460366  2.719720 0.531733 0.067036  0.888044  0.111956         1.601359 1.426076 0.166723    1.259354    1.285083        1.460366         7.867242
+
+Full-training losses under the SAME expert-2 sample weights
+ expert region  count      mae      mse  weighted_mse  weight_mass_fraction  weighted_loss_contribution
+      1    all  39667 0.305213 0.258501      3.327612              1.000000                    3.327612
+      1 common  36791 0.305488 0.267744      3.443363              0.960659                    3.307897
+      1   rare   2876 0.301690 0.140266      0.501145              0.039341                    0.019716
+      2    all  39667 0.413725 0.314655      0.737541              1.000000                    0.737541
+      2 common  36791 0.425941 0.330047      0.761772              0.960659                    0.731803
+      2   rare   2876 0.257460 0.117749      0.145851              0.039341                    0.005738
+
+Test metrics
+     Metric  Expert 1  Expert 2  Pair KDE
+       aore  0.398109  0.366552  0.323403
+overall_mae  0.360110  0.495532  0.322883
+ common_mae  0.345393  0.545484  0.322682
+   rare_mae  0.436108  0.237571  0.323923
+overall_mse  0.342621  0.456082  0.248563
+
+Test expert 1 -> 2
+Region  Count  E2 improved  E2 worsened  E2 unchanged
+common   6920         2050         4870             0
+  rare   1340         1047          293             0
+
+Test: top 5 rare errors ranked by original final
+ Index   Target  Expert 1  Expert 2  Trust 1  Trust 2  Weight 1  Weight 2  Pair prediction  Error 1  Error 2  E2 benefit  Pair error  Original final
+  7637 4.155565  2.680099  3.513237 0.198181 0.059129  0.770204  0.229796         2.871551 1.475466 0.642328    0.833138    1.284014        2.680099
+  7640 4.113052  2.670409  3.544015 0.199155 0.058693  0.772375  0.227625         2.869264 1.442643 0.569037    0.873606    1.243788        2.670409
+  7639 4.043574  2.661979  3.520132 0.200020 0.059032  0.772122  0.227878         2.857533 1.381595 0.523443    0.858152    1.186041        2.661979
+  7638 3.968260  2.678288  3.532044 0.198361 0.058864  0.771158  0.228842         2.873663 1.289972 0.436216    0.853756    1.094597        2.678288
+  7636 3.922575  2.704805  3.538890 0.195794 0.058766  0.769146  0.230854         2.897357 1.217770 0.383685    0.834085    1.025218        2.704805
+
+Test: top 5 rare errors ranked by expert 1
+ Index   Target  Expert 1  Expert 2  Trust 1  Trust 2  Weight 1  Weight 2  Pair prediction  Error 1  Error 2  E2 benefit  Pair error  Original final
+  7637 4.155565  2.680099  3.513237 0.198181 0.059129  0.770204  0.229796         2.871551 1.475466 0.642328    0.833138    1.284014        2.680099
+  7640 4.113052  2.670409  3.544015 0.199155 0.058693  0.772375  0.227625         2.869264 1.442643 0.569037    0.873606    1.243788        2.670409
+  7639 4.043574  2.661979  3.520132 0.200020 0.059032  0.772122  0.227878         2.857533 1.381595 0.523443    0.858152    1.186041        2.661979
+  7638 3.968260  2.678288  3.532044 0.198361 0.058864  0.771158  0.228842         2.873663 1.289972 0.436216    0.853756    1.094597        2.678288
+  7636 3.922575  2.704805  3.538890 0.195794 0.058766  0.769146  0.230854         2.897357 1.217770 0.383685    0.834085    1.025218        2.704805
+
+Test: top 5 rare errors ranked by diagnostic pair
+ Index   Target  Expert 1  Expert 2  Trust 1  Trust 2  Weight 1  Weight 2  Pair prediction  Error 1  Error 2  E2 benefit  Pair error  Original final
+  7637 4.155565  2.680099  3.513237 0.198181 0.059129  0.770204  0.229796         2.871551 1.475466 0.642328    0.833138    1.284014        2.680099
+  7640 4.113052  2.670409  3.544015 0.199155 0.058693  0.772375  0.227625         2.869264 1.442643 0.569037    0.873606    1.243788        2.670409
+  7639 4.043574  2.661979  3.520132 0.200020 0.059032  0.772122  0.227878         2.857533 1.381595 0.523443    0.858152    1.186041        2.661979
+  7638 3.968260  2.678288  3.532044 0.198361 0.058864  0.771158  0.228842         2.873663 1.289972 0.436216    0.853756    1.094597        2.678288
+  3224 3.355258  2.245713  2.391910 0.263580 0.071435  0.786770  0.213230         2.276887 1.109545 0.963348    0.146197    1.078372        2.245713
+
+Gradient collisions: not measured
+Original expert 1 predictions: unchanged
+Original archives, result JSON and input CSVs: unchanged
+Output: C:\Users\danie\PycharmProjects\imbal\development-tests\11-2026\11-30-2026-Dan\saved_results\sep_e_sequential_weighted_kde_expert_1_vs_2.txt
+Status: COMPLETE

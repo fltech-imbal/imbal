@@ -1,0 +1,212 @@
+WARNING:tensorflow:From C:\Users\danie\PycharmProjects\imbal\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+Loaded saved seed 42, 5 accepted experts
+Evaluating saved seed 42: all-expert diagnostics and actual routing...
+Trust = frozen weighted-KDE quality at each expert's OWN prediction, not probability of correctness.
+Pair weights normalize E1/E2 trust; routed weights normalize only visited experts.
+Unvisited expert predictions/trust are diagnostic only; their routed weight is zero.
+Positive error reduction means improvement. Indices are zero-based; csv_line includes the header.
+
+Seed 42: top 5 rare TEST errors ranked by final
+ sample_index   target  e1_prediction  e1_abs_error  e2_prediction  e2_abs_error  e2_error_reduction  e1_trust  e2_trust  e1_pair_weight  e2_pair_weight  pair_prediction  pair_abs_error  router_1_continue  visited_experts  final_prediction  final_error  final_abs_error
+         3224 3.355258       2.278186      1.077073       1.687826      1.667432           -0.590359  0.257009  0.084107        0.753437        0.246563         2.132625        1.222634           0.895464                4          2.107436    -1.247822         1.247822
+         7637 4.155565       2.966541      1.189025       1.663926      2.491640           -1.302615  0.178965  0.084861        0.678345        0.321655         2.547548        1.608017           0.026115                1          2.966541    -1.189025         1.189025
+         3290 3.486451       2.458493      1.027958       1.863701      1.622751           -0.594793  0.225814  0.078182        0.742818        0.257182         2.305523        1.180928           0.876328                3          2.320634    -1.165817         1.165817
+         7640 4.113052       2.953008      1.160044       1.650627      2.462425           -1.302381  0.179477  0.085275        0.677907        0.322093         2.533519        1.579532           0.026953                1          2.953008    -1.160044         1.160044
+         3289 3.354050       2.391361      0.962689       1.836661      1.517389           -0.554699  0.236446  0.079134        0.749242        0.250758         2.252265        1.101785           0.907317                3          2.251895    -1.102155         1.102155
+
+Seed 42: top 5 rare TEST errors ranked by expert_1
+ sample_index   target  e1_prediction  e1_abs_error  e2_prediction  e2_abs_error  e2_error_reduction  e1_trust  e2_trust  e1_pair_weight  e2_pair_weight  pair_prediction  pair_abs_error  router_1_continue  visited_experts  final_prediction  final_error  final_abs_error
+         7637 4.155565       2.966541      1.189025       1.663926      2.491640           -1.302615  0.178965  0.084861        0.678345        0.321655         2.547548        1.608017           0.026115                1          2.966541    -1.189025         1.189025
+         7640 4.113052       2.953008      1.160044       1.650627      2.462425           -1.302381  0.179477  0.085275        0.677907        0.322093         2.533519        1.579532           0.026953                1          2.953008    -1.160044         1.160044
+         7639 4.043574       2.944659      1.098915       1.642220      2.401354           -1.302439  0.179811  0.085535        0.677648        0.322352         2.524815        1.518760           0.027529                1          2.944659    -1.098915         1.098915
+         7663 2.330979       3.413134      1.082155       2.032832      0.298147            0.784008  0.170690  0.071944        0.703488        0.296512         3.003859        0.672880           0.013232                1          3.413134     1.082155         1.082155
+         3224 3.355258       2.278186      1.077073       1.687826      1.667432           -0.590359  0.257009  0.084107        0.753437        0.246563         2.132625        1.222634           0.895464                4          2.107436    -1.247822         1.247822
+
+Seed 42: all-expert trust details for those same rows
+ ranking  rank  sample_index  expert  prediction  abs_error    trust  full_weight  routed_weight  visited
+   final     1          3224       1    2.278186   1.077073 0.257009     0.251303       0.327078     True
+   final     1          3224       2    1.687826   1.667432 0.084107     0.082239       0.107037     True
+   final     1          3224       3    2.257059   1.098199 0.228570     0.223495       0.290886     True
+   final     1          3224       4    1.909406   1.445852 0.216087     0.211289       0.274999     True
+   final     1          3224       5    2.377086   0.978173 0.236935     0.231674       0.000000    False
+   final     2          7637       1    2.966541   1.189025 0.178965     0.189723       1.000000     True
+   final     2          7637       2    1.663926   2.491640 0.084861     0.089962       0.000000    False
+   final     2          7637       3    2.455675   1.699890 0.226827     0.240463       0.000000    False
+   final     2          7637       4    2.556557   1.599008 0.216177     0.229173       0.000000    False
+   final     2          7637       5    2.312836   1.842729 0.236464     0.250679       0.000000    False
+   final     3          3290       1    2.458493   1.027958 0.225814     0.229461       0.424678     True
+   final     3          3290       2    1.863701   1.622751 0.078182     0.079445       0.147034     True
+   final     3          3290       3    2.340805   1.145646 0.227734     0.231412       0.428288     True
+   final     3          3290       4    2.090179   1.396272 0.214176     0.217635       0.000000    False
+   final     3          3290       5    2.493600   0.992851 0.238200     0.242047       0.000000    False
+   final     4          7640       1    2.953008   1.160044 0.179477     0.190188       1.000000     True
+   final     4          7640       2    1.650627   2.462425 0.085275     0.090364       0.000000    False
+   final     4          7640       3    2.471786   1.641266 0.226718     0.240247       0.000000    False
+   final     4          7640       4    2.529083   1.583968 0.215854     0.228735       0.000000    False
+   final     4          7640       5    2.294369   1.818683 0.236362     0.250467       0.000000    False
+   final     5          3289       1    2.391361   0.962689 0.236446     0.237324       0.434472     True
+   final     5          3289       2    1.836661   1.517389 0.079134     0.079428       0.145411     True
+   final     5          3289       3    2.251385   1.102665 0.228633     0.229482       0.420117     True
+   final     5          3289       4    2.064817   1.289233 0.214346     0.215142       0.000000    False
+   final     5          3289       5    2.456186   0.897864 0.237741     0.238624       0.000000    False
+expert_1     1          7637       1    2.966541   1.189025 0.178965     0.189723       1.000000     True
+expert_1     1          7637       2    1.663926   2.491640 0.084861     0.089962       0.000000    False
+expert_1     1          7637       3    2.455675   1.699890 0.226827     0.240463       0.000000    False
+expert_1     1          7637       4    2.556557   1.599008 0.216177     0.229173       0.000000    False
+expert_1     1          7637       5    2.312836   1.842729 0.236464     0.250679       0.000000    False
+expert_1     2          7640       1    2.953008   1.160044 0.179477     0.190188       1.000000     True
+expert_1     2          7640       2    1.650627   2.462425 0.085275     0.090364       0.000000    False
+expert_1     2          7640       3    2.471786   1.641266 0.226718     0.240247       0.000000    False
+expert_1     2          7640       4    2.529083   1.583968 0.215854     0.228735       0.000000    False
+expert_1     2          7640       5    2.294369   1.818683 0.236362     0.250467       0.000000    False
+expert_1     3          7639       1    2.944659   1.098915 0.179811     0.190393       1.000000     True
+expert_1     3          7639       2    1.642220   2.401354 0.085535     0.090569       0.000000    False
+expert_1     3          7639       3    2.456439   1.587135 0.226822     0.240171       0.000000    False
+expert_1     3          7639       4    2.534894   1.508680 0.215921     0.228629       0.000000    False
+expert_1     3          7639       5    2.287813   1.755762 0.236329     0.250238       0.000000    False
+expert_1     4          7663       1    3.413134   1.082155 0.170690     0.184180       1.000000     True
+expert_1     4          7663       2    2.032832   0.298147 0.071944     0.077629       0.000000    False
+expert_1     4          7663       3    3.010144   0.679165 0.221815     0.239344       0.000000    False
+expert_1     4          7663       4    2.765558   0.434579 0.218795     0.236086       0.000000    False
+expert_1     4          7663       5    2.832061   0.501082 0.243517     0.262761       0.000000    False
+expert_1     5          3224       1    2.278186   1.077073 0.257009     0.251303       0.327078     True
+expert_1     5          3224       2    1.687826   1.667432 0.084107     0.082239       0.107037     True
+expert_1     5          3224       3    2.257059   1.098199 0.228570     0.223495       0.290886     True
+expert_1     5          3224       4    1.909406   1.445852 0.216087     0.211289       0.274999     True
+expert_1     5          3224       5    2.377086   0.978173 0.236935     0.231674       0.000000    False
+Comparing saved expert 1/2 fits and archived expert-2 training weights...
+
+Seed 42: expert 1 vs 2 (unweighted errors)
+         split region  count   e1_mae   e2_mae   e1_mse   e2_mse  improved  worsened  unchanged
+training_refit common  36791 0.279564 0.453654 0.256465 0.336065      7671     29120          0
+training_refit   rare   2876 0.184470 1.027533 0.070929 1.210907       100      2776          0
+          test common   6920 0.319053 0.529556 0.371832 0.438407      1415      5505          0
+          test   rare   1340 0.256462 1.217478 0.103572 1.577577        21      1319          0
+
+Archived expert-2 training emphasis and weighted objective
+region  e2_mean_training_weight  e2_training_weight_mass_fraction  e1_mse_under_e2_weights  e2_mse_under_e2_weights  e1_weighted_loss_contribution  e2_weighted_loss_contribution
+common                 1.055355                          0.978838                 4.018167                 1.533427                       3.933135                       1.500977
+  rare                 0.291874                          0.021162                 0.582464                 1.893480                       0.012326                       0.040070
+
+Top rare TRAINING errors under expert 1 (pooled training/validation row indices)
+ sample_index   target  e1_prediction  e2_prediction  e1_abs_error  e2_abs_error  e2_training_weight  e2_error_reduction
+        18912 2.796477       4.320164       2.569406      1.523687      0.227071            9.553491            1.296616
+        18900 4.865860       3.355277       2.130160      1.510582      2.735700            9.389866           -1.225117
+        18897 4.542848       3.136346       2.005477      1.406502      2.537371            8.140511           -1.130868
+        18651 2.391247       0.986422       0.922895      1.404824      1.468352            8.121099           -0.063528
+        29251 2.965016       1.562575       1.340849      1.402441      1.624167            8.093565           -0.221726
+Diagnostics saved to C:\Users\danie\PycharmProjects\imbal\development-tests\11-2026\11-30-2026-Dan\saved_results\sep_e_sequential_weighted_kde_diagnostics\seed_42
+
+Saved seed 42 test metrics
+Metric                   Routed KDE       Full KDE      Full mean
+aore                       0.264206       0.475240       0.528619
+overall_mae                0.270737       0.363663       0.403741
+common_mae                 0.273266       0.320452       0.355378
+rare_mae                   0.257675       0.586816       0.653498
+overall_mse                0.189530       0.273019       0.314382
+Loaded saved seed 44, 5 accepted experts
+Evaluating saved seed 44: all-expert diagnostics and actual routing...
+Trust = frozen weighted-KDE quality at each expert's OWN prediction, not probability of correctness.
+Pair weights normalize E1/E2 trust; routed weights normalize only visited experts.
+Unvisited expert predictions/trust are diagnostic only; their routed weight is zero.
+Positive error reduction means improvement. Indices are zero-based; csv_line includes the header.
+
+Seed 44: top 5 rare TEST errors ranked by final
+ sample_index   target  e1_prediction  e1_abs_error  e2_prediction  e2_abs_error  e2_error_reduction  e1_trust  e2_trust  e1_pair_weight  e2_pair_weight  pair_prediction  pair_abs_error  router_1_continue  visited_experts  final_prediction  final_error  final_abs_error
+         7637 4.155565       2.620333      1.535232       2.384898      1.770667           -0.235435  0.204531  0.061124        0.769911        0.230089         2.566162        1.589403           0.754334                3          2.554160    -1.601405         1.601405
+         7640 4.113052       2.592963      1.520089       2.385222      1.727830           -0.207741  0.207710  0.061123        0.772635        0.227365         2.545730        1.567322           0.754334                3          2.535685    -1.577367         1.577367
+         7639 4.043574       2.596134      1.447440       2.380627      1.662947           -0.215507  0.207333  0.061137        0.772277        0.227723         2.547058        1.496516           0.754334                3          2.536981    -1.506593         1.506593
+         7638 3.968260       2.611156      1.357104       2.392919      1.575341           -0.218236  0.205578  0.061103        0.770875        0.229125         2.561152        1.407108           0.754334                3          2.550037    -1.418223         1.418223
+         7636 3.922575       2.642998      1.279578       2.405575      1.517001           -0.237423  0.202027  0.061077        0.767859        0.232141         2.587882        1.334693           0.754334                3          2.572913    -1.349662         1.349662
+
+Seed 44: top 5 rare TEST errors ranked by expert_1
+ sample_index   target  e1_prediction  e1_abs_error  e2_prediction  e2_abs_error  e2_error_reduction  e1_trust  e2_trust  e1_pair_weight  e2_pair_weight  pair_prediction  pair_abs_error  router_1_continue  visited_experts  final_prediction  final_error  final_abs_error
+         7637 4.155565       2.620333      1.535232       2.384898      1.770667           -0.235435  0.204531  0.061124        0.769911        0.230089         2.566162        1.589403           0.754334                3          2.554160    -1.601405         1.601405
+         7640 4.113052       2.592963      1.520089       2.385222      1.727830           -0.207741  0.207710  0.061123        0.772635        0.227365         2.545730        1.567322           0.754334                3          2.535685    -1.577367         1.577367
+         7639 4.043574       2.596134      1.447440       2.380627      1.662947           -0.215507  0.207333  0.061137        0.772277        0.227723         2.547058        1.496516           0.754334                3          2.536981    -1.506593         1.506593
+          713 5.435302       4.064333      1.370968       4.514838      0.920464            0.450505  0.112686  0.067151        0.626602        0.373398         4.232551        1.202751           0.754334                2          4.232551    -1.202751         1.202751
+         3299 4.341931       2.976041      1.365890       3.477192      0.864739            0.501150  0.178626  0.077792        0.696620        0.303380         3.128080        1.213851           0.754334                2          3.128080    -1.213851         1.213851
+
+Seed 44: all-expert trust details for those same rows
+ ranking  rank  sample_index  expert  prediction  abs_error    trust  full_weight  routed_weight  visited
+   final     1          7637       1    2.620333   1.535232 0.204531     0.163964       0.365140     True
+   final     1          7637       2    2.384898   1.770667 0.061124     0.049001       0.109123     True
+   final     1          7637       3    2.543334   1.612231 0.294488     0.236080       0.525737     True
+   final     1          7637       4    2.491845   1.663721 0.287490     0.230470       0.000000    False
+   final     1          7637       5    2.600832   1.554734 0.399777     0.320486       0.000000    False
+   final     2          7640       1    2.592963   1.520089 0.207710     0.166298       0.369097     True
+   final     2          7640       2    2.385222   1.727830 0.061123     0.048937       0.108615     True
+   final     2          7640       3    2.526498   1.586554 0.293918     0.235318       0.522287     True
+   final     2          7640       4    2.492068   1.620984 0.287506     0.230185       0.000000    False
+   final     2          7640       5    2.586059   1.526993 0.398764     0.319261       0.000000    False
+   final     3          7639       1    2.596134   1.447440 0.207333     0.166226       0.368639     True
+   final     3          7639       2    2.380627   1.662947 0.061137     0.049016       0.108702     True
+   final     3          7639       3    2.527778   1.515796 0.293959     0.235677       0.522660     True
+   final     3          7639       4    2.478760   1.564815 0.286585     0.229766       0.000000    False
+   final     3          7639       5    2.578825   1.464749 0.398279     0.319315       0.000000    False
+   final     4          7638       1    2.611156   1.357104 0.205578     0.164628       0.366416     True
+   final     4          7638       2    2.392919   1.575341 0.061103     0.048932       0.108909     True
+   final     4          7638       3    2.539967   1.428293 0.294369     0.235733       0.524675     True
+   final     4          7638       4    2.500644   1.467615 0.288119     0.230728       0.000000    False
+   final     4          7638       5    2.597885   1.370375 0.399572     0.319980       0.000000    False
+   final     5          7636       1    2.642998   1.279578 0.202027     0.161618       0.361926     True
+   final     5          7636       2    2.405575   1.517001 0.061077     0.048861       0.109418     True
+   final     5          7636       3    2.559567   1.363008 0.295095     0.236071       0.528656     True
+   final     5          7636       4    2.519306   1.403269 0.289506     0.231599       0.000000    False
+   final     5          7636       5    2.636112   1.286463 0.402324     0.321852       0.000000    False
+expert_1     1          7637       1    2.620333   1.535232 0.204531     0.163964       0.365140     True
+expert_1     1          7637       2    2.384898   1.770667 0.061124     0.049001       0.109123     True
+expert_1     1          7637       3    2.543334   1.612231 0.294488     0.236080       0.525737     True
+expert_1     1          7637       4    2.491845   1.663721 0.287490     0.230470       0.000000    False
+expert_1     1          7637       5    2.600832   1.554734 0.399777     0.320486       0.000000    False
+expert_1     2          7640       1    2.592963   1.520089 0.207710     0.166298       0.369097     True
+expert_1     2          7640       2    2.385222   1.727830 0.061123     0.048937       0.108615     True
+expert_1     2          7640       3    2.526498   1.586554 0.293918     0.235318       0.522287     True
+expert_1     2          7640       4    2.492068   1.620984 0.287506     0.230185       0.000000    False
+expert_1     2          7640       5    2.586059   1.526993 0.398764     0.319261       0.000000    False
+expert_1     3          7639       1    2.596134   1.447440 0.207333     0.166226       0.368639     True
+expert_1     3          7639       2    2.380627   1.662947 0.061137     0.049016       0.108702     True
+expert_1     3          7639       3    2.527778   1.515796 0.293959     0.235677       0.522660     True
+expert_1     3          7639       4    2.478760   1.564815 0.286585     0.229766       0.000000    False
+expert_1     3          7639       5    2.578825   1.464749 0.398279     0.319315       0.000000    False
+expert_1     4           713       1    4.064333   1.370968 0.112686     0.074627       0.626602     True
+expert_1     4           713       2    4.514838   0.920464 0.067151     0.044471       0.373398     True
+expert_1     4           713       3    3.658415   1.776887 0.381538     0.252675       0.000000    False
+expert_1     4           713       4    3.695615   1.739687 0.438510     0.290405       0.000000    False
+expert_1     4           713       5    4.420869   1.014432 0.510110     0.337822       0.000000    False
+expert_1     5          3299       1    2.976041   1.365890 0.178626     0.130740       0.696620     True
+expert_1     5          3299       2    3.477192   0.864739 0.077792     0.056938       0.303380     True
+expert_1     5          3299       3    2.778647   1.563284 0.308286     0.225642       0.000000    False
+expert_1     5          3299       4    3.182556   1.159374 0.375477     0.274821       0.000000    False
+expert_1     5          3299       5    2.895875   1.446056 0.426081     0.311859       0.000000    False
+Comparing saved expert 1/2 fits and archived expert-2 training weights...
+
+Seed 44: expert 1 vs 2 (unweighted errors)
+         split region  count   e1_mae   e2_mae   e1_mse   e2_mse  improved  worsened  unchanged
+training_refit common  36791 0.355897 0.347448 0.395681 0.238006     15621     21170          0
+training_refit   rare   2876 0.473185 0.519441 0.301923 0.376753      1166      1710          0
+          test common   6920 0.380240 0.442594 0.452321 0.355707      2194      4726          0
+          test   rare   1340 0.635540 0.577197 0.499778 0.424777       744       596          0
+
+Archived expert-2 training emphasis and weighted objective
+region  e2_mean_training_weight  e2_training_weight_mass_fraction  e1_mse_under_e2_weights  e2_mse_under_e2_weights  e1_weighted_loss_contribution  e2_weighted_loss_contribution
+common                 1.017480                          0.943709                 5.238116                 0.977136                       4.943260                       0.922132
+  rare                 0.776384                          0.056291                 0.722508                 0.662689                       0.040670                       0.037303
+
+Top rare TRAINING errors under expert 1 (pooled training/validation row indices)
+ sample_index   target  e1_prediction  e2_prediction  e1_abs_error  e2_abs_error  e2_training_weight  e2_error_reduction
+        18900 4.865860       2.872684       3.084022      1.993176      1.781838           10.215790            0.211338
+        18897 4.542848       2.719268       2.885212      1.823581      1.657636            8.551272            0.165945
+        31370 5.869026       4.088234       4.292330      1.780791      1.576696            8.154680            0.204095
+        31371 5.842564       4.093210       4.316529      1.749354      1.526035            7.869302            0.223319
+        31369 5.826024       4.085972       4.272459      1.740052      1.553565            7.785835            0.186487
+Diagnostics saved to C:\Users\danie\PycharmProjects\imbal\development-tests\11-2026\11-30-2026-Dan\saved_results\sep_e_sequential_weighted_kde_diagnostics\seed_44
+
+Saved seed 44 test metrics
+Metric                   Routed KDE       Full KDE      Full mean
+aore                       0.484973       0.530542       0.525009
+overall_mae                0.353609       0.370212       0.374544
+common_mae                 0.302734       0.308119       0.316271
+rare_mae                   0.616336       0.690871       0.675474
+overall_mse                0.249259       0.267405       0.272374

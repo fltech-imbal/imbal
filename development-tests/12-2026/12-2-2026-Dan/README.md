@@ -131,3 +131,82 @@ For predictions on new data, use `sep_e_models.load_model(path)` and
 7. `test_more.py`: boundary/loss/gradient/schedule/initialization/reload/export checks.
 
 Run `test_more.py` in PyCharm to execute the focused checks without a research run.
+
+## KDE MORE variants: SEP_E
+
+Open either runner in PyCharm and click Run. These sit beside the original
+`more_runner_sep_e.py` and use this folder's CSVs, saved_models, and saved_results.
+No special working directory or CLI arguments are needed.
+
+| Variant | Runner |
+| --- | --- |
+| Density on every sample | `more_runner_sep_e_kde.py` |
+| Density on common samples only | `more_runner_sep_e_kde_common_only.py` |
+
+The two new runners share the existing `sep_*` support modules. The original
+runner defaults to bin-frequency weighting and retains its original output mode.
+CSVs and saved results remain unchanged.
+
+## Objective
+
+`MSE = mean((full - target)**2)` for ALL samples.
+
+`discrepancy = mean(pi * (full - general)**2)` over the FULL batch.
+
+`loss = MSE + alpha(step) * discrepancy`.
+
+- `kde`: pi is raw Gaussian KDE density at the true log target.
+- `kde_common_only`: same density, with pi exactly zero for y >= ln(10).
+- `bin_frequency`: optional original weighting control in the shared settings.
+
+Both KDE variants fit on ALL targets in the current training subset, including
+rare targets. No inverse-density weighting, density normalization, prediction-based
+weighting, common-only density fit, or per-batch refitting is used. KDE weights
+are computed before model.fit. No gradient through KDE is needed.
+
+Automatic bandwidth is `max(1.06 * std(ddof=1) * n**(-1/5), 0.05)`, matching
+the unweighted form of the recent sequential experiments' bandwidth convention.
+An explicit positive `kde_bandwidth` overrides the rule. This is not the imbal
+library's histogram/KL bandwidth search. Raw density changes penalty scale from
+the original bin weights; peak 1.0 is an experimental starting point, not tuned.
+
+Each CV fold estimates bandwidth and density from its training rows only. Final
+refitting estimates a fresh density from all training rows. Saved archives retain
+the final reference targets/bandwidth; fold metadata records counts and target
+hashes. Validation/test targets never determine KDE or training weights.
+
+Architecture, initialization, seeds, sample order, sinusoidal schedule, unweighted
+validation MSE stopping, and mean-best-epoch refitting follow the original MORE
+implementation. Rare rows still contribute prediction MSE and model gradients.
+No KDE is required for inference. BA-disabled is the shared general pass, not a
+separately trained baseline; both passes receive discrepancy gradients.
+
+## Running and outputs
+
+Defaults train MORE for seeds 42-46, five folds, at most 500 epochs, patience 100.
+Optional `baseline` and `decomposed` methods use the original control objectives.
+Every runner has a unique run_name. Existing results cannot be overwritten by
+training; choose a new name for a new run. Set `load_saved_model=True` to reload
+that run's median model and regenerate its tables without training.
+
+- `saved_models/<run_name>/more/`: seed ZIPs, merged Keras exports, median copies.
+- `saved_results/<run_name>.json`: per-seed metrics, fold/refit histories, KDE metadata.
+- `saved_results/<run_name>.txt`: output-only aligned tables, also printed to console.
+- `saved_results/<run_name>_tables/`: matching CSV tables and full prediction rows.
+
+Training completion reports all-seed test metrics plus representative median-model
+tables. Reload mode reports only the selected saved method's median. Median tables
+include fold epochs, training/test metrics, common/rare BA effects, training pi
+statistics, and top-five rare errors ranked independently by full and general
+predictions. Rows include target, both predictions/errors, correction, BA benefit,
+raw target density, pi, and pi times squared correction. Test pi is diagnostic
+only. MORE has no routing trust or mixture weights; density is not confidence.
+
+Median selection retains the original test-AORE ranking convention for presentation
+only; compare scientific outcomes across all seeds, not a selected median. Test
+data never selects training epochs or bandwidth. TXT files contain tables and
+brief column definitions, not a generated narrative analysis.
+
+For a smoke run, use a new run_name, one seed, two folds, and two epochs.
+Run `python -m unittest discover -s <this-folder> -p "test_*.py" -v` for regression
+checks and tiny temporary train/save/reload/report checks of both local runners.

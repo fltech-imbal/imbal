@@ -1,0 +1,54 @@
+Loaded median seed 45, 1 accepted experts
+
+Saved validation history
+Expert     Prefix MSE   Relative gain   Accepted
+     1       0.158730             N/A       True
+     2       0.160059       -0.008368      False
+Expert 2: rejected; predictions and trust unavailable in saved median.
+
+Median model training metrics
+Metric                   Routed KDE       Full KDE      Full mean
+aore                       0.303451       0.303451       0.303451
+overall_mae                0.305213       0.305213       0.305213
+common_mae                 0.305488       0.305488       0.305488
+rare_mae                   0.301690       0.301690       0.301690
+overall_mse                0.258501       0.258501       0.258501
+
+Median model test metrics
+Metric                   Routed KDE       Full KDE      Full mean
+aore                       0.398109       0.398109       0.398109
+overall_mae                0.360110       0.360110       0.360110
+common_mae                 0.345393       0.345393       0.345393
+rare_mae                   0.436108       0.436108       0.436108
+overall_mse                0.342621       0.342621       0.342621
+
+Top 5 rare test errors (ranked by absolute routed error)
+ rank  index     target  E1_prediction   E1_trust  E1_mix_weight  final_prediction  signed_error  abs_error
+    1   7637 4.15556526     2.68009901 0.19818074     1.00000000        2.68009901   -1.47546625 1.47546625
+    2   7640 4.11305189     2.67040920 0.19915493     1.00000000        2.67040920   -1.44264269 1.44264269
+    3   7639 4.04357433     2.66197920 0.20001991     1.00000000        2.66197920   -1.38159513 1.38159513
+    4   7638 3.96825981     2.67828798 0.19836119     1.00000000        2.67828798   -1.28997183 1.28997183
+    5   7636 3.92257524     2.70480537 0.19579406     1.00000000        2.70480537   -1.21776986 1.21776986
+
+Top 5 rare expert-1 test errors: same rows and ranking.
+Trust: KDE quality at expert prediction. Error: prediction - target. Index: zero-based.
+
+Top 5 rare training errors
+ rank  index     target  E1_prediction   E1_trust  E1_mix_weight  final_prediction  signed_error  abs_error  E1_train_weight
+    1  18900 4.86585951     3.07888174 0.17590089     1.00000000        3.07888174   -1.78697777 1.78697777       1.00000000
+    2  18897 4.54284811     2.86976385 0.18343678     1.00000000        2.86976385   -1.67308426 1.67308426       1.00000000
+    3  18898 4.36761856     2.88012791 0.18286455     1.00000000        2.88012791   -1.48749065 1.48749065       1.00000000
+    4  18901 4.58065844     3.12660313 0.17510296     1.00000000        3.12660313   -1.45405531 1.45405531       1.00000000
+    5  18902 4.52992058     3.08794785 0.17573125     1.00000000        3.08794785   -1.44197273 1.44197273       1.00000000
+
+Training sample weights
+region  rows  E1_mean_training_weight  E1_weight_mass_percent
+common 36791               1.00000000             92.74964076
+  rare  2876               1.00000000              7.25035924
+
+Expert 1 -> expert 2 error change: N/A (expert 2 not saved)
+Expert 2 training weights: N/A
+Two-expert mixture: N/A
+Router probability: N/A (no router)
+Gradient collisions: not measured
+Retraining: none

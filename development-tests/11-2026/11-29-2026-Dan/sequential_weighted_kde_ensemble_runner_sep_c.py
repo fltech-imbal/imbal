@@ -22,7 +22,9 @@ def create_settings():
         minimum_relative_improvement=0.01,
         router_threshold=0.5,
         balance_router_classes=False,
-        load_saved_model=False,
+        load_saved_model=True,
+        capture_second_expert=True,  # Run button: replay median folds + diagnostic E2 refit.
+        diagnostic_top_samples=5,
         show_visualizations=False,
     )
 

@@ -12,6 +12,12 @@ METHODS = ("baseline", "decomposed", "more")
 @dataclass(frozen=True)
 class ExperimentSettings:
     run_name: str = "sep_e_more"
+    dataset: str = "sep_e"
+    discrepancy_mode: str = "bin_frequency"
+    # None uses 1.06 * sample_std * n**(-1/5), with a positive floor.
+    kde_bandwidth: float | None = None
+    kde_minimum_bandwidth: float = 0.05
+    top_error_samples: int = 5
     experiment_directory: Path = EXPERIMENT_DIRECTORY
     data_directory: Path = EXPERIMENT_DIRECTORY
     seeds: tuple = (42, 43, 44, 45, 46)
@@ -35,6 +41,15 @@ class ExperimentSettings:
     verbose_fit: int = 0
 
     def __post_init__(self):
+        if self.dataset not in ("sep_c", "sep_e"):
+            raise ValueError("dataset must be sep_c or sep_e.")
+        if self.discrepancy_mode not in ("bin_frequency", "kde", "kde_common_only"):
+            raise ValueError("Unknown discrepancy mode.")
+        for value in (self.kde_minimum_bandwidth, self.kde_bandwidth):
+            if value is not None and (not math.isfinite(value) or value <= 0):
+                raise ValueError("KDE bandwidths must be finite and positive.")
+        if self.top_error_samples < 1:
+            raise ValueError("top_error_samples must be positive.")
         if not self.seeds or len(set(self.seeds)) != len(self.seeds):
             raise ValueError("Provide distinct experiment seeds.")
         if not self.methods or len(set(self.methods)) != len(self.methods):
@@ -64,3 +79,7 @@ class ExperimentSettings:
     @property
     def result_path(self):
         return self.experiment_directory / "saved_results" / f"{self.run_name}.json"
+
+    @property
+    def report_path(self):
+        return self.result_path.with_suffix(".txt")

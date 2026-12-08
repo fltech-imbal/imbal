@@ -27,10 +27,16 @@ class ExperimentSettings:
     density_query_chunk_size: int = 128
     density_reference_chunk_size: int = 4096
     load_saved_model: bool = False
+    capture_second_expert: bool = False
+    diagnostic_top_samples: int = 5
     saved_model_directory: Path | None = None
     show_visualizations: bool = False
 
     def __post_init__(self):
+        if self.diagnostic_top_samples < 1:
+            raise ValueError("diagnostic_top_samples must be positive.")
+        if self.capture_second_expert and not self.load_saved_model:
+            raise ValueError("Diagnostic capture requires load_saved_model=True for the frozen median.")
         if self.dataset != "sep_c":
             raise ValueError("This experiment supports only sep_c.")
         if self.fold_count < 2 or not self.seeds or len(set(self.seeds)) != len(self.seeds):

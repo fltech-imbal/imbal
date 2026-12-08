@@ -1,0 +1,111 @@
+{
+  "seed": 42,
+  "rare_threshold": 2.302585092994046,
+  "router_threshold": 0.5,
+  "test_metrics": {
+    "routed": {
+      "aore": 0.26420576905166515,
+      "overall_mae": 0.27073655375750355,
+      "common_mae": 0.27326581719849297,
+      "rare_mae": 0.2576749843458267,
+      "overall_mse": 0.18952972828733314
+    },
+    "full_quality_weighted": {
+      "aore": 0.4752395949000896,
+      "overall_mae": 0.36366344343036927,
+      "common_mae": 0.32045187031781874,
+      "rare_mae": 0.5868157463698099,
+      "overall_mse": 0.27301866838948136
+    },
+    "full_mean": {
+      "aore": 0.5286194922000702,
+      "overall_mae": 0.4037411891955225,
+      "common_mae": 0.35537791577757627,
+      "rare_mae": 0.653497795204618,
+      "overall_mse": 0.31438177198043377
+    }
+  },
+  "expert_parameter_counts": [
+    3219,
+    3219,
+    3219,
+    3219,
+    3219
+  ],
+  "expert_1_vs_2": [
+    {
+      "split": "training_refit",
+      "region": "common",
+      "count": 36791,
+      "e1_mae": 0.2795644700527191,
+      "e2_mae": 0.45365384221076965,
+      "e1_mse": 0.2564648985862732,
+      "e2_mse": 0.3360651433467865,
+      "improved": 7671,
+      "worsened": 29120,
+      "unchanged": 0,
+      "e2_mean_training_weight": 1.0553550889746772,
+      "e2_training_weight_mass_fraction": 0.9788380537592293,
+      "e1_mse_under_e2_weights": 4.018167421479444,
+      "e1_weighted_loss_contribution": 3.93313517851968,
+      "e2_mse_under_e2_weights": 1.5334272413719001,
+      "e2_weighted_loss_contribution": 1.5009769365258547
+    },
+    {
+      "split": "training_refit",
+      "region": "rare",
+      "count": 2876,
+      "e1_mae": 0.1844697892665863,
+      "e2_mae": 1.0275330543518066,
+      "e1_mse": 0.07092925906181335,
+      "e2_mse": 1.2109066247940063,
+      "improved": 100,
+      "worsened": 2776,
+      "unchanged": 0,
+      "e2_mean_training_weight": 0.29187445115877725,
+      "e2_training_weight_mass_fraction": 0.0211619462407705,
+      "e1_mse_under_e2_weights": 0.5824641392941909,
+      "e1_weighted_loss_contribution": 0.012326074802920329,
+      "e2_mse_under_e2_weights": 1.8934797249989637,
+      "e2_weighted_loss_contribution": 0.04006971614841698
+    },
+    {
+      "split": "test",
+      "region": "common",
+      "count": 6920,
+      "e1_mae": 0.3190530240535736,
+      "e2_mae": 0.5295556783676147,
+      "e1_mse": 0.37183189392089844,
+      "e2_mse": 0.4384070932865143,
+      "improved": 1415,
+      "worsened": 5505,
+      "unchanged": 0
+    },
+    {
+      "split": "test",
+      "region": "rare",
+      "count": 1340,
+      "e1_mae": 0.2564615309238434,
+      "e2_mae": 1.2174779176712036,
+      "e1_mse": 0.10357245057821274,
+      "e2_mse": 1.577576994895935,
+      "improved": 21,
+      "worsened": 1319,
+      "unchanged": 0
+    }
+  ],
+  "top_rare_rankings": {
+    "final": {
+      "count": 5,
+      "e2_improved": 0,
+      "pair_improved": 0,
+      "stopped_at_e1": 2
+    },
+    "expert_1": {
+      "count": 5,
+      "e2_improved": 1,
+      "pair_improved": 1,
+      "stopped_at_e1": 4
+    }
+  }
+}
