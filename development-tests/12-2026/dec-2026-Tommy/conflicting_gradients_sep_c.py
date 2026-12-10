@@ -127,7 +127,10 @@ def run_model(
             secondary_output_file.write(''.join([f',bin_{x}_{field}' for x in range(num_pseudo_classes)]))
         secondary_output_file.write('\n')
 
-    output_file.write(f"epoch,batch{''.join([f',bin_{x}_magnitude' for x in range(num_pseudo_classes)])}{''.join([f',original_to_bin_{x}_similarity' for x in range(num_pseudo_classes)])}{''.join([f',final_to_bin_{x}_similarity' for x in range(num_pseudo_classes)])}\n")
+    output_file.write(
+        f"epoch,batch{''.join([f',bin_{x}_magnitude' for x in range(num_pseudo_classes)])}{''.join([f',original_to_bin_{x}_similarity' for x in range(num_pseudo_classes)])}{''.join([f',final_to_bin_{x}_similarity' for x in range(num_pseudo_classes)])}"
+    )
+    output_file.write(',training_mse,validation_mse')
 
 
 
@@ -139,7 +142,7 @@ def run_model(
             (x_batch, y_batch, w_batch) = dataset[i]
             (y_reg_batch, y_pseudo_class_batch) = y_batch
 
-            loss, original_gradient, final_gradient, binned_centroids, secondaries = conflict_reduction_function(
+            loss, original_gradient, final_gradient, binned_centroids, secondaries, instance_similarities = conflict_reduction_function(
                 x_batch,
                 y_reg_batch,
                 y_pseudo_class_batch,
@@ -184,7 +187,7 @@ def run_model(
                 secondary_output_file.flush()
 
             if i < len(dataset) - 1:
-                output_file.write("-1\n")
+                output_file.write(",-1,-1\n")
 
             total_loss += loss.numpy()
             num_batches += 1
@@ -202,7 +205,10 @@ def run_model(
             best_loss_epoch = epoch + 1
             patience = 0
 
-        output_file.write(f",{round(float(tf.reduce_mean(tf.abs(tf.reshape(val_prediction, [-1]) - tf.cast(tf.reshape(y_val, [-1]), tf.float32)))), 5)}\n")
+        output_file.write(
+            f",{round(float(avg_loss), 5)}"
+            f",{round(float(tf.reduce_mean((tf.reshape(val_prediction, [-1]) - tf.cast(tf.reshape(y_val, [-1]), tf.float32)) ** 2)), 5)}\n"
+        )
 
         print(f"Epoch {epoch + 1}/{EPOCHS}, Training Loss: {avg_loss:.6f}, Validation Loss: {val_loss:.6f}" + " "*50)
 

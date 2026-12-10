@@ -60,7 +60,7 @@ for index, filename in enumerate(os.listdir(PATH)):
             line = line.strip()
             values = line.split(',')
             if index == 0:
-                num_bins = int(values[-1][13:-11]) + 1
+                num_bins = int(values[-3][13:-11]) + 1
                 bin_similarities = [[] for i in range(num_bins)]
                 magnitudes = [[] for i in range(num_bins)]
                 secondary_data = [[] for i in range(num_bins)]

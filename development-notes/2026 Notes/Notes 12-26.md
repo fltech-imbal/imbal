@@ -280,7 +280,7 @@ $$
 | End Sum               | Cluster    |                                         | Centroid (RI) | 0.2752 | 0.2833 | 0.2792     |
 | End Sum               | Cluster    | $\checkmark$                            | Sample (RI)   | 0.2950 | 0.2144 | 0.2547     |
 | End Sum               | Cluster    | $\checkmark$                            | Centroid (RI) | 0.2706 | 0.2917 | 0.2811     |
-| Mini Model (Cos)      | Label      |                                         | 1             | 0.2363 | 0.2481 | 0.2422     |
+| Mini Model (Cos)      | Label      |                                         | 1             | 0.2363 | 0.2481 | **0.2422** |
 | Mini Model (Cos)      | Cluster    |                                         | 1             | 0.2566 | 0.3041 | 0.2804     |
 | Mini Model ($\theta$) | Label      |                                         | 1             | 0.2405 | 0.2612 | 0.2508     |
 | Mini Model ($\theta$) | Cluster    |                                         | 1             | 0.2515 | 0.268  | 0.2598     |
@@ -300,6 +300,12 @@ $$
 | Mini Model ($\theta$) | Label      |                                         | 1             | 1.4796 | 4.0701 | 2.7749     |
 | Mini Model ($\theta$) | Cluster    |                                         | 1             | 0.5753 | 4.0704 | 2.3228     |
 
+## TODO:
+- Try $(1-\cos(\theta))^2$ $\checkmark$
+- After clustering, are there conflicts within clusters? We can plot this, and compare with label-based binning (x axis is each sample, y axis is similarity) $\checkmark$
+- Experiment with changing the number of bins (if conflicts are found)
+	- Plot training and validation loss over training (we want to see if loss is dropping faster for certain methods) $\checkmark$
+		- Re-run only those methods that we look at (baseline, best performing end sum from Nov, mini model) $\checkmark$
 # Top priority
 
 - **Focus on row two, and related papers**
@@ -318,6 +324,8 @@ Dimensions:
 	- General $g'$ model
 ## Things to try
 - Loss-based weighting (?, doesn't work for k-means clustering)
+## Future Discussion:
+- Representation learning with surrogates/proxies (such as in PRIME)
 
 ---
 ## Paper

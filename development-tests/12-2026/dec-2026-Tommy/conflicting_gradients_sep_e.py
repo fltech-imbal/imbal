@@ -37,7 +37,8 @@ def run_model(
     INCLUDE_SECONDARY_OUTPUT=False,
     SECONDARY_FIELD_NAMES=[],
     SCALE_TO_ORIGINAL=True,
-    WEIGHT_AFTER_CENTROIDS=False
+    WEIGHT_AFTER_CENTROIDS=False,
+    SAVE_PER_INSTANCE_SIMILARITIES=False,
 ):
 
 
@@ -125,6 +126,12 @@ def run_model(
     best_model_weights = model.get_weights()
 
     output_file = open(f"{OUTPUT_PATH}/log_{DATA_PREFIX}_{OUTPUT_POSTFIX}.txt", 'w')
+
+    per_instance_similarity_files = []
+    if SAVE_PER_INSTANCE_SIMILARITIES:
+        for i in range(len(BIN_THRESHOLDS) + 1):
+            per_instance_similarity_files.append(open(f"{OUTPUT_PATH}/log_{DATA_PREFIX}_{OUTPUT_POSTFIX}_bin_{i}_instance_similarities.txt", 'w'))
+
     secondary_output_file = None
     if INCLUDE_SECONDARY_OUTPUT:
         secondary_output_file = open(f"{OUTPUT_PATH}/log_{DATA_PREFIX}_{OUTPUT_POSTFIX}_secondary.txt", 'w')
@@ -134,7 +141,9 @@ def run_model(
         secondary_output_file.write('\n')
 
     output_file.write(
-        f"epoch,batch{''.join([f',bin_{x}_magnitude' for x in range(pseudo_class_bins)])}{''.join([f',original_to_bin_{x}_similarity' for x in range(pseudo_class_bins)])}{''.join([f',final_to_bin_{x}_similarity' for x in range(pseudo_class_bins)])}\n")
+        f"epoch,batch{''.join([f',bin_{x}_magnitude' for x in range(pseudo_class_bins)])}{''.join([f',original_to_bin_{x}_similarity' for x in range(pseudo_class_bins)])}{''.join([f',final_to_bin_{x}_similarity' for x in range(pseudo_class_bins)])}"
+    )
+    output_file.write(',training_mse,validation_mse\n')
 
 
     for epoch in range(EPOCHS):
@@ -145,7 +154,7 @@ def run_model(
             (x_batch, y_batch, w_batch) = dataset[i]
             (y_reg_batch, y_pseudo_class_batch) = y_batch
 
-            loss, original_gradient, final_gradient, binned_centroids, secondaries = conflict_reduction_function(
+            loss, original_gradient, final_gradient, binned_centroids, secondaries, instance_similarities = conflict_reduction_function(
                 x_batch,
                 y_reg_batch,
                 y_pseudo_class_batch,
@@ -189,8 +198,15 @@ def run_model(
                 secondary_output_file.write('\n')
                 secondary_output_file.flush()
 
+            if SAVE_PER_INSTANCE_SIMILARITIES:
+                for j in range(len(BIN_THRESHOLDS) + 1):
+                    temp = instance_similarities[j].numpy().tolist()
+                    temp = [str(round(x, 5)) for x in temp]
+                    # print(instance_similarities[j])
+                    per_instance_similarity_files[j].write(f'{epoch+1},{i+1},{",".join(temp)}\n')
+
             if i < len(dataset) - 1:
-                output_file.write(",-1\n")
+                output_file.write(",-1,-1\n")
 
             total_loss += loss.numpy()
             num_batches += 1
@@ -209,7 +225,10 @@ def run_model(
             patience = 0
 
 
-        output_file.write(f",{round(float(tf.reduce_mean(tf.abs(tf.reshape(val_prediction, [-1]) - tf.cast(tf.reshape(y_val, [-1]), tf.float32)))), 5)}\n")
+        output_file.write(
+            f",{round(float(avg_loss), 5)}"
+            f",{round(float(tf.reduce_mean((tf.reshape(val_prediction, [-1]) - tf.cast(tf.reshape(y_val, [-1]), tf.float32))**2)), 5)}\n"
+        )
 
 
         print(f"Epoch {epoch + 1}/{EPOCHS}, Training Loss: {avg_loss:.6f}, Validation Loss: {val_loss:.6f}" + " "*50)

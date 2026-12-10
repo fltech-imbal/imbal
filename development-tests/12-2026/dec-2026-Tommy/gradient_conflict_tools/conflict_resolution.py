@@ -44,7 +44,7 @@ def get_class_centroids(gradients, loss, labels, sample_weights, num_classes, we
         num_segments=num_classes
     )
 
-    return centroids, per_bin_loss, centroid_weights
+    return centroids, per_bin_loss, centroid_weights, labels
 
 def spherical_kmeans(vectors, loss, num_classes, sample_weights, weight_after_centroids, max_iterations=100, tolerance=1e-5, ):
     vectors = tf.convert_to_tensor(vectors, dtype=tf.float32)
@@ -130,7 +130,7 @@ def spherical_kmeans(vectors, loss, num_classes, sample_weights, weight_after_ce
         num_segments=num_classes
     )
 
-    return centroids, per_bin_loss, centroid_weights
+    return centroids, per_bin_loss, centroid_weights, labels
 
 @tf.function(reduce_retracing=True)
 def middle_sum(class_gradients, num_classes, conflict_only=False):
@@ -243,6 +243,9 @@ def arccos_loss(cosine_similarities):
 def reciprocal_loss(cosine_similarities):
     return tf.reduce_mean(1 / (cosine_similarities + 1) - 0.5)
 
+def cos_squared_loss(cosine_similarities):
+    return tf.reduce_mean((1 - cosine_similarities)**2)
+
 def mini_model_arccos(
     vectors,
     num_classes,
@@ -259,6 +262,24 @@ def mini_model_arccos(
         max_patience,
         min_delta,
         loss_function=arccos_loss,
+    )
+
+def mini_model_cos_squared(
+    vectors,
+    num_classes,
+    iterations=500,
+    learning_rate=1e-2,
+    max_patience=20,
+    min_delta=1e-3,
+):
+    return mini_model(
+        vectors,
+        num_classes,
+        iterations,
+        learning_rate,
+        max_patience,
+        min_delta,
+        loss_function=cos_squared_loss,
     )
 
 # @tf.function(reduce_retracing=True)
@@ -397,13 +418,22 @@ def conflict_reduction_builder(
 
         original_gradient = tf.reduce_mean(per_sample_gradients, axis=0)
         if binning_method == 'label':
-            binned_centroids, binned_loss, centroid_weights = get_class_centroids(per_sample_gradients, per_sample_loss, y_pseudo_class_batch, batch_weights, num_classes, weight_after_centroids)
+            binned_centroids, binned_loss, centroid_weights, bin_labels = get_class_centroids(per_sample_gradients, per_sample_loss, y_pseudo_class_batch, batch_weights, num_classes, weight_after_centroids)
         elif binning_method == 'clustering':
-            binned_centroids, binned_loss, centroid_weights = spherical_kmeans(per_sample_gradients, per_sample_loss, num_classes, batch_weights, weight_after_centroids)
+            binned_centroids, binned_loss, centroid_weights, bin_labels = spherical_kmeans(per_sample_gradients, per_sample_loss, num_classes, batch_weights, weight_after_centroids)
         else:
             raise NotImplementedError
 
+        bin_labels = tf.squeeze(bin_labels)
+
         original_binned_centroids = binned_centroids
+
+        instance_similarities = []
+        for i in range(num_classes):
+            instance_similarities.append(
+                tf.reduce_sum(tf.linalg.l2_normalize(per_sample_gradients[bin_labels == i], axis=1) * tf.linalg.l2_normalize(binned_centroids[i])[None, :], axis=1)
+            )
+
         secondaries = dict()
 
         if normalize_before_conflict_reduction:
@@ -422,7 +452,8 @@ def conflict_reduction_builder(
             original_gradient,
             final_gradient,
             original_binned_centroids,
-            secondaries
+            secondaries,
+            instance_similarities
         )
 
     return function
