@@ -12,14 +12,14 @@ MODE = 'E'
 
 if MODE == 'E':
     PATH = 'results-sep-e'
-    OUTPUT_PATH = 'results-sep-e/cosine-similarities'
+    OUTPUT_PATH = 'results-sep-e/loss'
     DATA_PATH = 'cleaned-dtw-SEP-EC-data'
     DATA_PREFIX = 'sep_e_log_normalized'
     data_load_function = tools.load_sep_ec_data
     BATCHES_PER_EPOCH = 8
 else:
     PATH = 'results-sep-c'
-    OUTPUT_PATH = 'results-sep-c/cosine-similarities'
+    OUTPUT_PATH = 'results-sep-c/loss'
     DATA_PATH = 'cleaned-SEP-C-data'
     DATA_PREFIX = 'sep_c'
     data_load_function = tools.load_sep_c_data
@@ -37,7 +37,9 @@ count = 0
 for index, filename in enumerate(os.listdir(PATH)):
     if not '.' in filename or 'secondary' in filename:
         continue
-    if 'tempdelete' not in filename:
+    if not ('baseline' in filename or (
+            'end_sum' in filename and 'sum_c' not in filename and 'sum_w' not in filename and 'sum_n' not in filename)
+            or ('mini_model' in filename and 'model_c' not in filename and 'model_a' not in filename)):
         continue
 
     file_prefix = filename.split('.')[0]
