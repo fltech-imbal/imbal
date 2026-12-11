@@ -130,7 +130,7 @@ def run_model(
     output_file.write(
         f"epoch,batch{''.join([f',bin_{x}_magnitude' for x in range(num_pseudo_classes)])}{''.join([f',original_to_bin_{x}_similarity' for x in range(num_pseudo_classes)])}{''.join([f',final_to_bin_{x}_similarity' for x in range(num_pseudo_classes)])}"
     )
-    output_file.write(',training_mse,validation_mse')
+    output_file.write(',training_mse,validation_mse\n')
 
 
 

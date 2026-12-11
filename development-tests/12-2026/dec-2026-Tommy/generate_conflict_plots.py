@@ -8,7 +8,7 @@ from pathlib import Path
 
 MODE = 'E'
 
-# SECONDARY_PLOT = 'weight'
+SECONDARY_PLOT = 'weight'
 
 if MODE == 'E':
     PATH = 'results-sep-e'
@@ -35,14 +35,17 @@ else:
 
 count = 0
 for index, filename in enumerate(os.listdir(PATH)):
-    if not '.' in filename or 'secondary' in filename:
+    if not '.' in filename or 'secondary' in filename or 'similarities' in filename:
         continue
 
-    if not ('baseline' in filename or ('end_sum' in filename and 'sum_c' not in filename and 'sum_w' not in filename and 'sum_n' not in filename)):
+    if index < 79:
         continue
 
+    # if not ('baseline' in filename or ('end_sum' in filename and 'sum_c' not in filename and 'sum_w' not in filename and 'sum_n' not in filename)):
+    #     continue
 
 
+    print(filename)
     file_prefix = filename.split('.')[0]
 
     bin_similarities = []
@@ -64,7 +67,10 @@ for index, filename in enumerate(os.listdir(PATH)):
             line = line.strip()
             values = line.split(',')
             if index == 0:
-                num_bins = int(values[-3][13:-11]) + 1
+                if values[-1] == 'validation_mse':
+                    num_bins = int(values[-3][13:-11]) + 1
+                else:
+                    num_bins = int(values[-1][13:-11]) + 1
                 bin_similarities = [[] for i in range(num_bins)]
                 magnitudes = [[] for i in range(num_bins)]
                 secondary_data = [[] for i in range(num_bins)]

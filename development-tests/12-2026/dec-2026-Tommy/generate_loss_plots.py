@@ -6,7 +6,7 @@ import pandas as pd
 import gc
 from pathlib import Path
 
-MODE = 'E'
+MODE = 'C'
 
 # SECONDARY_PLOT = 'weight'
 
@@ -55,12 +55,16 @@ for index, filename in enumerate(os.listdir(PATH)):
             secondary_file_lines = f.readlines()
 
     secondary_headers = None
+    broken = False
 
     with open(f"{PATH}/{filename}", 'r') as f:
         for index, line in enumerate(f.readlines()):
             line = line.strip()
             values = line.split(',')
             if index == 0:
+                if 'training_mse' not in line:
+                    broken = True
+                    break
                 num_bins = int(values[-3][13:-11]) + 1
                 bin_similarities = [[] for i in range(num_bins)]
                 magnitudes = [[] for i in range(num_bins)]
@@ -100,6 +104,9 @@ for index, filename in enumerate(os.listdir(PATH)):
     #             for j in range(num_bins):
     #                 secondary_data[j] = [secondary_data[j][k] / num_bins for k in range(len(secondary_data[j]))]
     #         secondary_data[i] = pd.Series(secondary_data[i]).rolling(window=10, center=True, min_periods=1).mean()
+
+    if broken:
+        continue
 
     fig, ax1 = plt.subplots(figsize=(7, 5))
 

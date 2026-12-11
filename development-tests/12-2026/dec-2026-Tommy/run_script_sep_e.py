@@ -344,6 +344,22 @@ for i in range(5):
 
 
 for i in range(5):
+    run_model(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=2e-4,
+        OUTPUT_POSTFIX=f'mini_model_cos_squared_clustering_{i+1}',
+        CONFLICT_REDUCTION_METHOD=mini_model_cos_squared,
+        BATCH_SIZE=4096,
+        INCLUDE_SECONDARY_OUTPUT=True,
+        GRADIENT_BINNING_METHOD='clustering',
+        SECONDARY_FIELD_NAMES=['weight']
+    )
+    gc.collect()
+
+
+for i in range(5):
     run_model_sep_c(
         EPOCHS=10000,
         EARLY_STOPPING_PATIENCE=25,
@@ -357,6 +373,20 @@ for i in range(5):
     )
     gc.collect()
 
+for i in range(5):
+    run_model_sep_c(
+        EPOCHS=10000,
+        EARLY_STOPPING_PATIENCE=25,
+        EARLY_STOPPING_DELTA=1e-4,
+        LEARNING_RATE=2e-4,
+        OUTPUT_POSTFIX=f'mini_model_cos_squared_clustering_{i+1}',
+        CONFLICT_REDUCTION_METHOD=mini_model_cos_squared,
+        BATCH_SIZE=4096,
+        INCLUDE_SECONDARY_OUTPUT=True,
+        GRADIENT_BINNING_METHOD='clustering',
+        SECONDARY_FIELD_NAMES=['weight']
+    )
+    gc.collect()
 
 for i in range(1):
     run_model(

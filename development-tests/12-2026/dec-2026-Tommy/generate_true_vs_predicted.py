@@ -5,7 +5,7 @@ import numpy as np
 import imbal
 import gc
 
-MODE = 'C'
+MODE = 'E'
 
 if MODE == 'E':
     PATH = 'models-sep-e'
@@ -33,8 +33,11 @@ for index, filename in enumerate(os.listdir(PATH)):
     if not '.' in filename:
         continue
 
-    if not ('baseline' in filename or ('end_sum' in filename and 'sum_c' not in filename and 'sum_w' not in filename)):
+    if index < 50:
         continue
+
+    # if not ('baseline' in filename or ('end_sum' in filename and 'sum_c' not in filename and 'sum_w' not in filename)):
+    #     continue
 
     file_prefix = filename.split('.')[0]
     model = tf.keras.models.load_model(
