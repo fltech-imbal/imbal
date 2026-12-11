@@ -5,7 +5,7 @@ import numpy as np
 import imbal
 import gc
 
-MODE = 'C'
+MODE = 'E'
 
 if MODE == 'E':
     PATH = 'models-sep-e'
@@ -34,7 +34,7 @@ outputs = []
 count = 0
 for index, filename in enumerate(os.listdir(PATH)):
 
-    if '1' not in filename:
+    if '1' not in filename or 'similarities' in filename:
         continue
 
     file_prefix = filename.split('.')[0][:-2]
