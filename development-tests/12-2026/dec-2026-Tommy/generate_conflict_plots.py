@@ -6,7 +6,7 @@ import pandas as pd
 import gc
 from pathlib import Path
 
-MODE = 'E'
+MODE = 'C'
 
 SECONDARY_PLOT = 'weight'
 
@@ -38,8 +38,11 @@ for index, filename in enumerate(os.listdir(PATH)):
     if not '.' in filename or 'secondary' in filename or 'similarities' in filename:
         continue
 
-    if index < 79:
+    if not ('baseline' in filename or ('end_sum' in filename and not 'sum_c' in filename and not 'sum_n' in filename and not 'sum_w' in filename)):
         continue
+
+    # if index < 79:
+    #     continue
 
     # if not ('baseline' in filename or ('end_sum' in filename and 'sum_c' not in filename and 'sum_w' not in filename and 'sum_n' not in filename)):
     #     continue
