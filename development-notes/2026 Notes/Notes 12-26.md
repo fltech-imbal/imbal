@@ -282,8 +282,7 @@ $$
 | End Sum               | Cluster    | $\checkmark$                            | Centroid (RI) | 0.2706 | 0.2917 | 0.2811     |
 | Mini Model (Cos)      | Label      |                                         | 1             | 0.2363 | 0.2481 | **0.2422** |
 | Mini Model (Cos)      | Cluster    |                                         | 1             | 0.2566 | 0.3041 | 0.2804     |
-| Mini Model ($\theta$) | Label      |                                         | 1             | 0.2405 | 0.2612 | 0.2508     |
-| Mini Model ($\theta$) | Cluster    |                                         | 1             | 0.2515 | 0.268  | 0.2598     |
+
 ### SEP-C
 | Method                | Bin method | Normalization before conflict reduction | Weights?      | MAE    | MAE_R  | AORE       |
 | --------------------- | ---------- | --------------------------------------- | ------------- | ------ | ------ | ---------- |
@@ -297,15 +296,15 @@ $$
 | End Sum               | Cluster    | $\checkmark$                            | Centroid (RI) | 0.5766 | 2.8349 | 1.7058     |
 | Mini Model (Cos)      | Label      |                                         | 1             | 0.7518 | 2.4533 | 1.6025     |
 | Mini Model (Cos)      | Cluster    |                                         | 1             | 0.2736 | 4.5386 | 2.4061     |
-| Mini Model ($\theta$) | Label      |                                         | 1             | 1.4796 | 4.0701 | 2.7749     |
-| Mini Model ($\theta$) | Cluster    |                                         | 1             | 0.5753 | 4.0704 | 2.3228     |
 
 ## TODO:
-- Try $(1-\cos(\theta))^2$ $\checkmark$
+- Try $(1-\cos(\theta))^2$ $\times$ (NEED TO DO RUNS)
 - After clustering, are there conflicts within clusters? We can plot this, and compare with label-based binning (x axis is each sample, y axis is similarity) $\checkmark$
 - Experiment with changing the number of bins (if conflicts are found)
 	- Plot training and validation loss over training (we want to see if loss is dropping faster for certain methods) $\checkmark$
 		- Re-run only those methods that we look at (baseline, best performing end sum from Nov, mini model) $\checkmark$
+		- **INCLUDE these plots in paper + discussion of expectations (resolved gradients drop loss faster, takes less epochs to train)**
+			- Instead, 2 plots. 1) overall + bin 0 + bin 1 + bin 2 training loss, 2) same groupings, validation loss. Same colors for each group in both plots
 # Top priority
 
 - **Focus on row two, and related papers**
@@ -334,3 +333,7 @@ Dimensions:
 ---
 ## NASA
 - Continue working on presentation
+	- Add highlights/circles for figures, emphasizing certain parts (ex. rare region on classification T-SNE)
+	- Make sure to explain new plots (what are the axes, values, colors, etc.)
+
+Meeting Tuesday, time outside of 3-5
