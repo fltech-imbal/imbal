@@ -145,7 +145,7 @@ for index, filename in enumerate(os.listdir(PATH)):
     # ax1.set_zorder(ax2.get_zorder() + 1)
     # ax1.patch.set_visible(False)
     fig.tight_layout()
-    fig.savefig(f"{OUTPUT_PATH}/{file_prefix}-cosine-similarities.png")
+    fig.savefig(f"{OUTPUT_PATH}/{file_prefix}-loss.png")
     plt.show()
 
     gc.collect()

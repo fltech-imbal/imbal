@@ -337,3 +337,68 @@ Dimensions:
 	- Make sure to explain new plots (what are the axes, values, colors, etc.)
 
 Meeting Tuesday, time outside of 3-5
+
+---
+# 12/15/26
+
+## Thesis 
+
+| Method                     | Considerations                                          |
+| -------------------------- | ------------------------------------------------------- |
+| November paper             | direction (through orthogonal projection), no magnitude |
+| $w_i \cdot g_i$            | changing magnitude in order to change the direction     |
+| $\max \sum_i\cos(g', g_i)$ | only direction, no magnitude                            |
+
+## TODO:
+- Experiment with changing the number of bins (if conflicts are found)
+	- Plot training and validation loss over training (we want to see if loss is dropping faster for certain methods) $\checkmark$
+		- Re-run only those methods that we look at (baseline, best performing end sum from Nov, mini model) $\checkmark$
+		- **INCLUDE these plots in paper + discussion of expectations (resolved gradients drop loss faster, takes less epochs to train)**
+			- Instead, 2 plots. 1) overall + bin 0 + bin 1 + bin 2 training loss, 2) same groupings, validation loss. Same colors for each group in both plots
+# Top priority
+
+- **Focus on row two, and related papers**
+	- Maybe read papers which methods pull from (CAGrad)
+	- What is an alternative (third) heuristic to optimize to find the weights (something other than the "row 3" heuristic)
+	- Look at spreadsheet from 11/25 meeting
+		- What could be **bin weight** and **bin gradient**
+	- Can we combine sample weights / density with a method that considers **direction** to determine $w_i$
+## Things to try
+- Loss-based weighting (?, doesn't work for k-means clustering)
+- sample weights in row 3 method
+- number of bins
+- General $g'$ model
+## Future Discussion:
+- Representation learning with surrogates/proxies (such as in PRIME)
+
+---
+## Paper
+- ...
+
+---
+## NASA
+- Continue working on presentation
+	- Add highlights/circles for figures, emphasizing certain parts (ex. rare region on classification T-SNE) $\checkmark$
+	- Make sure to explain new plots (what are the axes, values, colors, etc.) $\checkmark$
+
+Meeting next Tuesday (22nd) 
+- revised slides 
+- review updated Imbal documentation
+- Thesis ideas:
+```
+1.  Fig 2(c): Blue bin has gradient conflicts for the first 150
+epochs, and orange bin from epoch 150 - 200???  Each cos(g', g_k) is
+exponentially penalized in TiMo-exp.  Why is that???
+
+Triple check that:
+
+L = sum_k h( cos(g', g_k) ),
+
+where h() maps [-1,1] to [large, 0]
+
+We want to calculate the bin loss h() first.  
+
+
+2.  How to incorporate proxies in representation learning using our
+loss functions?
+```
