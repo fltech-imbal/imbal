@@ -1,0 +1,107 @@
+Implementation verification
+
+Region definitions and input handling
+All six campaigns define rare as y >= ln(10) and common as y < ln(10), in existing logarithmic target units.
+Previous October diagnostics additionally define elevated as 0 <= y < ln(10); elevated is a subset of common.
+The prediction CSV target_region is the disjoint plotting label common/elevated/rare. metric_region is common/rare.
+SEP-C: ln_peak_intensity, 22 features, pre-normalized pseudolabeled CSVs. No new log or normalization transform.
+SEP-E: p16.4_tplus6, 156 features, pre-log-normalized CSVs. Training and validation concatenate in that order; test stays separate.
+December gate loaders preserve CSV column order and convert inputs and targets to float32.
+MORE loaders preserve targets as float64 and inputs as float32; there are no region-membership differences from that dtype change.
+Sequential loaders also cast features and targets to float32; all campaign copies were compared exactly after CSV parsing.
+No external preprocessing object is needed: normalized inputs and transformed targets are already in these files.
+Original test index means zero-based row index of the supplied test CSV. These CSVs have no upstream record-ID field.
+
+SEP-C
+training: {'total': 1531, 'common_including_elevated': 1501, 'common_below_zero': 1476, 'elevated': 25, 'rare': 30}; file=development-tests/10-2026/10-7-2026-Dan/sep_10mev_training_pseudo_labeled.csv
+testing: {'total': 766, 'common_including_elevated': 751, 'common_below_zero': 738, 'elevated': 13, 'rare': 15}; file=development-tests/10-2026/10-7-2026-Dan/sep_10mev_testing_pseudo_labeled.csv
+Effective training counts (after any concatenation): {'total': 1531, 'common_including_elevated': 1501, 'common_below_zero': 1476, 'elevated': 25, 'rare': 30}
+Sequential/MORE copies: all parsed arrays exactly match the original October CSVs.
+
+SEP-E
+training: {'total': 30781, 'common_including_elevated': 28841, 'common_below_zero': 20020, 'elevated': 8821, 'rare': 1940}; file=development-tests/10-2026/10-16-2026-Dan/sep_e_log_normalized_training.csv
+validation: {'total': 8886, 'common_including_elevated': 7950, 'common_below_zero': 5934, 'elevated': 2016, 'rare': 936}; file=development-tests/10-2026/10-16-2026-Dan/sep_e_log_normalized_validation.csv
+test: {'total': 8260, 'common_including_elevated': 6920, 'common_below_zero': 4885, 'elevated': 2035, 'rare': 1340}; file=development-tests/10-2026/10-16-2026-Dan/sep_e_log_normalized_test.csv
+Effective training counts (after any concatenation): {'total': 39667, 'common_including_elevated': 36791, 'common_below_zero': 25954, 'elevated': 10837, 'rare': 2876}
+Sequential/MORE copies: all parsed arrays exactly match the original October CSVs.
+
+Trust and ensemble implementation
+Each expert returns [mu, s]. The raw Dense log-scale head is clipped by BoundedLogScale to [-10,10] before it is returned and before the NLL or trust calculation.
+Laplace scale b=exp(s); uncertainty trust=exp(-s)=1/b. There is no additional uncertainty clipping or normalization before multiplication.
+Thus b and inverse-scale trust lie in [exp(-10),exp(10)] = approximately [0.0000454,22026.4658].
+Density is a Gaussian KDE over the corresponding expert's training-region targets, evaluated at that expert's OWN predicted target.
+h=max(1.06*sample_std(ddof=1)*n^(-1/5),0.05); a single training row uses h=0.05.
+Density normalization divides by the maximum KDE value evaluated at training reference targets; normalized density is clipped to [1e-7,1].
+Reference targets, bandwidth, and maximum density are stored inside ensemble.keras. SEP-C inference loads those saved values; it does not refit a KDE.
+The verification separately recalculates SEP-C profile parameters with build_density_profile and confirms the saved values and training-reference membership.
+The selected SEP-E model has NO density multiplier. Regression training still uses density-related importance weighting, which is different from inference density trust.
+Classification gate outputs are a two-class softmax; regression gate outputs are two independent sigmoids, so raw regression gate outputs need not sum to 1.
+Uncertainty-only quality q_k=exp(-s_k). Density+uncertainty quality q_k=d_k*exp(-s_k).
+Final w_k=(g_k*q_k)/sum_j(g_j*q_j); prediction=sum_k(w_k*mu_k). NormalizeExpertWeights uses divide_no_nan and falls back to [0.5,0.5] if the total is zero.
+The normalization does not add epsilon to the denominator. Density epsilon is a floor at the density stage only.
+The final ensemble PCC variant keeps experts frozen and trains its gate with weighted MSE + 2*(1-weighted PCC). Nonnegative importance weights are normalized within each batch for both terms. Undefined PCC contributes no penalty (pcc_epsilon=1e-7; gate_selection_metric=AORE).
+The PCC shuffled_audit SEP-C record duplicates the main saved PCC seed 42 metrics and is not an independent replication.
+
+Sequential and MORE implementation
+Sequential experts directly predict the target. Later sample weights are prior full-prefix squared error divided by its mean; expert fitting AND the target KDE use those weights.
+Weighted KDE uses sample weights normalized to n and frequency-weighted variance sum(w*(y-weighted_mean)^2)/(n-1), then the same bandwidth floor and normalized-density clipping.
+Depth is chosen by out-of-fold full quality-weighted validation MSE with a 1% improvement requirement; stop/continue routers determine the prefix used for each test row.
+The three saved inference modes routed/full_quality_weighted/full_mean belong to the same weighted-KDE training configuration.
+MORE full mode includes W+BA in its hidden layers. Its MSE is unweighted; the discrepancy between full and general predictions is weighted separately.
+MORE + KDE replaces bin-frequency discrepancy weights with raw Gaussian KDE density. The common-only variant zeros those discrepancy weights for rare targets; it does not remove the specialist.
+All MORE reported values here use full mode. General-only and standalone parameter-decomposed results were excluded.
+
+Availability and discrepancies
+No separate unweighted sequential KDE result/model was found inside the six requested folders; both dataset entries are explicitly unavailable.
+Original diagnostic second-expert captures and their forced experts are excluded even when saved scripts default to running them.
+The original experiment runners were not executed. Only their read/load/predict functions were used, so no model was trained or result file overwritten.
+The uncertainty experiments contain one saved seed (42) per variant, not five. Cross-validation folds are not independent experimental seeds.
+Baseline, weighted sequential, and MORE configurations contain five seeds (42-46). Seed SD uses ddof=0 to match saved MORE reports; ddof=1 is separately provided.
+Expected winners agree when comparing configuration means, but the lowest individual SEP-E seed is different. See aggregate_results.txt and results_summary.txt.
+No saved common MAE exists in the gate JSONs; aggregate common MAE is algebraically derived and clearly labeled. Selected-model common MAE is independently recalculated from inference.
+This is a retrospective test-score comparison requested for the paper. It does not establish statistical superiority or provide an untouched test set for further model selection.
+
+SEP-C selected-model verification
+Saved model: development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/ensemble.keras
+Saved metrics: {'overall_mae': 0.2843339145183563, 'rare_mae': 1.44092857837677, 'aore': 0.8626312464475632}
+Recalculated metrics: {'overall_mae': 0.2843339145183563, 'common_mae': 0.26123282313346863, 'rare_mae': 1.44092857837677, 'aore': 0.8626312464475632}
+Differences (recalculated minus saved): {'overall_mae': 0.0, 'rare_mae': 0.0, 'aore': 0.0}
+CSV reread, float64 arithmetic: {'overall_mae': 0.2843339085170401, 'rare_mae': 1.4409283638000487, 'aore': 0.8626311361585444}
+Prediction tolerance: {'atol': 1e-05, 'rtol': 1e-05}; metric absolute tolerance: 2e-06
+Max |reconstructed - saved-model prediction|: 4.76837158203e-07
+Max |original reporting-cache prediction - saved-model prediction|: 0
+Max |cached weight - saved-layer weight|: 0
+Standalone expert/gate vs embedded components: {'common': 0.0, 'rare': 0.0, 'gate': 0.0}
+Log-scale clipping settings and observed clipping: {'common': {'minimum': -10.0, 'maximum': 10.0, 'test_clipped_count': 0}, 'rare': {'minimum': -10.0, 'maximum': 10.0, 'test_clipped_count': 0}}
+Density profile verification: {'common': {'reference_count': 1501, 'bandwidth': 0.08687946491871085, 'maximum_density': 3.974450649213525, 'references_match_training_region': True, 'construction_rule_matches_saved_profile': True, 'test_floor_count': 8, 'test_ceiling_count': 2}, 'rare': {'reference_count': 30, 'bandwidth': 0.885928625677304, 'maximum_density': 0.2512358575355936, 'references_match_training_region': True, 'construction_rule_matches_saved_profile': True, 'test_floor_count': 0, 'test_ceiling_count': 13}}
+
+SEP-E selected-model verification
+Saved model: development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/ensemble.keras
+Saved metrics: {'overall_mae': 0.33438509702682495, 'rare_mae': 0.3072632849216461, 'aore': 0.32082419097423553}
+Recalculated metrics: {'overall_mae': 0.33438509702682495, 'common_mae': 0.33963701128959656, 'rare_mae': 0.3072632849216461, 'aore': 0.32082419097423553}
+Differences (recalculated minus saved): {'overall_mae': 0.0, 'rare_mae': 0.0, 'aore': 0.0}
+CSV reread, float64 arithmetic: {'overall_mae': 0.33438511650580727, 'rare_mae': 0.30726326481619876, 'aore': 0.320824190661003}
+Prediction tolerance: {'atol': 1e-05, 'rtol': 1e-05}; metric absolute tolerance: 2e-06
+Max |reconstructed - saved-model prediction|: 2.38418579102e-07
+Max |original reporting-cache prediction - saved-model prediction|: 0
+Max |cached weight - saved-layer weight|: 0
+Standalone expert/gate vs embedded components: {'common': 0.0, 'rare': 0.0, 'gate': 0.0}
+Log-scale clipping settings and observed clipping: {'common': {'minimum': -10.0, 'maximum': 10.0, 'test_clipped_count': 0}, 'rare': {'minimum': -10.0, 'maximum': 10.0, 'test_clipped_count': 0}}
+Density profile verification: N/A: density not used
+
+Figure implementation and style
+Calls imbal.regression.plot_true_vs_predictions (imbal/regression/plot_true_vs_predictions.py). The existing function creates the scatter, limits, diagonal, and axes.
+Historical style references: development-tests/10-2026/oct-2026-Tommy/plot_figures_for_saved_models_sep_c.py and ..._sep_e.py call imbal without color, marker, point-size, or axis-label overrides.
+Following the requested green-only correction, all samples use the imbal default translucent green (#00FF0044), in original test-row order. No region colors or region legend are added.
+The helper's default circular markers, font sizes, margins, 7 x 6 inch figure, True Label / Predicted Label axes, limits, and black dashed perfect-prediction line are preserved.
+No title, metric annotation, threshold line, or additional legend. Region membership remains available in the prediction CSVs and diagnostic reports.
+PNG is 2100 x 1800 at 300 DPI; PDF is vector output with embedded TrueType fonts.
+
+Source locations for reproduction
+For each dataset, December 9/10 sep_*_experiment.py: load_sep_*_dataset, load_saved_ensemble, report_split.
+December 9/10 sep_*_models.py: BoundedLogScale, InverseUncertainty, NormalizedGaussianKDE, NormalizeExpertWeights, build_density_profile, combine_expert_outputs, build_ensemble.
+December 9/10 sep_*_training.py: create_prediction_cache, mix_cached_predictions, aore_components.
+November 29/30 sep_*_training.py and sep_*_kde.py: sequential selection, weighted KDE and routed inference.
+December 1/2 sep_*_data.py, sep_*_metrics.py, sep_*_models.py: MORE preprocessing, discrepancy weights, summary SD and specialist inclusion.
+October 7/16 gated-ensemble-with-density-trust-sep-*-*.py: previous elevated-region diagnostics.
+source_manifest.json records SHA-256 values and confirms original source/data/model/result bytes did not change during the analysis.

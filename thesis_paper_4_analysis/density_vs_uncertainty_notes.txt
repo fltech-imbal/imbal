@@ -1,0 +1,53 @@
+Best-model density versus uncertainty on the original test sets
+
+Model selection follows the existing analysis: best configuration mean AORE, seed 42.
+SEP-C: regression gate + density + uncertainty (AORE 0.862631246).
+SEP-E: regression gate + uncertainty (AORE 0.320824191).
+The SEP-E model is NOT replaced by the density+uncertainty variant.
+
+X axis: each expert's Gaussian KDE, evaluated at that expert's predicted target.
+Reference targets are from that expert's ORIGINAL TRAINING region: common y < ln(10), rare y >= ln(10).
+Density is divided by its maximum at the training reference targets, then clipped to [1e-7,1], exactly as in the original density-trust implementation.
+Y axis: expert Laplace scale b = exp(s), with s the saved bounded log-scale output. Larger b means greater predicted uncertainty. This is not inverse-uncertainty trust exp(-s).
+Each expert plot includes ALL test samples, including samples outside the expert's own training region. Nothing is filtered, downsampled, or pooled across experts.
+There is no single ensemble Laplace scale in these saved models, so common and rare experts are plotted separately.
+
+SEP-C densities come directly from the saved ensemble KDE layers and agree with the existing prediction CSV.
+SEP-E's best model uses uncertainty alone: it has no saved density-trust layers. Its plotted densities are POST-HOC DIAGNOSTICS computed using the original build_density_profile and NormalizedGaussianKDE functions on that model's training-region targets.
+SEP-E training means its original training+validation concatenation. Test targets are never used to fit or normalize a KDE.
+The SEP-E diagnostic densities are not ensemble weights and were not used to make the predictions or select the model.
+No neural network is trained, modified, or resaved. Existing prediction CSVs and predicted-versus-actual figures remain unchanged.
+
+Style: green-only #00FF0044 circles, default matplotlib font and marker sizes, 7 x 6 inches, white background, matching imbal's existing predicted-versus-actual style.
+No dedicated imbal function exists for this relationship. A direct matplotlib scatter preserves the style without the unrelated y=x line or identical-axis limits of plot_true_vs_predictions.
+Each file is named with dataset, exact run name, seed, test split, and expert. SEP-E names additionally identify diagnostic density.
+PNG: 2100 x 1800, 300 DPI. PDF: vector output. Axes use linear scales; no regression line or correlation annotation is added.
+
+Descriptive correlations (all test samples, within each expert; not evidence of causation or uncertainty calibration):
+
+SEP-C: sep_c_regression_gate_density_uncertainty; seed=42; test n=766
+Model source: development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/ensemble.keras
+Model SHA-256: e427c5e20b611b834630541eea645f9831bd2196015a965d24e88df83e9e6850
+common: reference n=1501, h=0.08687946492, normalization maximum=3.974450649.
+  Pearson r=-0.804527; Spearman rho=-0.317098.
+  Density floor/ceiling counts=8/2; uncertainty range=0.0011948023 to 0.83680809.
+  Files: sep_c_regression_gate_density_uncertainty_seed_42_test_common_expert_density_vs_uncertainty.png and .pdf
+rare: reference n=30, h=0.8859286257, normalization maximum=0.2512358575.
+  Pearson r=0.608087; Spearman rho=0.936154.
+  Density floor/ceiling counts=0/13; uncertainty range=1.5017115 to 3.1702387.
+  Files: sep_c_regression_gate_density_uncertainty_seed_42_test_rare_expert_density_vs_uncertainty.png and .pdf
+
+SEP-E: sep_e_regression_gate_uncertainty; seed=42; test n=8260
+Model source: development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/ensemble.keras
+Model SHA-256: 9c4c0a0905cb444ad37cd022844c5115e9f5121038fefd00741a238f5aeba663
+common: reference n=36791, h=0.3967456523, normalization maximum=0.2110759804.
+  Pearson r=-0.505885; Spearman rho=-0.845866.
+  Density floor/ceiling counts=0/0; uncertainty range=0.10134813 to 1.0306879.
+  Files: sep_e_regression_gate_uncertainty_seed_42_test_common_expert_diagnostic_density_vs_uncertainty.png and .pdf
+rare: reference n=2876, h=0.1581564053, normalization maximum=0.5557867298.
+  Pearson r=0.349197; Spearman rho=0.790733.
+  Density floor/ceiling counts=97/0; uncertainty range=0.1843013 to 0.31429553.
+  Files: sep_e_regression_gate_uncertainty_seed_42_test_rare_expert_diagnostic_density_vs_uncertainty.png and .pdf
+
+Reproduce: open plot_density_vs_uncertainty.py in PyCharm with the project .venv and press Run. No arguments are needed. The script also refreshes thesis_paper_4_analysis.zip.
+Validation: expert predictions/scales match the already verified best-model CSVs; original target rows and model identities match; KDE layers are checked against NumPy evaluation; plotted coordinates, green color and export dimensions are checked.

@@ -1,0 +1,30 @@
+{
+  "run_name": "sep_e_regression_gate_density_uncertainty_ensemble_pcc",
+  "quality_mode": "density_uncertainty",
+  "gate_type": "regression",
+  "expert_loss": "laplace_nll",
+  "experts_frozen_during_gate_training": true,
+  "gate_loss": "weighted_mse_plus_pcc",
+  "pcc_weight": 2.0,
+  "pcc_epsilon": 1e-07,
+  "gate_selection_metric": "aore",
+  "gate_shuffle": true,
+  "seed": 42,
+  "loaded_saved_model": false,
+  "data_directory": "C:\\Users\\danie\\PycharmProjects\\imbal\\development-tests\\10-2026\\10-16-2026-Dan",
+  "model_directory": "C:\\Users\\danie\\PycharmProjects\\imbal\\development-tests\\12-2026\\12-10-2026-Dan\\saved_models\\sep_e_regression_gate_density_uncertainty_ensemble_pcc",
+  "training": {
+    "overall_mae": 0.32855531573295593,
+    "rare_mae": 0.20898713171482086,
+    "aore": 0.2687712237238884,
+    "mse": 0.3986022472381592,
+    "pcc": 0.9916961904907468
+  },
+  "test": {
+    "overall_mae": 0.35044562816619873,
+    "rare_mae": 0.3240358829498291,
+    "aore": 0.3372407555580139,
+    "mse": 0.35890403389930725,
+    "pcc": 0.989435802696389
+  }
+}

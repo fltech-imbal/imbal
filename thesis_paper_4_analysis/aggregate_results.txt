@@ -1,0 +1,166 @@
+Paper 4 aggregate test results: requested November 29-December 10 experiment folders
+AORE = (overall MAE + rare MAE) / 2. Common MAE includes elevated samples.
+Summary rows average seeds, not predictions. SD uses population ddof=0, matching original MORE JSON summaries.
+aggregate_results.csv also includes sample SD (ddof=1). SD is N/A for one seed, not zero.
+Five-seed results use seeds 42-46; every uncertainty configuration has only seed 42 saved.
+Configurations are ranked using mean test AORE over the available seeds; single-seed results are not evidence of seed stability.
+Sequential weighted KDE uses the actual routed result. full_mean is an inference ablation of weighted-KDE-trained experts, not an unweighted KDE experiment.
+MORE includes the specialist (full mode); standalone decomposed and general-only modes are excluded.
+Gate JSONs omit common MAE. It is derived as (n*overall MAE - n_rare*rare MAE)/n_common, with source float32 rounding.
+For the two selected models, prediction_verification.json additionally records directly recomputed common MAE.
+Duplicate SEP-C PCC shuffled_audit output is excluded from seed counts (same seed and identical metrics).
+
+SEP-C
+                                         configuration  seed_count  overall_mae  overall_mae_std  common_mae  common_mae_std  rare_mae  rare_mae_std     aore  aore_std                                status
+                          Standard regression baseline           5     0.201267         0.010135    0.146924        0.008848  2.922043      0.775328 1.561655  0.391922                             available
+                             Sequential unweighted KDE           0          N/A              N/A         N/A             N/A       N/A           N/A      N/A       N/A no saved results in requested folders
+                               Sequential weighted KDE           5     0.204331         0.016976    0.148025        0.012143  3.023391      0.692124 1.613861  0.352201                             available
+                                                  MORE           5     0.211380         0.015325    0.153243        0.005677  3.122125      0.745354 1.666753  0.379828                             available
+                                            MORE + KDE           5     0.210200         0.020665    0.151205        0.011210  3.163852      0.758930 1.687026  0.388369                             available
+                                MORE + common-only KDE           5     0.206490         0.006713    0.157158        0.004160  2.676376      0.164225 1.441433  0.085139                             available
+                     Classification gate + uncertainty           1     0.145492              N/A    0.095015             N/A  2.672699           N/A 1.409096       N/A                             available
+           Classification gate + density + uncertainty           1     0.196575              N/A    0.167000             N/A  1.677276           N/A 0.936925       N/A                             available
+                         Regression gate + uncertainty           1     0.282464              N/A    0.257516             N/A  1.531539           N/A 0.907002       N/A                             available
+               Regression gate + density + uncertainty           1     0.284334              N/A    0.261233             N/A  1.440929           N/A 0.862631       N/A                             available
+Regression gate + density + uncertainty + ensemble PCC           1     0.464430              N/A    0.444042             N/A  1.485184           N/A 0.974807       N/A                             available
+
+Individual seed results
+                                         configuration      seed  overall_mae  common_mae  rare_mae     aore
+                          Standard regression baseline 42.000000     0.201611    0.151579  2.706532 1.454071
+                          Standard regression baseline 43.000000     0.184821    0.142009  2.328285 1.256553
+                          Standard regression baseline 44.000000     0.203188    0.156833  2.524051 1.363620
+                          Standard regression baseline 45.000000     0.216688    0.132076  4.452911 2.334799
+                          Standard regression baseline 46.000000     0.200025    0.152121  2.598436 1.399231
+                               Sequential weighted KDE 42.000000     0.208962    0.162772  2.521577 1.365270
+                               Sequential weighted KDE 43.000000     0.212003    0.159527  2.839323 1.525663
+                               Sequential weighted KDE 44.000000     0.175120    0.129058  2.481318 1.328219
+                               Sequential weighted KDE 45.000000     0.199289    0.145171  2.908775 1.554032
+                               Sequential weighted KDE 46.000000     0.226282    0.143598  4.365963 2.296123
+                                                  MORE 42.000000     0.218416    0.160329  3.126651 1.672534
+                                                  MORE 43.000000     0.199108    0.153591  2.477985 1.338546
+                                                  MORE 44.000000     0.195318    0.143630  2.783176 1.489247
+                                                  MORE 45.000000     0.237673    0.151503  4.551924 2.394798
+                                                  MORE 46.000000     0.206387    0.157163  2.670889 1.438638
+                                            MORE + KDE 42.000000     0.220255    0.164424  3.015501 1.617878
+                                            MORE + KDE 43.000000     0.173368    0.131042  2.292480 1.232924
+                                            MORE + KDE 44.000000     0.214446    0.152647  3.308545 1.761495
+                                            MORE + KDE 45.000000     0.235707    0.150097  4.521912 2.378809
+                                            MORE + KDE 46.000000     0.207223    0.157817  2.680823 1.444023
+                                MORE + common-only KDE 42.000000     0.219278    0.164040  2.984874 1.602076
+                                MORE + common-only KDE 43.000000     0.203906    0.157607  2.521961 1.362933
+                                MORE + common-only KDE 44.000000     0.199573    0.150980  2.632481 1.416027
+                                MORE + common-only KDE 45.000000     0.203881    0.156848  2.558686 1.381283
+                                MORE + common-only KDE 46.000000     0.205811    0.156316  2.683880 1.444845
+                     Classification gate + uncertainty 42.000000     0.145492    0.095015  2.672699 1.409096
+           Classification gate + density + uncertainty 42.000000     0.196575    0.167000  1.677276 0.936925
+                         Regression gate + uncertainty 42.000000     0.282464    0.257516  1.531539 0.907002
+               Regression gate + density + uncertainty 42.000000     0.284334    0.261233  1.440929 0.862631
+Regression gate + density + uncertainty + ensemble PCC 42.000000     0.464430    0.444042  1.485184 0.974807
+
+Best available configuration mean: Regression gate + density + uncertainty, AORE=0.862631246, n=1.
+Lowest individual seed result: Regression gate + density + uncertainty, seed 42, AORE=0.862631246.
+
+SEP-E
+                                         configuration  seed_count  overall_mae  overall_mae_std  common_mae  common_mae_std  rare_mae  rare_mae_std     aore  aore_std                                status
+                          Standard regression baseline           5     0.353129         0.040610    0.335647        0.026559  0.443408      0.155782 0.398269  0.096136                             available
+                             Sequential unweighted KDE           0          N/A              N/A         N/A             N/A       N/A           N/A      N/A       N/A no saved results in requested folders
+                               Sequential weighted KDE           5     0.339356         0.034854    0.322436        0.030743  0.426733      0.138239 0.383044  0.081890                             available
+                                                  MORE           5     0.341664         0.046684    0.315624        0.028857  0.476137      0.157056 0.408900  0.100845                             available
+                                            MORE + KDE           5     0.327084         0.040744    0.305240        0.023557  0.439889      0.149013 0.383487  0.093941                             available
+                                MORE + common-only KDE           5     0.355688         0.048081    0.325727        0.030171  0.510409      0.180642 0.433048  0.112416                             available
+                     Classification gate + uncertainty           1     0.431556              N/A    0.431099             N/A  0.433916           N/A 0.432736       N/A                             available
+           Classification gate + density + uncertainty           1     0.438191              N/A    0.438606             N/A  0.436047           N/A 0.437119       N/A                             available
+                         Regression gate + uncertainty           1     0.334385              N/A    0.339637             N/A  0.307263           N/A 0.320824       N/A                             available
+               Regression gate + density + uncertainty           1     0.343487              N/A    0.349583             N/A  0.312007           N/A 0.327747       N/A                             available
+Regression gate + density + uncertainty + ensemble PCC           1     0.350446              N/A    0.355560             N/A  0.324036           N/A 0.337241       N/A                             available
+
+Individual seed results
+                                         configuration      seed  overall_mae  common_mae  rare_mae     aore
+                          Standard regression baseline 42.000000     0.357054    0.338786  0.451392 0.404223
+                          Standard regression baseline 43.000000     0.323929    0.298106  0.457285 0.390607
+                          Standard regression baseline 44.000000     0.426465    0.380590  0.663372 0.544919
+                          Standard regression baseline 45.000000     0.308548    0.334392  0.175084 0.241816
+                          Standard regression baseline 46.000000     0.349650    0.326363  0.469909 0.409779
+                               Sequential weighted KDE 42.000000     0.270737    0.273266  0.257675 0.264206
+                               Sequential weighted KDE 43.000000     0.365289    0.332381  0.535232 0.450260
+                               Sequential weighted KDE 44.000000     0.353609    0.302734  0.616336 0.484973
+                               Sequential weighted KDE 45.000000     0.360110    0.345393  0.436108 0.398109
+                               Sequential weighted KDE 46.000000     0.347036    0.358407  0.288313 0.317674
+                                                  MORE 42.000000     0.415579    0.364356  0.680106 0.547842
+                                                  MORE 43.000000     0.334997    0.293771  0.547896 0.441447
+                                                  MORE 44.000000     0.329168    0.318865  0.382373 0.355771
+                                                  MORE 45.000000     0.357496    0.321147  0.545207 0.451351
+                                                  MORE 46.000000     0.271078    0.279981  0.225102 0.248090
+                                            MORE + KDE 42.000000     0.386179    0.335057  0.650180 0.518180
+                                            MORE + KDE 43.000000     0.328038    0.288547  0.531976 0.430007
+                                            MORE + KDE 44.000000     0.348058    0.327842  0.452458 0.400258
+                                            MORE + KDE 45.000000     0.309867    0.302509  0.347865 0.328866
+                                            MORE + KDE 46.000000     0.263279    0.272247  0.216966 0.240122
+                                MORE + common-only KDE 42.000000     0.353775    0.333290  0.459564 0.406669
+                                MORE + common-only KDE 43.000000     0.343125    0.291661  0.608896 0.476011
+                                MORE + common-only KDE 44.000000     0.434732    0.365471  0.792407 0.613569
+                                MORE + common-only KDE 45.000000     0.362552    0.347974  0.437835 0.400193
+                                MORE + common-only KDE 46.000000     0.284255    0.290241  0.253341 0.268798
+                     Classification gate + uncertainty 42.000000     0.431556    0.431099  0.433916 0.432736
+           Classification gate + density + uncertainty 42.000000     0.438191    0.438606  0.436047 0.437119
+                         Regression gate + uncertainty 42.000000     0.334385    0.339637  0.307263 0.320824
+               Regression gate + density + uncertainty 42.000000     0.343487    0.349583  0.312007 0.327747
+Regression gate + density + uncertainty + ensemble PCC 42.000000     0.350446    0.355560  0.324036 0.337241
+
+Best available configuration mean: Regression gate + uncertainty, AORE=0.320824191, n=1.
+Lowest individual seed result: MORE + KDE, seed 46, AORE=0.240122377.
+
+Sequential expert selection (original accepted/rejected history; forced diagnostic experts excluded)
+First expert establishes the control; its improvement is N/A. Positive change means lower validation MSE.
+Candidate acceptance requires at least 1% relative validation-MSE improvement.
+dataset  seed  accepted_experts  attempted_experts  expert_number  accepted  previous_accepted_validation_mse  validation_mse  absolute_mse_improvement  relative_mse_improvement  relative_mse_improvement_percent
+  sep_c    42                 1                  2              1      True                               N/A        0.401077                       N/A                       N/A                               N/A
+  sep_c    42                 1                  2              2     False                          0.401077        0.851079                 -0.450003                 -1.121986                       -112.198642
+  sep_c    43                 1                  2              1      True                               N/A        0.370020                       N/A                       N/A                               N/A
+  sep_c    43                 1                  2              2     False                          0.370020        0.855645                 -0.485625                 -1.312427                       -131.242716
+  sep_c    44                 1                  2              1      True                               N/A        0.353412                       N/A                       N/A                               N/A
+  sep_c    44                 1                  2              2     False                          0.353412        0.793573                 -0.440161                 -1.245461                       -124.546071
+  sep_c    45                 1                  2              1      True                               N/A        0.378782                       N/A                       N/A                               N/A
+  sep_c    45                 1                  2              2     False                          0.378782        0.819891                 -0.441109                 -1.164549                       -116.454850
+  sep_c    46                 1                  2              1      True                               N/A        0.373126                       N/A                       N/A                               N/A
+  sep_c    46                 1                  2              2     False                          0.373126        0.801195                 -0.428069                 -1.147253                       -114.725310
+  sep_e    42                 5                  5              1      True                               N/A        0.190890                       N/A                       N/A                               N/A
+  sep_e    42                 5                  5              2      True                          0.190890        0.174291                  0.016599                  0.086955                          8.695533
+  sep_e    42                 5                  5              3      True                          0.174291        0.151302                  0.022989                  0.131900                         13.189973
+  sep_e    42                 5                  5              4      True                          0.151302        0.149289                  0.002013                  0.013305                          1.330507
+  sep_e    42                 5                  5              5      True                          0.149289        0.145640                  0.003649                  0.024443                          2.444287
+  sep_e    43                 1                  2              1      True                               N/A        0.154446                       N/A                       N/A                               N/A
+  sep_e    43                 1                  2              2     False                          0.154446        0.164444                 -0.009998                 -0.064734                         -6.473367
+  sep_e    44                 5                  5              1      True                               N/A        0.167968                       N/A                       N/A                               N/A
+  sep_e    44                 5                  5              2      True                          0.167968        0.164041                  0.003927                  0.023380                          2.337966
+  sep_e    44                 5                  5              3      True                          0.164041        0.151225                  0.012816                  0.078128                          7.812754
+  sep_e    44                 5                  5              4      True                          0.151225        0.140012                  0.011213                  0.074149                          7.414885
+  sep_e    44                 5                  5              5      True                          0.140012        0.136006                  0.004006                  0.028615                          2.861535
+  sep_e    45                 1                  2              1      True                               N/A        0.158730                       N/A                       N/A                               N/A
+  sep_e    45                 1                  2              2     False                          0.158730        0.160059                 -0.001328                 -0.008368                         -0.836764
+  sep_e    46                 1                  2              1      True                               N/A        0.151934                       N/A                       N/A                               N/A
+  sep_e    46                 1                  2              2     False                          0.151934        0.181278                 -0.029344                 -0.193135                        -19.313531
+
+Result provenance
+SEP-C | Standard regression baseline | development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more.json | full (specialist enabled for MORE)
+SEP-C | Sequential unweighted KDE | development-tests/11-2026/11-29-2026-Dan | unavailable
+SEP-C | Sequential weighted KDE | development-tests/11-2026/11-29-2026-Dan/saved_results/sep_c_sequential_weighted_kde.json | routed
+SEP-C | MORE | development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more.json | full (specialist enabled for MORE)
+SEP-C | MORE + KDE | development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde.json | full (specialist enabled for MORE)
+SEP-C | MORE + common-only KDE | development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only.json | full (specialist enabled for MORE)
+SEP-C | Classification gate + uncertainty | development-tests/12-2026/12-9-2026-Dan/saved_results/sep_c_classification_gate_uncertainty.json | complete gated ensemble
+SEP-C | Classification gate + density + uncertainty | development-tests/12-2026/12-9-2026-Dan/saved_results/sep_c_classification_gate_density_uncertainty.json | complete gated ensemble
+SEP-C | Regression gate + uncertainty | development-tests/12-2026/12-9-2026-Dan/saved_results/sep_c_regression_gate_uncertainty.json | complete gated ensemble
+SEP-C | Regression gate + density + uncertainty | development-tests/12-2026/12-9-2026-Dan/saved_results/sep_c_regression_gate_density_uncertainty.json | complete gated ensemble
+SEP-C | Regression gate + density + uncertainty + ensemble PCC | development-tests/12-2026/12-9-2026-Dan/saved_results/sep_c_regression_gate_density_uncertainty_ensemble_pcc.json | complete gated ensemble
+SEP-E | Standard regression baseline | development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more.json | full (specialist enabled for MORE)
+SEP-E | Sequential unweighted KDE | development-tests/11-2026/11-30-2026-Dan | unavailable
+SEP-E | Sequential weighted KDE | development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde.json | routed
+SEP-E | MORE | development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more.json | full (specialist enabled for MORE)
+SEP-E | MORE + KDE | development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde.json | full (specialist enabled for MORE)
+SEP-E | MORE + common-only KDE | development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only.json | full (specialist enabled for MORE)
+SEP-E | Classification gate + uncertainty | development-tests/12-2026/12-10-2026-Dan/saved_results/sep_e_classification_gate_uncertainty.json | complete gated ensemble
+SEP-E | Classification gate + density + uncertainty | development-tests/12-2026/12-10-2026-Dan/saved_results/sep_e_classification_gate_density_uncertainty.json | complete gated ensemble
+SEP-E | Regression gate + uncertainty | development-tests/12-2026/12-10-2026-Dan/saved_results/sep_e_regression_gate_uncertainty.json | complete gated ensemble
+SEP-E | Regression gate + density + uncertainty | development-tests/12-2026/12-10-2026-Dan/saved_results/sep_e_regression_gate_density_uncertainty.json | complete gated ensemble
+SEP-E | Regression gate + density + uncertainty + ensemble PCC | development-tests/12-2026/12-10-2026-Dan/saved_results/sep_e_regression_gate_density_uncertainty_ensemble_pcc.json | complete gated ensemble

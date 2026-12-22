@@ -1,0 +1,4 @@
+PASS: all 14 requested report/data/figure files exist and are nonempty.
+PASS: 22 configuration summaries, 60 seed results, AORE identities, means, both SD conventions, and missing-result labels.
+PASS: sep_c, 766 original indices, target/region identity, log-scale clipping, scales, trusts, weight equations, reconstruction, errors, saved metrics, top-five indices, all region means/SDs, 300-DPI PNG.
+PASS: sep_e, 8260 original indices, target/region identity, log-scale clipping, scales, trusts, weight equations, reconstruction, errors, saved metrics, top-five indices, all region means/SDs, 300-DPI PNG.

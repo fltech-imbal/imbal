@@ -1,0 +1,20 @@
+{
+  "run_name": "sep_c_classification_gate_uncertainty",
+  "quality_mode": "uncertainty",
+  "gate_type": "classification",
+  "expert_loss": "laplace_nll",
+  "seed": 42,
+  "loaded_saved_model": false,
+  "data_directory": "C:\\Users\\danie\\PycharmProjects\\imbal\\development-tests\\10-2026\\10-7-2026-Dan",
+  "model_directory": "C:\\Users\\danie\\PycharmProjects\\imbal\\development-tests\\12-2026\\12-9-2026-Dan\\saved_models\\sep_c_classification_gate_uncertainty",
+  "training": {
+    "overall_mae": 0.11273601651191711,
+    "rare_mae": 2.4322714805603027,
+    "aore": 1.27250374853611
+  },
+  "test": {
+    "overall_mae": 0.1454920619726181,
+    "rare_mae": 2.672699213027954,
+    "aore": 1.409095637500286
+  }
+}

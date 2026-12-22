@@ -1,0 +1,20 @@
+{
+  "run_name": "sep_c_classification_gate_density_uncertainty",
+  "quality_mode": "density_uncertainty",
+  "gate_type": "classification",
+  "expert_loss": "laplace_nll",
+  "seed": 42,
+  "loaded_saved_model": false,
+  "data_directory": "C:\\Users\\danie\\PycharmProjects\\imbal\\development-tests\\10-2026\\10-7-2026-Dan",
+  "model_directory": "C:\\Users\\danie\\PycharmProjects\\imbal\\development-tests\\12-2026\\12-9-2026-Dan\\saved_models\\sep_c_classification_gate_density_uncertainty",
+  "training": {
+    "overall_mae": 0.1903320550918579,
+    "rare_mae": 1.7097516059875488,
+    "aore": 0.9500418305397034
+  },
+  "test": {
+    "overall_mae": 0.19657494127750397,
+    "rare_mae": 1.6772758960723877,
+    "aore": 0.9369254186749458
+  }
+}

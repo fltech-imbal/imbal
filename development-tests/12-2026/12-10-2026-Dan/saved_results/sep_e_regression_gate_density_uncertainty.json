@@ -1,0 +1,20 @@
+{
+  "run_name": "sep_e_regression_gate_density_uncertainty",
+  "quality_mode": "density_uncertainty",
+  "gate_type": "regression",
+  "expert_loss": "laplace_nll",
+  "seed": 42,
+  "loaded_saved_model": false,
+  "data_directory": "C:\\Users\\danie\\PycharmProjects\\imbal\\development-tests\\10-2026\\10-16-2026-Dan",
+  "model_directory": "C:\\Users\\danie\\PycharmProjects\\imbal\\development-tests\\12-2026\\12-10-2026-Dan\\saved_models\\sep_e_regression_gate_density_uncertainty",
+  "training": {
+    "overall_mae": 0.33865323662757874,
+    "rare_mae": 0.21180464327335358,
+    "aore": 0.27522893995046616
+  },
+  "test": {
+    "overall_mae": 0.3434871435165405,
+    "rare_mae": 0.31200674176216125,
+    "aore": 0.3277469426393509
+  }
+}

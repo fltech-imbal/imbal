@@ -1,0 +1,9 @@
+{
+  "expert_loss": "laplace_nll",
+  "experts_frozen_during_gate_training": true,
+  "gate_loss": "weighted_mse_plus_pcc",
+  "pcc_weight": 2.0,
+  "pcc_epsilon": 1e-07,
+  "gate_selection_metric": "aore",
+  "gate_shuffle": true
+}

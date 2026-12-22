@@ -1,0 +1,81 @@
+Paper 4 results summary
+
+Best configurations by mean test AORE over available seeds
+SEP-C: Regression gate + density + uncertainty, seed 42; overall MAE=0.284333915, common MAE=0.261232823, rare MAE=1.440928578, AORE=0.862631246.
+Saved ensemble inference reproduces these results within 2e-6 absolute metric tolerance; maximum reconstruction difference is 4.77e-07.
+Lowest individual result across eligible configurations: Regression gate + density + uncertainty, seed 42, AORE=0.862631246.
+SEP-E: Regression gate + uncertainty, seed 42; overall MAE=0.334385097, common MAE=0.339637011, rare MAE=0.307263285, AORE=0.320824191.
+Saved ensemble inference reproduces these results within 2e-6 absolute metric tolerance; maximum reconstruction difference is 2.38e-07.
+Lowest individual result across eligible configurations: MORE + KDE, seed 46, AORE=0.240122377.
+The SEP-E single-seed minimum must not be confused with the best configuration mean. The requested gate configurations are the selected diagnostic models.
+The gate comparisons have only one seed each; the earlier configurations average five seeds. These observed rankings do not establish across-seed or statistical superiority.
+
+Sequential expert group
+SEP-C: routed weighted-KDE AORE=1.613861 +/- 0.352201 (population SD, five seeds), versus baseline 1.561655 +/- 0.391922; difference=+0.052206. Accepted experts by seed: {42: 1, 43: 1, 44: 1, 45: 1, 46: 1}.
+SEP-E: routed weighted-KDE AORE=0.383044 +/- 0.081890 (population SD, five seeds), versus baseline 0.398269 +/- 0.096136; difference=-0.015225. Accepted experts by seed: {42: 5, 43: 1, 44: 5, 45: 1, 46: 1}.
+Every SEP-C run rejected its second expert. SEP-E seeds 42 and 44 accepted five experts; seeds 43, 45 and 46 retained one. Full acceptance/rejection MSE changes are in sequential_validation_history.csv and aggregate_results.txt.
+Separate unweighted sequential KDE results were not saved in these folders. Weighted-KDE full_mean outputs are kept only as separately labeled inference ablations.
+
+MORE group (specialist enabled)
+SEP-C Standard regression baseline: overall MAE=0.201267, rare MAE=2.922043, AORE=1.561655 +/- 0.391922 (n=5).
+SEP-C MORE: overall MAE=0.211380, rare MAE=3.122125, AORE=1.666753 +/- 0.379828 (n=5).
+SEP-C MORE + KDE: overall MAE=0.210200, rare MAE=3.163852, AORE=1.687026 +/- 0.388369 (n=5).
+SEP-C MORE + common-only KDE: overall MAE=0.206490, rare MAE=2.676376, AORE=1.441433 +/- 0.085139 (n=5).
+SEP-E Standard regression baseline: overall MAE=0.353129, rare MAE=0.443408, AORE=0.398269 +/- 0.096136 (n=5).
+SEP-E MORE: overall MAE=0.341664, rare MAE=0.476137, AORE=0.408900 +/- 0.100845 (n=5).
+SEP-E MORE + KDE: overall MAE=0.327084, rare MAE=0.439889, AORE=0.383487 +/- 0.093941 (n=5).
+SEP-E MORE + common-only KDE: overall MAE=0.355688, rare MAE=0.510409, AORE=0.433048 +/- 0.112416 (n=5).
+Common-only KDE gives the lowest SEP-C MORE-family mean AORE; all-target KDE gives the lowest SEP-E MORE-family mean AORE. Their baselines and seed variability are shown above; the pattern is dataset-dependent.
+
+Specialized common/rare expert group
+                                         configuration  overall_mae  rare_mae     aore  seed_count
+                     Classification gate + uncertainty     0.145492  2.672699 1.409096           1
+           Classification gate + density + uncertainty     0.196575  1.677276 0.936925           1
+                         Regression gate + uncertainty     0.282464  1.531539 0.907002           1
+               Regression gate + density + uncertainty     0.284334  1.440929 0.862631           1
+Regression gate + density + uncertainty + ensemble PCC     0.464430  1.485184 0.974807           1
+SEP-C: adding density to regression-gate uncertainty changes AORE by -0.044371; adding ensemble PCC to density+uncertainty changes it by +0.112176 (seed 42 comparisons).
+                                         configuration  overall_mae  rare_mae     aore  seed_count
+                     Classification gate + uncertainty     0.431556  0.433916 0.432736           1
+           Classification gate + density + uncertainty     0.438191  0.436047 0.437119           1
+                         Regression gate + uncertainty     0.334385  0.307263 0.320824           1
+               Regression gate + density + uncertainty     0.343487  0.312007 0.327747           1
+Regression gate + density + uncertainty + ensemble PCC     0.350446  0.324036 0.337241           1
+SEP-E: adding density to regression-gate uncertainty changes AORE by +0.006923; adding ensemble PCC to density+uncertainty changes it by +0.009494 (seed 42 comparisons).
+
+Selected-model expert and weighting diagnostics
+SEP-C
+common (including elevated), n=751: common-expert MAE=0.120692, rare-expert MAE=4.154971, ensemble MAE=0.261233; mean common/rare weights=0.955514/0.044486.
+Common expert closer on 99.60%; rare expert closer on 0.40%; closer expert receives larger weight on 95.07% of all group samples.
+Ensemble beats both experts on 26.10%; is worse than the better expert on 47.27%. Pearson scale/error r: common=0.697641, rare=0.716400.
+rare, n=15: common-expert MAE=4.610372, rare-expert MAE=1.157054, ensemble MAE=1.440928; mean common/rare weights=0.136201/0.863799.
+Common expert closer on 0.00%; rare expert closer on 100.00%; closer expert receives larger weight on 86.67% of all group samples.
+Ensemble beats both experts on 40.00%; is worse than the better expert on 60.00%. Pearson scale/error r: common=-0.755359, rare=0.475775.
+elevated (subset of common), n=13: common-expert MAE=1.551596, rare-expert MAE=2.625042, ensemble MAE=2.229772; mean common/rare weights=0.549766/0.450234.
+Common expert closer on 76.92%; rare expert closer on 23.08%; closer expert receives larger weight on 30.77% of all group samples.
+Ensemble beats both experts on 30.77%; is worse than the better expert on 69.23%. Pearson scale/error r: common=-0.769188, rare=0.897696.
+Five largest rare errors (original indices): 751: AE=4.078658; 765: AE=3.665575; 764: AE=1.972129; 752: AE=1.569100; 753: AE=1.341609.
+Among these five, 2 have both experts on the same side of the target; 2 give most weight to the less accurate expert. Per-sample gate, density, scale and trust values and numerical interpretations are in sep_c_top5_rare_errors.txt.
+The most severe weighting failure is sample 751: rare-expert AE=0.029523, but rare weight=1.6075218e-08, giving ensemble AE=4.078658. Its gate, uncertainty trust, and density trust all favor the less accurate common expert.
+Across rare samples the common expert's scale/error correlation is negative, while the rare expert's correlation is moderately positive. Within this small rare group, common-expert inverse-scale trust does not reliably signal its errors. Elevated samples also show weak weight alignment (30.77%), with ensemble MAE exceeding the common expert's MAE.
+
+SEP-E
+common (including elevated), n=6920: common-expert MAE=0.353677, rare-expert MAE=4.086101, ensemble MAE=0.339637; mean common/rare weights=0.903967/0.096033.
+Common expert closer on 94.55%; rare expert closer on 5.45%; closer expert receives larger weight on 95.58% of all group samples.
+Ensemble beats both experts on 27.60%; is worse than the better expert on 19.49%. Pearson scale/error r: common=0.717647, rare=0.896896.
+rare, n=1340: common-expert MAE=1.183998, rare-expert MAE=0.307418, ensemble MAE=0.307263; mean common/rare weights=0.013646/0.986354.
+Common expert closer on 1.87%; rare expert closer on 98.13%; closer expert receives larger weight on 98.43% of all group samples.
+Ensemble beats both experts on 2.91%; is worse than the better expert on 13.06%. Pearson scale/error r: common=0.276053, rare=-0.036029.
+elevated (subset of common), n=2035: common-expert MAE=0.216846, rare-expert MAE=1.014695, ensemble MAE=0.170542; mean common/rare weights=0.682858/0.317142.
+Common expert closer on 81.47%; rare expert closer on 18.53%; closer expert receives larger weight on 84.96% of all group samples.
+Ensemble beats both experts on 57.05%; is worse than the better expert on 39.41%. Pearson scale/error r: common=0.158537, rare=0.263671.
+Five largest rare errors (original indices): 3299: AE=1.491205; 3300: AE=1.475066; 3301: AE=1.441204; 3302: AE=1.354170; 3298: AE=1.335214.
+Among these five, 5 have both experts on the same side of the target; 0 give most weight to the less accurate expert. Per-sample gate, density, scale and trust values and numerical interpretations are in sep_e_top5_rare_errors.txt.
+Rare-region weighting usually favors the closer expert, but the rare expert's scale/error correlation is near zero (-0.0360), offering little evidence of useful linear error ranking within that region. The five largest rare errors already give effectively all weight to the better expert; their remaining underprediction cannot be repaired by mixing these two predictions differently.
+
+Interpretation limits
+Scale/error correlation alone does not establish uncertainty calibration. Weight alignment measures how often the closer expert is emphasized, but an interpolated ensemble can beat both when their errors have opposite signs.
+Large errors with both predictions on the same side cannot be eliminated by reweighting those predictions. When the better expert gets little weight, the component tables identify which multipliers favor the other expert without inferring an unobserved cause.
+SEP-C has only 15 rare test samples; percentages move in increments of 6.67%. SEP-E has 1,340 rare test samples.
+No model was retrained; all conclusions use saved results and held-out test inference. All source artifacts were checked for unchanged contents.
+For reproduction, open run_analysis.py in PyCharm using the repository .venv. README.txt explains files, units, missing values, and dependencies.

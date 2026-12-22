@@ -1,0 +1,131 @@
+SEP-C expert and gating analysis
+All targets, predictions, errors, and Laplace scales are in the supplied logarithmic target units.
+Population standard deviation (ddof=0) describes the observed test samples; it is not seed variability.
+Common includes elevated. Elevated and common-below-zero are supplementary subsets, not additional independent samples.
+Comparisons use a 1e-6 absolute tolerance. Ties are reported explicitly.
+The primary larger-weight percentage uses all samples in that region; an additional percentage excludes expert-error ties.
+Density trust N/A means it is absent from this model, not zero. Pearson r describes association, not calibration or causation.
+
+common (including elevated): n=751
+--------------------------------------------------------------------------
+                       quantity      mean  std_population
+       common_expert_prediction -1.340218        0.461747
+   common_expert_absolute_error  0.120692        0.436456
+    common_expert_laplace_scale  0.082108        0.145800
+common_expert_uncertainty_trust 64.037668       82.449272
+    common_expert_density_trust  0.837778        0.286802
+common_expert_normalized_weight  0.955514        0.191653
+         rare_expert_prediction  2.756525        0.497233
+     rare_expert_absolute_error  4.154971        0.495182
+      rare_expert_laplace_scale  1.793822        0.183419
+  rare_expert_uncertainty_trust  0.562479        0.049976
+      rare_expert_density_trust  0.781856        0.155270
+  rare_expert_normalized_weight  0.044486        0.191653
+         raw_common_gate_output  0.642909        0.304157
+           raw_rare_gate_output  0.008518        0.054128
+
+common_expert_more_accurate: 748/751 = 99.6005%
+rare_expert_more_accurate: 3/751 = 0.3995%
+expert_absolute_error_tie: 0/751 = 0.0000%
+more_accurate_expert_receives_larger_weight: 714/751 = 95.0732%
+final_weight_tie: 0/751 = 0.0000%
+ensemble_more_accurate_than_both_experts: 196/751 = 26.0985%
+ensemble_less_accurate_than_better_expert: 355/751 = 47.2703%
+ensemble_ties_better_expert: 200/751 = 26.6312%
+Larger weight goes to better expert, excluding accuracy ties: 95.07323568575234% (n=751)
+Pearson r(common Laplace scale, common absolute error): 0.697641
+Pearson r(rare Laplace scale, rare absolute error): 0.716400
+Ensemble MAE: 0.261233
+
+rare: n=15
+--------------------------------------------------------------------------
+                       quantity      mean  std_population
+       common_expert_prediction -0.202322        0.900362
+   common_expert_absolute_error  4.610372        2.128953
+    common_expert_laplace_scale  0.372225        0.266354
+common_expert_uncertainty_trust  6.723911        7.413630
+    common_expert_density_trust  0.071121        0.246604
+common_expert_normalized_weight  0.136201        0.338821
+         rare_expert_prediction  4.180402        0.674426
+     rare_expert_absolute_error  1.157054        0.845511
+      rare_expert_laplace_scale  2.358754        0.295363
+  rare_expert_uncertainty_trust  0.430963        0.056770
+      rare_expert_density_trust  0.840468        0.139071
+  rare_expert_normalized_weight  0.863799        0.338821
+         raw_common_gate_output  0.133518        0.309867
+           raw_rare_gate_output  0.369339        0.294027
+
+common_expert_more_accurate: 0/15 = 0.0000%
+rare_expert_more_accurate: 15/15 = 100.0000%
+expert_absolute_error_tie: 0/15 = 0.0000%
+more_accurate_expert_receives_larger_weight: 13/15 = 86.6667%
+final_weight_tie: 0/15 = 0.0000%
+ensemble_more_accurate_than_both_experts: 6/15 = 40.0000%
+ensemble_less_accurate_than_better_expert: 9/15 = 60.0000%
+ensemble_ties_better_expert: 0/15 = 0.0000%
+Larger weight goes to better expert, excluding accuracy ties: 86.66666666666667% (n=15)
+Pearson r(common Laplace scale, common absolute error): -0.755359
+Pearson r(rare Laplace scale, rare absolute error): 0.475775
+Ensemble MAE: 1.440928
+
+elevated (subset of common): n=13
+--------------------------------------------------------------------------
+                       quantity      mean  std_population
+       common_expert_prediction -0.264595        1.067616
+   common_expert_absolute_error  1.551596        1.084229
+    common_expert_laplace_scale  0.369306        0.289825
+common_expert_uncertainty_trust  9.028345       11.075212
+    common_expert_density_trust  0.168721        0.332717
+common_expert_normalized_weight  0.549766        0.456780
+         rare_expert_prediction  3.825199        0.940854
+     rare_expert_absolute_error  2.625042        1.154484
+      rare_expert_laplace_scale  2.224622        0.436672
+  rare_expert_uncertainty_trust  0.464102        0.075524
+      rare_expert_density_trust  0.858116        0.200611
+  rare_expert_normalized_weight  0.450234        0.456780
+         raw_common_gate_output  0.269452        0.277342
+           raw_rare_gate_output  0.019747        0.024168
+
+common_expert_more_accurate: 10/13 = 76.9231%
+rare_expert_more_accurate: 3/13 = 23.0769%
+expert_absolute_error_tie: 0/13 = 0.0000%
+more_accurate_expert_receives_larger_weight: 4/13 = 30.7692%
+final_weight_tie: 0/13 = 0.0000%
+ensemble_more_accurate_than_both_experts: 4/13 = 30.7692%
+ensemble_less_accurate_than_better_expert: 9/13 = 69.2308%
+ensemble_ties_better_expert: 0/13 = 0.0000%
+Larger weight goes to better expert, excluding accuracy ties: 30.76923076923077% (n=13)
+Pearson r(common Laplace scale, common absolute error): -0.769188
+Pearson r(rare Laplace scale, rare absolute error): 0.897696
+Ensemble MAE: 2.229772
+
+common below zero (excluding elevated): n=738
+--------------------------------------------------------------------------
+                       quantity      mean  std_population
+       common_expert_prediction -1.359165        0.419701
+   common_expert_absolute_error  0.095486        0.369377
+    common_expert_laplace_scale  0.077049        0.136652
+common_expert_uncertainty_trust 65.006667       82.832510
+    common_expert_density_trust  0.849564        0.271533
+common_expert_normalized_weight  0.962662        0.175361
+         rare_expert_prediction  2.737700        0.464253
+     rare_expert_absolute_error  4.181921        0.429056
+      rare_expert_laplace_scale  1.786233        0.165980
+  rare_expert_uncertainty_trust  0.564212        0.047620
+      rare_expert_density_trust  0.780512        0.154014
+  rare_expert_normalized_weight  0.037338        0.175361
+         raw_common_gate_output  0.649487        0.300477
+           raw_rare_gate_output  0.008320        0.054488
+
+common_expert_more_accurate: 738/738 = 100.0000%
+rare_expert_more_accurate: 0/738 = 0.0000%
+expert_absolute_error_tie: 0/738 = 0.0000%
+more_accurate_expert_receives_larger_weight: 710/738 = 96.2060%
+final_weight_tie: 0/738 = 0.0000%
+ensemble_more_accurate_than_both_experts: 192/738 = 26.0163%
+ensemble_less_accurate_than_better_expert: 346/738 = 46.8835%
+ensemble_ties_better_expert: 200/738 = 27.1003%
+Larger weight goes to better expert, excluding accuracy ties: 96.2059620596206% (n=738)
+Pearson r(common Laplace scale, common absolute error): 0.833416
+Pearson r(rare Laplace scale, rare absolute error): 0.983735
+Ensemble MAE: 0.226557

@@ -1,4 +1,4 @@
-# November 8 · SEP-C sequential expert regression
+# November 8 Â· SEP-C sequential expert regression
 
 Run `sequential_weighted_kde_ensemble_runner_sep_c.py` in PyCharm with the project interpreter. Edit
 `create_settings()` in the runner to change the experiment. The default
@@ -54,3 +54,29 @@ normalized features in the saved `preprocessing.feature_columns` order to
 Read `sep_c_training.py` for fold
 selection and refitting, `sep_c_models.py` for the networks and routing, and
 `sep_c_experiment.py` for the evaluation and median-model workflow.
+
+## Ensemble-validation early stopping
+
+Run `sequential_ensemble_validation_runner_sep_c.py` directly in PyCharm.
+Training is enabled by default. This is the direct arithmetic-mean experiment:
+later experts keep the original error-weighted MSE training objective, while
+checkpoint selection monitors the unweighted validation MSE of the previous
+frozen experts plus the current candidate. Expert 1 uses its original validation
+loss because it is the entire ensemble.
+
+The monitor uses only the current fold's validation rows and cached predictions
+from its previous experts. It runs before early stopping, which restores the
+best ensemble checkpoint after 100 epochs without improvement (500-epoch cap).
+Ensemble growth still requires a 1% validation-MSE improvement. Router training
+still monitors its own binary cross-entropy. Final models use the rounded mean
+of the selected fold epochs and refit on all training rows without test-based
+selection.
+
+Outputs use the separate run name `sep_c_sequential_ensemble_validation`:
+`saved_results/sep_c_sequential_ensemble_validation.json` and
+`saved_models/sep_c_sequential_ensemble_validation/`. Each attempted expert's
+`validation_history` entry includes `fold_selection` (selected epoch, epochs
+run, standalone `val_loss`, and `val_ensemble_mse` curves) and `refit_epochs`
+(the proposed refit length, used only if accepted). Existing console tables
+report full-average and routed metrics separately. Set `load_saved_model=True`
+in this runner to evaluate its saved median after training.

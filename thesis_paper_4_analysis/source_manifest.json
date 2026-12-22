@@ -1,0 +1,2330 @@
+{
+  "source_files_unchanged": true,
+  "file_count": 581,
+  "files": {
+    "development-tests/10-2026/10-16-2026-Dan/sep_e_log_normalized_test.csv": {
+      "bytes": 26020485,
+      "sha256": "490ae3993ec2f7e95d1545566249a16ecea080d2757ecc3fe0dcc2f1de2a9d49"
+    },
+    "development-tests/10-2026/10-16-2026-Dan/sep_e_log_normalized_training.csv": {
+      "bytes": 96954194,
+      "sha256": "84bf684894f1fb8d4c66ed0c86c5edc2570ea4c3fab1f98208fb716847a576b9"
+    },
+    "development-tests/10-2026/10-16-2026-Dan/sep_e_log_normalized_validation.csv": {
+      "bytes": 27954487,
+      "sha256": "4b6cafbaef80b39b30c001865cec9de1fa5a00168b1f970a42468618db862170"
+    },
+    "development-tests/10-2026/10-7-2026-Dan/sep_10mev_testing_pseudo_labeled.csv": {
+      "bytes": 177163,
+      "sha256": "736f2e0eaf86d0ef7460fdd8d5638edd4ad217180cabe10e99abad707a434bc7"
+    },
+    "development-tests/10-2026/10-7-2026-Dan/sep_10mev_training_pseudo_labeled.csv": {
+      "bytes": 353132,
+      "sha256": "ed88c6c7ad915ba428555423382b1d91c173450ef0e7305beb30514758f50432"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/best_epoch_losses.csv": {
+      "bytes": 7123,
+      "sha256": "68ba03b86d8d614699317d5abe3bfe1369dcffb602d2a05c76f557aee6f987c1"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/diagnostic.json": {
+      "bytes": 3248,
+      "sha256": "ad4d2e1c5ba8e288610cbe0b730bbdbc4a1bcb33597a13bfb7c729ee926e0cca"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/diagnostic_density_2.npz": {
+      "bytes": 18688,
+      "sha256": "f865d9521e5fa003ff499b65858a633b05c7cba48a2478f7ebe4ad814e078bce"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/diagnostic_expert_2.keras": {
+      "bytes": 48233,
+      "sha256": "e5da989610a86de7045b09dbe621a122b3e3499fd04c8c7b59bd65fdda539c88"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_1/density.npz": {
+      "bytes": 5962,
+      "sha256": "4a8986ef20871869de623f43551643e91a92a21e913b17d2c8bff82b6ec6a68e"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 2584,
+      "sha256": "bec6821bd1aaf818991391ecac3d97d71a4cfb6077b54d3e750c186213097a7b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_1/epoch_losses.csv": {
+      "bytes": 108884,
+      "sha256": "cace3fffb8ef31a00efcb651664b0a008b305b9e8cc04d66ce7a8b9139a97894"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_1/expert.keras": {
+      "bytes": 48227,
+      "sha256": "c4119f81a19bbeed12ea1ec672affa7605708de4b1a4bfa9a0fc44c6164a9b5b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_1/samples.npz": {
+      "bytes": 25168,
+      "sha256": "6f48e6e1dc74d16832e4dec89929e5e76bfdbbefc08e2e6848ebbe9b442ebdd9"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_1/selection.json": {
+      "bytes": 78,
+      "sha256": "263cbf91adc0ce377f3903d27f4e1834b0d1897f4b30ff9e8f31d5f2c8fbf43d"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_2/density.npz": {
+      "bytes": 15226,
+      "sha256": "c04fd1e56454d7a05d8fe82fac852945fe8341f2f8cdcf30e0092432bb55cfe1"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 2584,
+      "sha256": "eb3e77f96b55e9f2913a32cbb713f5a53166fff068f1c96cfcc41bee0e2f413b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_2/epoch_losses.csv": {
+      "bytes": 67478,
+      "sha256": "0b14e00bfa87d617a79e8b8c7ebfd236bd2027d9268a1d9e2d5f4fc7affafa98"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_2/expert.keras": {
+      "bytes": 48227,
+      "sha256": "b18ac319c4bc4032b7c94123d6da8c26da0a8b3e4109cd43ac936c5200afb337"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_2/samples.npz": {
+      "bytes": 34393,
+      "sha256": "982d9d8c8db6d90e1983ecaf77e70c42aaf653c4f1ed4fcec9aea885c0b7c837"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_1/expert_2/selection.json": {
+      "bytes": 77,
+      "sha256": "483a623ea0cb62dda01e9c8a82cf4e426426d866fbcf10b755a382c8f722008d"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_1/density.npz": {
+      "bytes": 5944,
+      "sha256": "abe460bf7a51400e2748c2ff4446f1214f01d10728119aed3b83ebc0ae25d992"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "026cc9097d0fec6ac427d189bc8489d769f4f1ea4c1b58d34c7b4e1179b5b99b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_1/epoch_losses.csv": {
+      "bytes": 181763,
+      "sha256": "1e95b212a4bebf2fae45a59e21f7e2ed48c6dd489b6a0325eb022b20c620b36d"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_1/expert.keras": {
+      "bytes": 48227,
+      "sha256": "a66f9b4e5a6b225fe5b381e28353a01f6cd3482d8b850e084ec15a3206629264"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_1/samples.npz": {
+      "bytes": 25153,
+      "sha256": "1cf17217d8929e9ae993a2a51eaffad86620aeeef85bca9635c5216f66f88495"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_1/selection.json": {
+      "bytes": 79,
+      "sha256": "fb64c437e124b9fd063726c97cab24bc6d4b4722e70930c5590a5ede4f1541a6"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_2/density.npz": {
+      "bytes": 15218,
+      "sha256": "85935fed52787d58b306cd21d2f28f9c50cee152c9c837b5686068ab7f0300a2"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "deb626ac69425aee35372b7fe7c4580715b3c2881467fbce10a70728c10602e0"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_2/epoch_losses.csv": {
+      "bytes": 66645,
+      "sha256": "5ebbde4e9e80290492da8b74a465b5e7cc2e017cefb6394fcf88bc3bc3433e9a"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_2/expert.keras": {
+      "bytes": 48227,
+      "sha256": "48123a65d384591381a3e9cb87861876d6553b839be59bf0e00c013aa8224421"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_2/samples.npz": {
+      "bytes": 34452,
+      "sha256": "261b3c4db151a7bfa1371b4b1db2e4bcba1d4fffe42b1b45d6400e1407e8d183"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_2/expert_2/selection.json": {
+      "bytes": 77,
+      "sha256": "7be043b02f2bfd4c588311136501b1a52c67c0fa288dfbc6e62b09bb1e6830e4"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_1/density.npz": {
+      "bytes": 5967,
+      "sha256": "23ae5eed5d8412d854c29e5e6f42577d1d128b16468eac2d1fa701e1d452e2be"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "026cc9097d0fec6ac427d189bc8489d769f4f1ea4c1b58d34c7b4e1179b5b99b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_1/epoch_losses.csv": {
+      "bytes": 89994,
+      "sha256": "88ae872a5c282a39a6abd3f8743ee6bd075dc32d310f24474052261b098ed40a"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_1/expert.keras": {
+      "bytes": 48227,
+      "sha256": "865cd95b02a40f9f261691ac2dbf3757487f7dd8c08012434f3028b048337018"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_1/samples.npz": {
+      "bytes": 25196,
+      "sha256": "8bb1c83cf29a2e45882cdbdbaa08a8ab527b394c93e620589d74a860bf16cadc"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_1/selection.json": {
+      "bytes": 78,
+      "sha256": "b4cfd0fab499352cea3f740364ee78602614d0d81f7e5d60ba4940e1c8651ef5"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_2/density.npz": {
+      "bytes": 15266,
+      "sha256": "4bba47f126155f55d69973e4d6640702f6d2c5d1dad32b96d3b4013338b5cdc5"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "b50dfe121e4fac6bfba48bffae29e07ed6fc62d889f133b14489440796c1cb75"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_2/epoch_losses.csv": {
+      "bytes": 67762,
+      "sha256": "f6c7b036389fb6d1761d833aa2517a04ab350491fdc1ae6b772ab94b2aee84c0"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_2/expert.keras": {
+      "bytes": 48227,
+      "sha256": "4892b3880540935621608edad1af5819b505b97d8e15b4fa2dce7f06f9c1feac"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_2/samples.npz": {
+      "bytes": 34243,
+      "sha256": "c9a09dd9ff3f5ea2fe814e6103410adda911d875f6f23aa98d0e619ff82305a5"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_3/expert_2/selection.json": {
+      "bytes": 77,
+      "sha256": "3d7b8114365de38a3a0456a893437f695ffa58b9749e0f4fee8f096ba95aacf1"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_1/density.npz": {
+      "bytes": 5928,
+      "sha256": "66ddcb8c64b0ea7fddcbb9e0a4841449ac452585591c64d8cf90cbf009248f85"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "026cc9097d0fec6ac427d189bc8489d769f4f1ea4c1b58d34c7b4e1179b5b99b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_1/epoch_losses.csv": {
+      "bytes": 97147,
+      "sha256": "90bb572c36d70b7ec5ee75945f4bb73369dabd6e9573f324520b32e644e8b0bf"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_1/expert.keras": {
+      "bytes": 48227,
+      "sha256": "0672601166f97ba9899f8f890e065b850b0fc99a9337c9f1b6cd97361e445a63"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_1/samples.npz": {
+      "bytes": 25280,
+      "sha256": "52c8ab98efec338afc307337a53be275958ec43193d8661b4438a9de6e9947f4"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_1/selection.json": {
+      "bytes": 78,
+      "sha256": "c2ecbb05aa5b68e30c83a15230703eb5b68c451571fdeb5950ce7cfb9034cd0b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_2/density.npz": {
+      "bytes": 15228,
+      "sha256": "3702dc4c966b17be8b0612c90cec80b1035cbce99e1d802c78ef47a1fb73e0e5"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "c39228b17d81643bf90c2ff6c9b68f3cf4549a8959cc78287f314bb342811074"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_2/epoch_losses.csv": {
+      "bytes": 67244,
+      "sha256": "a5a7bedf70aeb4b25cf09a283b543a4122f258b22f484b3125f67ac6305b58f6"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_2/expert.keras": {
+      "bytes": 48227,
+      "sha256": "c99eb6138671b76c34a1e27cd16fc0599d790b2be007ca1db74c55cc0e1557bd"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_2/samples.npz": {
+      "bytes": 33846,
+      "sha256": "047dc9c047ce7e6658c5bad36c473dc8bb2662b1a9926c3cdd6aa7bf5798b813"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_4/expert_2/selection.json": {
+      "bytes": 77,
+      "sha256": "5937643d83f78af80a8c79e0290a60e4629b98c7fae6bb470fc56bb35676acc6"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_1/density.npz": {
+      "bytes": 5949,
+      "sha256": "fe7cf7ad724e67d4fdf80ef5dadcdab2076d5fac7d7d58da220758a64e3474bd"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "026cc9097d0fec6ac427d189bc8489d769f4f1ea4c1b58d34c7b4e1179b5b99b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_1/epoch_losses.csv": {
+      "bytes": 91827,
+      "sha256": "58e6987d8e2273666b9da25df591d4327dc0908a94eb98f9ea3f896b69a93882"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_1/expert.keras": {
+      "bytes": 48227,
+      "sha256": "18a2577dc517ff5f6c363e77b0a8aaaf86edbc6f0434a30e58df2d5412507d94"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_1/samples.npz": {
+      "bytes": 25232,
+      "sha256": "03fcdaba025b16f950b6ce20633f1cc08926b23d12344fee98b8abc473adfd5c"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_1/selection.json": {
+      "bytes": 78,
+      "sha256": "2ad24a3dfae1a0c624ea5bcb95785f3f38c38acba665e002e5df9f94c2a8653b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_2/density.npz": {
+      "bytes": 15233,
+      "sha256": "d7305ae6e7ad6cf7e8f6cf811ae4a863b4b4732e122e9de3c55eeaf5f1fdf102"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "ac5285ea9114ab654601d17ea856237895c9a03e9324f393cc495f627fe727a5"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_2/epoch_losses.csv": {
+      "bytes": 67300,
+      "sha256": "485400a5e514672dc036f53b37b4738c7c8da2376b3747a7bbb03b391d167b60"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_2/expert.keras": {
+      "bytes": 48227,
+      "sha256": "a5093dcebcabca1b06533066f58a62715c309792062d3537a57bbb7758bc7ede"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_2/samples.npz": {
+      "bytes": 34657,
+      "sha256": "c7c07b4654a4331ce09457a22977c9eab2ada1639850646c3a34d46073f993eb"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/fold_5/expert_2/selection.json": {
+      "bytes": 77,
+      "sha256": "7a0f04f00501935454b1163a8202da457f6b5c15aa85d7310fe351d2ccffa579"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/oof_predictions.csv": {
+      "bytes": 385233,
+      "sha256": "a6c267de781767661dd3a55474bd758cf8e0b999c922847182a7d7bc1266a0ea"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/original_median.zip": {
+      "bytes": 19962,
+      "sha256": "8219f55b1cc3ab81a9479cbbc49c3cd6965db749790bbc59bf9016eb856e83c6"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/refit_epoch_losses.csv": {
+      "bytes": 425,
+      "sha256": "196accb0280c333ffcea745221ad34a4b4ce8a344327ef7f7da370c572e09ce0"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/refit_training_weights.npz": {
+      "bytes": 17072,
+      "sha256": "e5d2c9ddbc6ac63dffa7dcb7e787f13b25df489ecaf2c11e51743e127206a237"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/source_hashes.json": {
+      "bytes": 1911,
+      "sha256": "542480a080f584efdabdef70de04b7520777a94a9e46f54905bbca452ee92149"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/test_predictions.csv": {
+      "bytes": 173979,
+      "sha256": "d7bbf2fbc8262771b7ab4a78429148aba6aa29cabb782c26755b4959f1f5b2a2"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T044637_461387Z/training_predictions.csv": {
+      "bytes": 379526,
+      "sha256": "d567b0d23e1b122d2cb74cfbdea81447f2a8cdeb9dee0c076a52216595b32176"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/best_epoch_losses.csv": {
+      "bytes": 7123,
+      "sha256": "68ba03b86d8d614699317d5abe3bfe1369dcffb602d2a05c76f557aee6f987c1"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/diagnostic.json": {
+      "bytes": 3248,
+      "sha256": "ad4d2e1c5ba8e288610cbe0b730bbdbc4a1bcb33597a13bfb7c729ee926e0cca"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/diagnostic_density_2.npz": {
+      "bytes": 18688,
+      "sha256": "f865d9521e5fa003ff499b65858a633b05c7cba48a2478f7ebe4ad814e078bce"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/diagnostic_expert_2.keras": {
+      "bytes": 48233,
+      "sha256": "f597ad5aeab0e22f14ff7ed1228152f1b9a9ee3862dec7e9aff49267a6cf51fd"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_1/density.npz": {
+      "bytes": 5962,
+      "sha256": "4a8986ef20871869de623f43551643e91a92a21e913b17d2c8bff82b6ec6a68e"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 2584,
+      "sha256": "bec6821bd1aaf818991391ecac3d97d71a4cfb6077b54d3e750c186213097a7b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_1/epoch_losses.csv": {
+      "bytes": 108884,
+      "sha256": "cace3fffb8ef31a00efcb651664b0a008b305b9e8cc04d66ce7a8b9139a97894"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_1/expert.keras": {
+      "bytes": 48227,
+      "sha256": "280d070267cfd52aaf3e859e08a236aa425299b1bde1b80ec733bb73a1dc70c2"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_1/samples.npz": {
+      "bytes": 25168,
+      "sha256": "6f48e6e1dc74d16832e4dec89929e5e76bfdbbefc08e2e6848ebbe9b442ebdd9"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_1/selection.json": {
+      "bytes": 78,
+      "sha256": "263cbf91adc0ce377f3903d27f4e1834b0d1897f4b30ff9e8f31d5f2c8fbf43d"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_2/density.npz": {
+      "bytes": 15226,
+      "sha256": "c04fd1e56454d7a05d8fe82fac852945fe8341f2f8cdcf30e0092432bb55cfe1"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 2584,
+      "sha256": "eb3e77f96b55e9f2913a32cbb713f5a53166fff068f1c96cfcc41bee0e2f413b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_2/epoch_losses.csv": {
+      "bytes": 67478,
+      "sha256": "0b14e00bfa87d617a79e8b8c7ebfd236bd2027d9268a1d9e2d5f4fc7affafa98"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_2/expert.keras": {
+      "bytes": 48227,
+      "sha256": "40fc7f8724ca4142e70b63193d0087ebaafb7a75c6defee518182c0821be4f77"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_2/samples.npz": {
+      "bytes": 34393,
+      "sha256": "982d9d8c8db6d90e1983ecaf77e70c42aaf653c4f1ed4fcec9aea885c0b7c837"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_1/expert_2/selection.json": {
+      "bytes": 77,
+      "sha256": "483a623ea0cb62dda01e9c8a82cf4e426426d866fbcf10b755a382c8f722008d"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_1/density.npz": {
+      "bytes": 5944,
+      "sha256": "abe460bf7a51400e2748c2ff4446f1214f01d10728119aed3b83ebc0ae25d992"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "026cc9097d0fec6ac427d189bc8489d769f4f1ea4c1b58d34c7b4e1179b5b99b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_1/epoch_losses.csv": {
+      "bytes": 181763,
+      "sha256": "1e95b212a4bebf2fae45a59e21f7e2ed48c6dd489b6a0325eb022b20c620b36d"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_1/expert.keras": {
+      "bytes": 48227,
+      "sha256": "266a56d6c79c393bb41b4274394a5fa205be83a4ee605e8daa773010f6c31458"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_1/samples.npz": {
+      "bytes": 25153,
+      "sha256": "1cf17217d8929e9ae993a2a51eaffad86620aeeef85bca9635c5216f66f88495"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_1/selection.json": {
+      "bytes": 79,
+      "sha256": "fb64c437e124b9fd063726c97cab24bc6d4b4722e70930c5590a5ede4f1541a6"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_2/density.npz": {
+      "bytes": 15218,
+      "sha256": "85935fed52787d58b306cd21d2f28f9c50cee152c9c837b5686068ab7f0300a2"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "deb626ac69425aee35372b7fe7c4580715b3c2881467fbce10a70728c10602e0"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_2/epoch_losses.csv": {
+      "bytes": 66645,
+      "sha256": "5ebbde4e9e80290492da8b74a465b5e7cc2e017cefb6394fcf88bc3bc3433e9a"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_2/expert.keras": {
+      "bytes": 48227,
+      "sha256": "41c14ff2c156e84f4fdff42262eb1cd54940eae8f6c4a589a0a9b7e6485baf8f"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_2/samples.npz": {
+      "bytes": 34452,
+      "sha256": "261b3c4db151a7bfa1371b4b1db2e4bcba1d4fffe42b1b45d6400e1407e8d183"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_2/expert_2/selection.json": {
+      "bytes": 77,
+      "sha256": "7be043b02f2bfd4c588311136501b1a52c67c0fa288dfbc6e62b09bb1e6830e4"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_1/density.npz": {
+      "bytes": 5967,
+      "sha256": "23ae5eed5d8412d854c29e5e6f42577d1d128b16468eac2d1fa701e1d452e2be"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "026cc9097d0fec6ac427d189bc8489d769f4f1ea4c1b58d34c7b4e1179b5b99b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_1/epoch_losses.csv": {
+      "bytes": 89994,
+      "sha256": "88ae872a5c282a39a6abd3f8743ee6bd075dc32d310f24474052261b098ed40a"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_1/expert.keras": {
+      "bytes": 48227,
+      "sha256": "0a921db98f3bb2519ebb9b943ba05997385cf7606ccdc273683fcca51c582163"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_1/samples.npz": {
+      "bytes": 25196,
+      "sha256": "8bb1c83cf29a2e45882cdbdbaa08a8ab527b394c93e620589d74a860bf16cadc"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_1/selection.json": {
+      "bytes": 78,
+      "sha256": "b4cfd0fab499352cea3f740364ee78602614d0d81f7e5d60ba4940e1c8651ef5"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_2/density.npz": {
+      "bytes": 15266,
+      "sha256": "4bba47f126155f55d69973e4d6640702f6d2c5d1dad32b96d3b4013338b5cdc5"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "b50dfe121e4fac6bfba48bffae29e07ed6fc62d889f133b14489440796c1cb75"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_2/epoch_losses.csv": {
+      "bytes": 67762,
+      "sha256": "f6c7b036389fb6d1761d833aa2517a04ab350491fdc1ae6b772ab94b2aee84c0"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_2/expert.keras": {
+      "bytes": 48227,
+      "sha256": "3fdaae0e76ba74f6248e65da5a19d338b0a664cc66a6d757e6c385254cd362bf"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_2/samples.npz": {
+      "bytes": 34243,
+      "sha256": "c9a09dd9ff3f5ea2fe814e6103410adda911d875f6f23aa98d0e619ff82305a5"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_3/expert_2/selection.json": {
+      "bytes": 77,
+      "sha256": "3d7b8114365de38a3a0456a893437f695ffa58b9749e0f4fee8f096ba95aacf1"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_1/density.npz": {
+      "bytes": 5928,
+      "sha256": "66ddcb8c64b0ea7fddcbb9e0a4841449ac452585591c64d8cf90cbf009248f85"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "026cc9097d0fec6ac427d189bc8489d769f4f1ea4c1b58d34c7b4e1179b5b99b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_1/epoch_losses.csv": {
+      "bytes": 97147,
+      "sha256": "90bb572c36d70b7ec5ee75945f4bb73369dabd6e9573f324520b32e644e8b0bf"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_1/expert.keras": {
+      "bytes": 48227,
+      "sha256": "0784f48b99882404107b83e18016bc2e2a3b957285aff78df266708d647e4f30"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_1/samples.npz": {
+      "bytes": 25280,
+      "sha256": "52c8ab98efec338afc307337a53be275958ec43193d8661b4438a9de6e9947f4"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_1/selection.json": {
+      "bytes": 78,
+      "sha256": "c2ecbb05aa5b68e30c83a15230703eb5b68c451571fdeb5950ce7cfb9034cd0b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_2/density.npz": {
+      "bytes": 15228,
+      "sha256": "3702dc4c966b17be8b0612c90cec80b1035cbce99e1d802c78ef47a1fb73e0e5"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "c39228b17d81643bf90c2ff6c9b68f3cf4549a8959cc78287f314bb342811074"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_2/epoch_losses.csv": {
+      "bytes": 67244,
+      "sha256": "a5a7bedf70aeb4b25cf09a283b543a4122f258b22f484b3125f67ac6305b58f6"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_2/expert.keras": {
+      "bytes": 48227,
+      "sha256": "8268e6a1f277d3450b8cfff488b8c8c43e05847a0a6effbc156d81b00b4c23f1"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_2/samples.npz": {
+      "bytes": 33846,
+      "sha256": "047dc9c047ce7e6658c5bad36c473dc8bb2662b1a9926c3cdd6aa7bf5798b813"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_4/expert_2/selection.json": {
+      "bytes": 77,
+      "sha256": "5937643d83f78af80a8c79e0290a60e4629b98c7fae6bb470fc56bb35676acc6"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_1/density.npz": {
+      "bytes": 5949,
+      "sha256": "fe7cf7ad724e67d4fdf80ef5dadcdab2076d5fac7d7d58da220758a64e3474bd"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "026cc9097d0fec6ac427d189bc8489d769f4f1ea4c1b58d34c7b4e1179b5b99b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_1/epoch_losses.csv": {
+      "bytes": 91827,
+      "sha256": "58e6987d8e2273666b9da25df591d4327dc0908a94eb98f9ea3f896b69a93882"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_1/expert.keras": {
+      "bytes": 48227,
+      "sha256": "ce3985357352ff9ed6a5bc120d3878bf58d3911acbb924aaf667b2476057e8aa"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_1/samples.npz": {
+      "bytes": 25232,
+      "sha256": "03fcdaba025b16f950b6ce20633f1cc08926b23d12344fee98b8abc473adfd5c"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_1/selection.json": {
+      "bytes": 78,
+      "sha256": "2ad24a3dfae1a0c624ea5bcb95785f3f38c38acba665e002e5df9f94c2a8653b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_2/density.npz": {
+      "bytes": 15233,
+      "sha256": "d7305ae6e7ad6cf7e8f6cf811ae4a863b4b4732e122e9de3c55eeaf5f1fdf102"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 2576,
+      "sha256": "ac5285ea9114ab654601d17ea856237895c9a03e9324f393cc495f627fe727a5"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_2/epoch_losses.csv": {
+      "bytes": 67300,
+      "sha256": "485400a5e514672dc036f53b37b4738c7c8da2376b3747a7bbb03b391d167b60"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_2/expert.keras": {
+      "bytes": 48227,
+      "sha256": "bf2bacecbf19c5586e46dd999fa534668ed1c031cf92ae34c9a75582277b65b7"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_2/samples.npz": {
+      "bytes": 34657,
+      "sha256": "c7c07b4654a4331ce09457a22977c9eab2ada1639850646c3a34d46073f993eb"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/fold_5/expert_2/selection.json": {
+      "bytes": 77,
+      "sha256": "7a0f04f00501935454b1163a8202da457f6b5c15aa85d7310fe351d2ccffa579"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/oof_predictions.csv": {
+      "bytes": 385233,
+      "sha256": "a6c267de781767661dd3a55474bd758cf8e0b999c922847182a7d7bc1266a0ea"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/original_median.zip": {
+      "bytes": 19962,
+      "sha256": "8219f55b1cc3ab81a9479cbbc49c3cd6965db749790bbc59bf9016eb856e83c6"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/refit_epoch_losses.csv": {
+      "bytes": 425,
+      "sha256": "196accb0280c333ffcea745221ad34a4b4ce8a344327ef7f7da370c572e09ce0"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/refit_training_weights.npz": {
+      "bytes": 17072,
+      "sha256": "e5d2c9ddbc6ac63dffa7dcb7e787f13b25df489ecaf2c11e51743e127206a237"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/source_hashes.json": {
+      "bytes": 1911,
+      "sha256": "542480a080f584efdabdef70de04b7520777a94a9e46f54905bbca452ee92149"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/test_predictions.csv": {
+      "bytes": 173979,
+      "sha256": "d7bbf2fbc8262771b7ab4a78429148aba6aa29cabb782c26755b4959f1f5b2a2"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/diagnostics/sep_c_sequential_weighted_kde/median_43_20261208T045111_792439Z/training_predictions.csv": {
+      "bytes": 379526,
+      "sha256": "d567b0d23e1b122d2cb74cfbdea81447f2a8cdeb9dee0c076a52216595b32176"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/README.md": {
+      "bytes": 7525,
+      "sha256": "2528f41856d06a770afd57fa744f5a027b2e04d3e01aeb6db6830e8e3ceb757b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/requirements.txt": {
+      "bytes": 161,
+      "sha256": "b3b89da1867130d30e92624bad4792a7c742776edb595a4f04b0e25eaf910d5d"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/saved_models/sep_c_sequential_weighted_kde/median.zip": {
+      "bytes": 19962,
+      "sha256": "8219f55b1cc3ab81a9479cbbc49c3cd6965db749790bbc59bf9016eb856e83c6"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/saved_models/sep_c_sequential_weighted_kde/seed_42.zip": {
+      "bytes": 20361,
+      "sha256": "d065581aa52a3beb63ef6402a0ebfeb76ab91e89b9859970dc579c05a665cf01"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/saved_models/sep_c_sequential_weighted_kde/seed_43.zip": {
+      "bytes": 19962,
+      "sha256": "8219f55b1cc3ab81a9479cbbc49c3cd6965db749790bbc59bf9016eb856e83c6"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/saved_models/sep_c_sequential_weighted_kde/seed_44.zip": {
+      "bytes": 20210,
+      "sha256": "da1aad2ab29e23d1856259e4d25e2a10925d5fc3ab91dc5c4abc1a34e105ef7a"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/saved_models/sep_c_sequential_weighted_kde/seed_45.zip": {
+      "bytes": 20196,
+      "sha256": "85dc27258035e0cd08cf724e9136358dea005dda2e12bb8d7f50c62dc6402b9e"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/saved_models/sep_c_sequential_weighted_kde/seed_46.zip": {
+      "bytes": 20204,
+      "sha256": "7715aafb48ac4b277af677ae3fe4d05be834ec43eada6f184f21391ec766cd9b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/saved_results/sep_c_median_rare_error_report.txt": {
+      "bytes": 3233,
+      "sha256": "01218901394cfb65574ab977f38119bb0107837ea67f9d30ca5e150ab5020e0d"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/saved_results/sep_c_sequential_weighted_kde.json": {
+      "bytes": 23031,
+      "sha256": "19fed8d5a452a4dcacebb661b7251d57cac908e6cbb3daebb9713c5251ddc43c"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/saved_results/sep_c_sequential_weighted_kde_expert_1_vs_2.txt": {
+      "bytes": 21252,
+      "sha256": "02df241a7ac9548a7cc2fcb0b7443165c935636365d2a6d3b8a199b1afd49390"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/sep_10mev_testing_pseudo_labeled.csv": {
+      "bytes": 177163,
+      "sha256": "736f2e0eaf86d0ef7460fdd8d5638edd4ad217180cabe10e99abad707a434bc7"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/sep_10mev_training_pseudo_labeled.csv": {
+      "bytes": 353132,
+      "sha256": "ed88c6c7ad915ba428555423382b1d91c173450ef0e7305beb30514758f50432"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/sep_c_capture.py": {
+      "bytes": 18734,
+      "sha256": "9821f1300a4ec09f339fda01a3974ea018e638eb323be90747f46fe9063bb6d0"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/sep_c_experiment.py": {
+      "bytes": 6443,
+      "sha256": "348da67c5c405837f34a1992c6298d897f35860c777d0b8c94c785549e48f71b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/sep_c_kde.py": {
+      "bytes": 5878,
+      "sha256": "82db8a850a06c5fa16ce18cba38a9d99369e4bcdcd4f040317a3669c0a294c4d"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/sep_c_metrics.py": {
+      "bytes": 1526,
+      "sha256": "a6047600e9eff7df0c698948b9b4f04167f4cdb50b66ef1bbbc4f105e311d52f"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/sep_c_models.py": {
+      "bytes": 9885,
+      "sha256": "040b7662205dd6469cf8e4024669ce71e1a95327089f2c98e16f559f59239b33"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/sep_c_settings.py": {
+      "bytes": 2704,
+      "sha256": "0bdfe607db9e6a42c0d6ff09f050c38f9adf899db9e3b570078fd6b50cf9952b"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/sep_c_training.py": {
+      "bytes": 11829,
+      "sha256": "7367c89990011de64f0e53795f3bd0b2c7f93b72abc5890160ffd3241eb8be9d"
+    },
+    "development-tests/11-2026/11-29-2026-Dan/sequential_weighted_kde_ensemble_runner_sep_c.py": {
+      "bytes": 1053,
+      "sha256": "d05d02812227dbc8c107733ce778baa47822113749ca03a44181cc2df6d5d939"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T044635_732468Z/fold_1/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 63600,
+      "sha256": "b37aeb3d49e5c92501cf8e9e97b875210300e5c0d14383eb4c37226a6fe5f628"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T044635_732468Z/fold_1/expert_1/epoch_losses.csv": {
+      "bytes": 132827,
+      "sha256": "6464af1cb3581ca779e9df9906a0cc103077b845be23e7944bc57b8c0366f017"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T044635_732468Z/original_median.zip": {
+      "bytes": 182482,
+      "sha256": "c747eac5e4bc063128dbf5b3604201372fec74ccaef80ea9f662f326e409f285"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T044635_732468Z/source_hashes.json": {
+      "bytes": 2096,
+      "sha256": "0b590e57d40116a7d65a6d3b91456817543583ce74cbca347d2f118e986db450"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/best_epoch_losses.csv": {
+      "bytes": 7408,
+      "sha256": "1aa9937b778bec72ad2a592c6c315bad1b08c4c2d31471f44d6765b66a53daeb"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/diagnostic.json": {
+      "bytes": 3287,
+      "sha256": "96876b5480170384a7b0f601d09e6bebb78b9b957bcac773d13fb3797ff7caf2"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/diagnostic_density_2.npz": {
+      "bytes": 437992,
+      "sha256": "151a52156ced9c9d53ef13e27104611c7031d5d73d0aafe86588c6b7efd39766"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/diagnostic_expert_2.keras": {
+      "bytes": 77180,
+      "sha256": "0d4c185706dfdf3598689733d331a8bf42bac6bf1e3eb3afbea4aa735bf2d1bd"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_1/density.npz": {
+      "bytes": 119143,
+      "sha256": "1dede44e3563445e29a8e158b544639d2c23442e50ba0acd32fa922cd8b1cc51"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 63600,
+      "sha256": "b37aeb3d49e5c92501cf8e9e97b875210300e5c0d14383eb4c37226a6fe5f628"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_1/epoch_losses.csv": {
+      "bytes": 328338,
+      "sha256": "0300072c8309baaad85525cbe02780cdb6b3f1d17497c2aa37b854633f384d9e"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_1/expert.keras": {
+      "bytes": 77174,
+      "sha256": "31cc4cbe7fb3bb5ede6442c51d90f1fe6c170fb8e54d961d0f3e701ab81a62d9"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_1/samples.npz": {
+      "bytes": 612744,
+      "sha256": "7e400f578f3267a6cfc1daa35d01966bbb34782ca9c36a0f8d8ef59ed863bb07"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_1/selection.json": {
+      "bytes": 79,
+      "sha256": "dfe3a238fcca28e1571d84dadc1c57e76ad722420ebba8f11d83660c1a767c20"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_2/density.npz": {
+      "bytes": 354883,
+      "sha256": "3dc825929632da4ba5b7a18de299a4c4e0d68f6a66fe45ce4965cfd9f31cfe3d"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 63600,
+      "sha256": "4351bb52ac1452819b0b7e9c3ba80666629b5036dd1d3bd63b8112382ab6d5fb"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_2/epoch_losses.csv": {
+      "bytes": 233436,
+      "sha256": "adf7ff1a0fc0c6dd17a7972183f91ad604592e328669a9841ad6ff2679eefa0e"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_2/expert.keras": {
+      "bytes": 77174,
+      "sha256": "8cb38deea55200c0ed8c6b76c9dd3bf1ddc83133ce04eac49092436ed94a5692"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_2/samples.npz": {
+      "bytes": 837761,
+      "sha256": "dfca984c8c7051dbe20633501db69271984e822af31c5de02f3c897c358762d0"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_1/expert_2/selection.json": {
+      "bytes": 79,
+      "sha256": "aa2272dbb210a2367a3add6577c21c05602f5eb8f1bb1284b8c8276302b8694d"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_1/density.npz": {
+      "bytes": 119300,
+      "sha256": "9506ac8c81cd1137354b88be0540e34cd74e2514ed40907be7ed1b7c8d59821c"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 63600,
+      "sha256": "b37aeb3d49e5c92501cf8e9e97b875210300e5c0d14383eb4c37226a6fe5f628"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_1/epoch_losses.csv": {
+      "bytes": 83014,
+      "sha256": "9118defe1f659b42a1ae474b261f2a24cd0acf9e62872533b611295744028704"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_1/expert.keras": {
+      "bytes": 77174,
+      "sha256": "6c957f233cd0a5ac1c00c0e5782546c02b4e10d5b29b0934cc3a71c5d3247bd2"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_1/samples.npz": {
+      "bytes": 612042,
+      "sha256": "8da95eb1e6a768dc37f8a3b77d8b9549a22330546cf495259f5ad0ae5acc5179"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_1/selection.json": {
+      "bytes": 78,
+      "sha256": "5df345a779937e946e202a953852115af3b03e3a1d415eb4513c16843cfd07e4"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_2/density.npz": {
+      "bytes": 355379,
+      "sha256": "466ac7aaa25bf908d5a187c5d796f6048580f7c2ee523078f9c86ead48dce320"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 63600,
+      "sha256": "c54dbbd6c5fd413988a3f361eb4d80c9f2dffd8cd01ecd658d4d2edaf0d0eb39"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_2/epoch_losses.csv": {
+      "bytes": 323950,
+      "sha256": "129df3da48121758fb2dbf5fca509524c59607f87d64b272e277e78766423682"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_2/expert.keras": {
+      "bytes": 77174,
+      "sha256": "f1a4b7a3bd17a3254e6d559aff4b00b470f2ea62fb07870ec3c7ae6e642d13a0"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_2/samples.npz": {
+      "bytes": 836824,
+      "sha256": "6ae78ad68d218ef1497195bc1117c4a858fb275b2b09fcd6b60c86ec4c30405f"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_2/expert_2/selection.json": {
+      "bytes": 79,
+      "sha256": "f33cb120d6814e44478ff8eef3a85bff5420f5417f33042d0745a3532a8c8c7e"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_1/density.npz": {
+      "bytes": 119182,
+      "sha256": "d823540fe4264dbbd09c5e4c34f9022b09cdcd81bbc0fbdb272e149ff25a8339"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 63592,
+      "sha256": "3328a3e275cf436c30325531768ddac039b9e027e5d7740590627a16ae50ef76"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_1/epoch_losses.csv": {
+      "bytes": 164440,
+      "sha256": "3ea492e6f556fd17b2e3020a2dbedc0345b3da8fa3347902b0da3e7973fbea44"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_1/expert.keras": {
+      "bytes": 77174,
+      "sha256": "d52bd682cde57daf6c254199fa043277a8739726b629d5c7b0030df072faba6d"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_1/samples.npz": {
+      "bytes": 598678,
+      "sha256": "503412a0da2a3a8c697cba57684c2dc4cd7069e86a7aadd463bc6fc2bcb35efe"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_1/selection.json": {
+      "bytes": 79,
+      "sha256": "0a30479ffdfe95d19ebfd2cd91a282f57af04aef0d231853a1a038b9db93d07b"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_2/density.npz": {
+      "bytes": 350495,
+      "sha256": "310d8312fe837b390ad26513facd0e9ac4404b369c2062e42522a687c4c250c7"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 63592,
+      "sha256": "0bd4d6dabf2123b1307a2d2ff7ad26b1af08f52a7b8d745f153d5dfec0d515b2"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_2/epoch_losses.csv": {
+      "bytes": 283850,
+      "sha256": "7c894c1a3c9889d361aa8cd954b31233d13c201e4135943b45d013a3ce5fdd67"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_2/expert.keras": {
+      "bytes": 77174,
+      "sha256": "93abafe1a6ef8de532cf6d91427e200ea7835e5fdb351fba08cdc7c53ebc0e56"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_2/samples.npz": {
+      "bytes": 820293,
+      "sha256": "2e51abbc7fd4acf60444896ad9357fe29ac49c7a1417c8e371f943b57ca0dbac"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_3/expert_2/selection.json": {
+      "bytes": 79,
+      "sha256": "fb3ea4e38b32371d8337ac1fc3433191e35b4482be82b574acdb75fe6b42e011"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_1/density.npz": {
+      "bytes": 119221,
+      "sha256": "4daa5eba9f30891ede37a6bc8526f22ebb54bc54b9a79037c37dd6e23c2fd874"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 63592,
+      "sha256": "3328a3e275cf436c30325531768ddac039b9e027e5d7740590627a16ae50ef76"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_1/epoch_losses.csv": {
+      "bytes": 130117,
+      "sha256": "8b3c4f3f24f39e6af0d1d9e6d60a7d3b59e9f62a66de7154ee40858d344f8330"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_1/expert.keras": {
+      "bytes": 77174,
+      "sha256": "baea6137a0bc191e13d91a853cf552bcbbb472ef4bc6d83d41d8e8a1c48be28a"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_1/samples.npz": {
+      "bytes": 612902,
+      "sha256": "852b0b573b5199c6604615f60843435b5581a50ee6fa96c0887a20d273dd44a4"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_1/selection.json": {
+      "bytes": 78,
+      "sha256": "1bac4cc0a5b3759ad8b23b5f05db0a60f12b75c637d06c27bd02fd073d03ea52"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_2/density.npz": {
+      "bytes": 355083,
+      "sha256": "e25b25e6f53e43bf710711c38b2bb6f983b3d6ba02805df165c506fc13aa103a"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 63592,
+      "sha256": "258a28eba7bb8f28e019e4504039914c3272c0922991431b6586ff0c5ca1f97e"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_2/epoch_losses.csv": {
+      "bytes": 181098,
+      "sha256": "2bbaba059bc062056a3e4f3c94976b6c5b5893b2f9a7c303e7439ec4c650b5b9"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_2/expert.keras": {
+      "bytes": 77174,
+      "sha256": "395193c21931215ebb944058fd50daf14e60b37d65b41df0a9386aaafcd1c63e"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_2/samples.npz": {
+      "bytes": 838883,
+      "sha256": "7a4a80e15a50b43218874ec7265ceebf46c60b7acd1d008116a84bf6124a138f"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_4/expert_2/selection.json": {
+      "bytes": 79,
+      "sha256": "f1a179555e380f2c35667db9772acb134a15b6a82cb5078075e1b819f1a8c96c"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_1/density.npz": {
+      "bytes": 119133,
+      "sha256": "82f7e66b368053e80007510348558d4fe76a5e4f682aea606811b347176d01ea"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_1/diagnostic_validation_weights.npy": {
+      "bytes": 63592,
+      "sha256": "3328a3e275cf436c30325531768ddac039b9e027e5d7740590627a16ae50ef76"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_1/epoch_losses.csv": {
+      "bytes": 271353,
+      "sha256": "828981a2658167392006e681fa7510454ca355af5c8208d500d43a097659973c"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_1/expert.keras": {
+      "bytes": 77174,
+      "sha256": "4fcb860a8da65d8a6f4ded9633bfb4c145e823f3e8cfb383181da9bebc724f5a"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_1/samples.npz": {
+      "bytes": 605848,
+      "sha256": "23eb0b6f0c4bcd03088ce93fb5484d3391347bc9f6a1d6270ecc9d7002f6976c"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_1/selection.json": {
+      "bytes": 79,
+      "sha256": "a87f9dad45080a22d8d133f4665000dab0a417b26a06d72c811ce36abe205211"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_2/density.npz": {
+      "bytes": 354807,
+      "sha256": "d49ae21938e8a6a16e1162f49d8daa921a2a8476a37b652c58cc560249126c66"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_2/diagnostic_validation_weights.npy": {
+      "bytes": 63592,
+      "sha256": "2e4358b0862a650420c983d81a0de2ae1aeb0d5e7abc79a20aab5457c712c85b"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_2/epoch_losses.csv": {
+      "bytes": 346664,
+      "sha256": "76fa361469ddfd7ac3d3388cab1b370f0ceee49a19188fe85f02e61ed8662d4a"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_2/expert.keras": {
+      "bytes": 77174,
+      "sha256": "e6cff1e16d320c6fae324920df74136ff54bde0563483deb3bca8a2b62f1bc33"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_2/samples.npz": {
+      "bytes": 810980,
+      "sha256": "c10e681d70b564ed855c82dbb648cbd5a49274f64c232815d2c586f1323b9f70"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/fold_5/expert_2/selection.json": {
+      "bytes": 79,
+      "sha256": "e2649032cc6d601e1a1a6e4be5e75dfa2381141b517d99f828a0f6f92aeaf1ea"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/oof_predictions.csv": {
+      "bytes": 10080573,
+      "sha256": "53c862eef24b3565cc2447ea48128f90e9e5f9ba4e5fbf0043e46892c4e033c4"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/original_median.zip": {
+      "bytes": 182482,
+      "sha256": "c747eac5e4bc063128dbf5b3604201372fec74ccaef80ea9f662f326e409f285"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/refit_epoch_losses.csv": {
+      "bytes": 107549,
+      "sha256": "c609a67ee4d26a7e515182a42e76ff6841ad65f0831c80b2b42e98be0bc6023d"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/refit_training_weights.npz": {
+      "bytes": 421883,
+      "sha256": "b9f80403b4fd6484702faf1f966547b03b8a813b9e9fc3fb62f806248a7bc469"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/source_hashes.json": {
+      "bytes": 2096,
+      "sha256": "0b590e57d40116a7d65a6d3b91456817543583ce74cbca347d2f118e986db450"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/test_predictions.csv": {
+      "bytes": 1887774,
+      "sha256": "f0b4194d26bdb5941ba6ce451e9664ebfe81e2f7cca7a91dae2defca279eaf13"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/diagnostics/sep_e_sequential_weighted_kde/median_45_20261208T045110_271090Z/training_predictions.csv": {
+      "bytes": 9923678,
+      "sha256": "fd844c6e11fe0ec9f7c159325d061c5e23826bfab4177655cda15edad54d776b"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/README.md": {
+      "bytes": 14597,
+      "sha256": "219af96e3e286438750fc9284b5fc4e5578be9a5a8a08d7d08c549462a517b11"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/requirements.txt": {
+      "bytes": 161,
+      "sha256": "b3b89da1867130d30e92624bad4792a7c742776edb595a4f04b0e25eaf910d5d"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_models/sep_e_sequential_weighted_kde/median.zip": {
+      "bytes": 182482,
+      "sha256": "c747eac5e4bc063128dbf5b3604201372fec74ccaef80ea9f662f326e409f285"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_models/sep_e_sequential_weighted_kde/seed_42.zip": {
+      "bytes": 2233754,
+      "sha256": "dfa3d75728ceb9fe55800501baeb4c0a5d986100120e8a29151e236650f11a67"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_models/sep_e_sequential_weighted_kde/seed_43.zip": {
+      "bytes": 183968,
+      "sha256": "c67f9bf6a65919dd5658ccff02f468af8d08dbf1d903c443a4a8c81fa0483bec"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_models/sep_e_sequential_weighted_kde/seed_44.zip": {
+      "bytes": 2219300,
+      "sha256": "12719279dc8465c4a34eac27da639479d10d75913e2ccdf90f1450aed57f7ed5"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_models/sep_e_sequential_weighted_kde/seed_45.zip": {
+      "bytes": 182482,
+      "sha256": "c747eac5e4bc063128dbf5b3604201372fec74ccaef80ea9f662f326e409f285"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_models/sep_e_sequential_weighted_kde/seed_46.zip": {
+      "bytes": 184190,
+      "sha256": "b3a9083f4104b791dc70fd75decf038faf1981f37066142f57fd91dd8ca21ff5"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_median_rare_error_report.txt": {
+      "bytes": 3233,
+      "sha256": "59a17960807d5845c065ae842a92d8ab16dc34bc76fc53a334c2dc05d0c7a351"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_rare_error_evaluation.log": {
+      "bytes": 24179,
+      "sha256": "9b435fc0b9c07d53461e245a555b5e9409d33d166941b6043324e06ddaff20fd"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde.json": {
+      "bytes": 31879,
+      "sha256": "a124ec9e89c9117ee93cc5a0d518d9aa0f338d2d3951ec119096266730d3a8ce"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_42/expert_1_vs_2_summary.csv": {
+      "bytes": 924,
+      "sha256": "4c35e4a26c7ff20fa43e3a244535cb24c09c4d40687c742a7baa60ef62b2f5c7"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_42/summary.json": {
+      "bytes": 3145,
+      "sha256": "1f1206797826d00df65fd8816f4650ce3d92687c3597622a89301e37e967c580"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_42/test_predictions.csv": {
+      "bytes": 5217812,
+      "sha256": "edc5f8264070d11731ecaea7fb0feccfc96f5f9b511ca3285db4883ae1938537"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_42/top_rare_expert_details.csv": {
+      "bytes": 5494,
+      "sha256": "f1202dd247eadc533bd30e538dffec0f5e03083b124577da069e697026d36645"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_42/top_rare_test_errors.csv": {
+      "bytes": 6959,
+      "sha256": "98b60074647d973ef9aac4d29725f320f7bfb380a3d8ac704fec9fde847dda0f"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_42/top_rare_training_errors.csv": {
+      "bytes": 570,
+      "sha256": "a60664609b20c2ff6a70bc2ce4479b25d49b30f47ac158e99f4f8165d502b0e0"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_44/expert_1_vs_2_summary.csv": {
+      "bytes": 929,
+      "sha256": "bc0217ca7cf8f431c5e2a989711ad8d621034f987e1e826822488b671d1d7b93"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_44/summary.json": {
+      "bytes": 3141,
+      "sha256": "9a56b694e3131fe9251646c0d6ebd7c41229f053e25e8dcd0a734a0b3cc87edd"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_44/test_predictions.csv": {
+      "bytes": 5769358,
+      "sha256": "458e34bcb2071d2d82f6ace0b423fd08207103b43545ffb57dd8f8808f0384b8"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_44/top_rare_expert_details.csv": {
+      "bytes": 5669,
+      "sha256": "44e48698994ad50b211f3a5bb06c843cfe0737e135916ae1ed9f9ff1b856e3ec"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_44/top_rare_test_errors.csv": {
+      "bytes": 7278,
+      "sha256": "a07f5e2dc517b00c18e6951bfe0419667fd2f28f30d099e41c88ff98616f82d7"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_diagnostics/seed_44/top_rare_training_errors.csv": {
+      "bytes": 563,
+      "sha256": "ace39933c59792bb7f253a219215dfd66eb7750a24b2961dffc145bd1bc95c3d"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/saved_results/sep_e_sequential_weighted_kde_expert_1_vs_2.txt": {
+      "bytes": 21195,
+      "sha256": "78aa31ac6e1a263aead891d65dec6b91137aec475db61b7badd610ebb2148a97"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sep_e_capture.py": {
+      "bytes": 18417,
+      "sha256": "f66c0c4d86063bfe6e7dd169f04be15397b716673167c575459c04454f06a909"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sep_e_diagnostics.py": {
+      "bytes": 11782,
+      "sha256": "2018e22b243edc13065f89e4d6fa7cdfa89fd222e8b1237cfd40d50f29f0dcdf"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sep_e_experiment.py": {
+      "bytes": 7400,
+      "sha256": "53891b0817bd6260c00158cd784ce8373512ff44e9625f755b19f664e2b16d3c"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sep_e_kde.py": {
+      "bytes": 5878,
+      "sha256": "82db8a850a06c5fa16ce18cba38a9d99369e4bcdcd4f040317a3669c0a294c4d"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sep_e_log_normalized_test.csv": {
+      "bytes": 26020485,
+      "sha256": "490ae3993ec2f7e95d1545566249a16ecea080d2757ecc3fe0dcc2f1de2a9d49"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sep_e_log_normalized_training.csv": {
+      "bytes": 96954194,
+      "sha256": "84bf684894f1fb8d4c66ed0c86c5edc2570ea4c3fab1f98208fb716847a576b9"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sep_e_log_normalized_validation.csv": {
+      "bytes": 27954487,
+      "sha256": "4b6cafbaef80b39b30c001865cec9de1fa5a00168b1f970a42468618db862170"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sep_e_metrics.py": {
+      "bytes": 1526,
+      "sha256": "a6047600e9eff7df0c698948b9b4f04167f4cdb50b66ef1bbbc4f105e311d52f"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sep_e_models.py": {
+      "bytes": 9885,
+      "sha256": "57524473bd7a5f5051b4d4eaad7e25aa0585ecc9cd40c894c4744952f5bcffb8"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sep_e_settings.py": {
+      "bytes": 3328,
+      "sha256": "917eaaf072a03e95186603e74ac5b9e3929e690fc7f477bf6f2e95d28cabf4f4"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sep_e_training.py": {
+      "bytes": 11829,
+      "sha256": "edccd5962684b17e349e7b4e8832f3b4882d0e86da4cf252de19dad256bcf2b6"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/sequential_weighted_kde_ensemble_runner_sep_e.py": {
+      "bytes": 1174,
+      "sha256": "aa548e53c643228a7f0e07841253fa747aacca32e5c09dbd1df2ccbf4a5fd999"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/test_second_expert_capture.py": {
+      "bytes": 9978,
+      "sha256": "fd304b24f2194bfc2ad69de9f1710b092489665d338cf4b939e9f69868ea9749"
+    },
+    "development-tests/11-2026/11-30-2026-Dan/test_sep_e_diagnostics.py": {
+      "bytes": 5054,
+      "sha256": "004d934cdda9192b821a999642573121e5afad475c57511a4b399cab1750b628"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/more_runner_sep_c.py": {
+      "bytes": 1214,
+      "sha256": "3429630fa0f48109c13c4d1c61657b835b3d8c6629aed74fdd31573fe5a9016f"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/more_runner_sep_c_kde.py": {
+      "bytes": 1283,
+      "sha256": "7519fd5a7188f329fb8b9a9719d23cc948f136d69ef9e60b723eb95538548156"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/more_runner_sep_c_kde_common_only.py": {
+      "bytes": 1319,
+      "sha256": "4100c503ec6a4fe2f0b78f1886f9a760d8569a05ee182dfce217cefb8971ea1d"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/README.md": {
+      "bytes": 12095,
+      "sha256": "79b2a5291b8a681db3746ea5b542b02bbc223f1c1ccd3c471a3269f816f8aa9a"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/requirements.txt": {
+      "bytes": 155,
+      "sha256": "2e032cfbb0c7950d9865612b0e550931279263af431019cdc14f0bcb91533234"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/median.zip": {
+      "bytes": 23588,
+      "sha256": "43c69f966ea0b82d0b3d4c3dfcd7a4ca1ae3a6429d157a51eba9040d547b36be"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/median_merged.keras": {
+      "bytes": 31358,
+      "sha256": "41ed65a1dd0a15cc9177b98e9850d9ff1877a09dee562924f6bd934c4573f22b"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_42.zip": {
+      "bytes": 22609,
+      "sha256": "b3ea04985b913bf6b6c66eba8ffdd3a618d90b61026b1a06f82b552772520333"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_42_merged.keras": {
+      "bytes": 31358,
+      "sha256": "a0c124472f3c21dc462b8c9fa167a8de3607131c0a56c55e84c0f20330f7b478"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_43.zip": {
+      "bytes": 36446,
+      "sha256": "7ae26216ea8127950b671ec9c07b8e65a2c59dcdf81e2c1954e3c0cb0d3d8135"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_43_merged.keras": {
+      "bytes": 31358,
+      "sha256": "db30571e3edbbd2218b58470b93514580e05ea1630110ec3640bc9fd602ce6e3"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_44.zip": {
+      "bytes": 47891,
+      "sha256": "c475cb441993e88d9f6d89ea55f3985ef7e90231b175d076c7d66dd8048bd657"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_44_merged.keras": {
+      "bytes": 31358,
+      "sha256": "1113f68fbefd2c0f28f5bdc07b75cd595584bbed5c7bad3d7ed1acfb497f2cf9"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_45.zip": {
+      "bytes": 26720,
+      "sha256": "9d5222a879ae0b8162a2f83996b4a409313392fd25e2344453469c889a4095e1"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_45_merged.keras": {
+      "bytes": 31358,
+      "sha256": "9618e913e7b0bb2f7289e6985cb39324c19a68bb8912f99b8d6eb4ed5a449938"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_46.zip": {
+      "bytes": 23588,
+      "sha256": "43c69f966ea0b82d0b3d4c3dfcd7a4ca1ae3a6429d157a51eba9040d547b36be"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_46_merged.keras": {
+      "bytes": 31358,
+      "sha256": "41ed65a1dd0a15cc9177b98e9850d9ff1877a09dee562924f6bd934c4573f22b"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/median.zip": {
+      "bytes": 28705,
+      "sha256": "d72d141aa502f36cab1b6064682d051cdae9748ac4c382e08387896bbb0d25a6"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/median_merged.keras": {
+      "bytes": 31358,
+      "sha256": "4a5a053e2d792605f9decded8cc9610778e3b0647b41180e6fd161e73ebe9cd1"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/seed_42.zip": {
+      "bytes": 28705,
+      "sha256": "d72d141aa502f36cab1b6064682d051cdae9748ac4c382e08387896bbb0d25a6"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/seed_42_merged.keras": {
+      "bytes": 31358,
+      "sha256": "4a5a053e2d792605f9decded8cc9610778e3b0647b41180e6fd161e73ebe9cd1"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/seed_43.zip": {
+      "bytes": 47798,
+      "sha256": "aa5c6a17b3953bc3bf95ba9e2f1a14060f242fd12d66d6ca7904050b4ce1ecd5"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/seed_43_merged.keras": {
+      "bytes": 31358,
+      "sha256": "0388fe0b463afbd85215ccf71a4e17d71a5df612af8f6c0585ce02357064ccfe"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/seed_44.zip": {
+      "bytes": 74384,
+      "sha256": "837699c7c3a85f2c51fa0571c7b409125ec4189de4d2e7cebfc446b15913472e"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/seed_44_merged.keras": {
+      "bytes": 31358,
+      "sha256": "c43afa9204e423b9fefad4081e29b605d8a85b4877307a6abbd821af8f0488cc"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/seed_45.zip": {
+      "bytes": 33114,
+      "sha256": "0049877a39c116e92dfdf0ef87d830fd4ead791fe19f306fb294d0778e21eb5a"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/seed_45_merged.keras": {
+      "bytes": 31358,
+      "sha256": "99787a3717e0ee94bd3354a2a3db9675062a24a047fce91cc8f36875c5a19052"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/seed_46.zip": {
+      "bytes": 32104,
+      "sha256": "2a7145884b9514438ad1f107d404f26145cf7a4098e4b96aed421f4d38e25f1b"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/decomposed/seed_46_merged.keras": {
+      "bytes": 31358,
+      "sha256": "36c6b659a62fc306346a0a2214cee0ea5f7eabbeda41d29e8a595210ae7fd372"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/median.zip": {
+      "bytes": 102579,
+      "sha256": "6d3f85f624bf468c6f81675e4be99bafbc3dbc8e1681562cd3441c6e0db224b8"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/median_merged.keras": {
+      "bytes": 31358,
+      "sha256": "0076a159771a83af75f812b1c70dd85a3b95e809e88eaef5543fc4052e52995a"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_42.zip": {
+      "bytes": 39540,
+      "sha256": "1d0d818edde279012829bc041c61d647d7315a884a91da3ddc51f53c75eb6293"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_42_merged.keras": {
+      "bytes": 31358,
+      "sha256": "4e7119ca1ba849f2669e1d07b37396a9e7822e77968ce213ae05e9ebbb5a4dd4"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_43.zip": {
+      "bytes": 55146,
+      "sha256": "1e78a61418536e674dffda45bd46a56e1863138887fb31405d202d8614ec066d"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_43_merged.keras": {
+      "bytes": 31358,
+      "sha256": "a331cf3384a58a729184df190c8b6406a6e35c98c67490be1b561640c0aaad7b"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_44.zip": {
+      "bytes": 102579,
+      "sha256": "6d3f85f624bf468c6f81675e4be99bafbc3dbc8e1681562cd3441c6e0db224b8"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_44_merged.keras": {
+      "bytes": 31358,
+      "sha256": "0076a159771a83af75f812b1c70dd85a3b95e809e88eaef5543fc4052e52995a"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_45.zip": {
+      "bytes": 44964,
+      "sha256": "b08daad358083dfb5c716e61acc5c6ab5dcb22801f33c999510a42999172ddd5"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_45_merged.keras": {
+      "bytes": 31358,
+      "sha256": "b75dbb1c91cdc5c8b90422a37f0dbe44d757a57ea66c81ab171cb6f08c9e4e4a"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_46.zip": {
+      "bytes": 44961,
+      "sha256": "a3583252967a2906fcd51cc78cb10f20309bcecc253b92a7655b8115c25dcc2d"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_46_merged.keras": {
+      "bytes": 31358,
+      "sha256": "02ca12222c90d9b600a7c249196cc13dfbab66995caa8103e94217467675171b"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/median.zip": {
+      "bytes": 49310,
+      "sha256": "5fc27b68c2dc35b0d8213f0df5233c7e9f362c115362cec9c4ca87d4acfb0af9"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/median_merged.keras": {
+      "bytes": 31358,
+      "sha256": "8c7f60d82004a16fe008950c3a98ec9efe7306cbb65310423752d858d8b2250a"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_42.zip": {
+      "bytes": 49310,
+      "sha256": "5fc27b68c2dc35b0d8213f0df5233c7e9f362c115362cec9c4ca87d4acfb0af9"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_42_merged.keras": {
+      "bytes": 31358,
+      "sha256": "8c7f60d82004a16fe008950c3a98ec9efe7306cbb65310423752d858d8b2250a"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_43.zip": {
+      "bytes": 93986,
+      "sha256": "31f60de3736f56298c273adba9475587d73eeb3284734a36aaed4cb707a0246c"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_43_merged.keras": {
+      "bytes": 31358,
+      "sha256": "7d5ee2ef17ed70f0abd642ab2f4564cc111dc7f26f27247ddbadfc0d1ef663cf"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_44.zip": {
+      "bytes": 129765,
+      "sha256": "0c6d75a8ddf82acba61063cd8ded0cc071929ed4c820f814deacba62989ca68e"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_44_merged.keras": {
+      "bytes": 31358,
+      "sha256": "08afd824454c28a3682ca813f5502bde17e2ccb12c8f067ebd50d463b9ce1618"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_45.zip": {
+      "bytes": 59258,
+      "sha256": "9fd872a45bc8c9024f17745504b6bf1917e28d9a3c951419c8a00b842ccded8b"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_45_merged.keras": {
+      "bytes": 31358,
+      "sha256": "96c78e457ac9bd70006369caf69ca4b61df0be2d9b5f00bc7060dec4c675ed24"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_46.zip": {
+      "bytes": 55069,
+      "sha256": "ba80ec9feaee42f883ce6b356f6de8ad26ab80ff9740c28f144730c7907535bb"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_46_merged.keras": {
+      "bytes": 31358,
+      "sha256": "0aea1c2a2ce1eccf74c791f26e9e58e9ad1f6188aae987d6d55b4fbe35dff470"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/median.zip": {
+      "bytes": 122289,
+      "sha256": "cea9abc52e282f45535fdafcd8e4387da6013b5466ca99f78c4a7484d6bd1f7a"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/median_merged.keras": {
+      "bytes": 31358,
+      "sha256": "652e17a9368efcddebf5d285681efdc777cb9132813b54937fb4754cb9979374"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_42.zip": {
+      "bytes": 49272,
+      "sha256": "647d02a0922c6cf83fdf8e6bd3f4d11d4faf4f230f79d857c2ebcf5d4b26c052"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_42_merged.keras": {
+      "bytes": 31358,
+      "sha256": "c0e3524a21ade8422e02f0af79df71e23cfee87933c83d786700b16d2c4bf2c8"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_43.zip": {
+      "bytes": 64067,
+      "sha256": "0c258caff8d70e420a636930fd2fe57549486c76a18f3404edb2cfa877b4851f"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_43_merged.keras": {
+      "bytes": 31358,
+      "sha256": "49503092c338591ff27190c19640f7997ca57816d01d052d5099b97533b88dde"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_44.zip": {
+      "bytes": 122289,
+      "sha256": "cea9abc52e282f45535fdafcd8e4387da6013b5466ca99f78c4a7484d6bd1f7a"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_44_merged.keras": {
+      "bytes": 31358,
+      "sha256": "652e17a9368efcddebf5d285681efdc777cb9132813b54937fb4754cb9979374"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_45.zip": {
+      "bytes": 76614,
+      "sha256": "26209b95811f44e63ed7c933111dcd67277c1f7d00231c7f3610ca9ed30f1a37"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_45_merged.keras": {
+      "bytes": 31358,
+      "sha256": "8cc443df99a82771750a5d7d4052e0face030284ab598ebbe8767c1f50e29196"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_46.zip": {
+      "bytes": 55284,
+      "sha256": "30b4e3730e24941fdf80e0547e33668deb99d562accb9e28625cf4f8190f7c1a"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_46_merged.keras": {
+      "bytes": 31358,
+      "sha256": "32807b49296693e50174922ff09262a81bc3413646981b7bbf3c4b13c4cf0c06"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more.json": {
+      "bytes": 3947634,
+      "sha256": "4e27eef98ad63e39c4b163e359f671471b05920d8b2040784b60f241540b324d"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde.json": {
+      "bytes": 1793515,
+      "sha256": "531c893f336936546f1a024e30774fbc32291b0d8c32b850f0535cefe6071504"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde.txt": {
+      "bytes": 8212,
+      "sha256": "e2aa623c084319c6b21bb0093db2d845808fa7a60e79dd9a47428ade2ac87f76"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only.json": {
+      "bytes": 1703606,
+      "sha256": "b6c43ccf7f30ca17983a62c479ad23d3621df2a3d0013ebc1da0eec52db4cdf9"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only.txt": {
+      "bytes": 8225,
+      "sha256": "988bc04e7fd5fea11b2abe62e3ad82ec7233136ba18010e4f163ad4c7f0b5114"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_folds.csv": {
+      "bytes": 303,
+      "sha256": "550db8d2c8ed7c9651fb91eec50bf6589df7e9d8453b826a84f5628d05eb8338"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_test_effects.csv": {
+      "bytes": 382,
+      "sha256": "44a639793e2acea7f370eed68fe736f145b961d4c45b4cb8b1b3829b172d413c"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_test_metrics.csv": {
+      "bytes": 278,
+      "sha256": "ab6c783985f14b48a91f544f06f151793e057e337c834c518320e7139f97681f"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_test_predictions.csv": {
+      "bytes": 161795,
+      "sha256": "2077ad16ee04b17c6d08175243c5006d7c9963bfde2d09942f2f85f2b9a45716"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_test_top_rare_full.csv": {
+      "bytes": 1077,
+      "sha256": "85fb933d4b94aa44d428dacf5cb290ceef749df061b48d68c8dfdde9c5f9c9d6"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_test_top_rare_general.csv": {
+      "bytes": 1056,
+      "sha256": "119a94aef237c252a29d50495b66e199128633d8c0d195c89fcfac9fd502665b"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_training_effects.csv": {
+      "bytes": 386,
+      "sha256": "946dc67800b52082c2f73cf6abf02b61fb78b56263276b162729d632c9949e86"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_training_metrics.csv": {
+      "bytes": 279,
+      "sha256": "02db04f406439bb854cbb4b4489cbaf4c73d850e70c0001f2cf59941de980fad"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_training_predictions.csv": {
+      "bytes": 324028,
+      "sha256": "74aa59eb8e0a72e0eb1f010f5133a97bcef4c4a074282fd30deba2f9292a7e86"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_training_top_rare_full.csv": {
+      "bytes": 1059,
+      "sha256": "dd7ea8b00f4e85a3cca72a57319f410d0df11bdbc8a8218d679a68677246c45c"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_training_top_rare_general.csv": {
+      "bytes": 1054,
+      "sha256": "a3f9c7218a8c4cbca699defa3810b36784bb5e72d04b9694342c3e861a7eb0b6"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/more_training_weights.csv": {
+      "bytes": 154,
+      "sha256": "25f43eaf89d851c4a577bce4755dcd62a192b7af71045b11b0ffc33cee757509"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/seed_metrics.csv": {
+      "bytes": 1176,
+      "sha256": "f12327250120825ab30d89b3cca78b6207fc06670f9899835541badba1ddde35"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_common_only_tables/seed_summary.csv": {
+      "bytes": 650,
+      "sha256": "9863f941144942e5129800e659cb659f2e76703e3b1d68935c69c7a0dd85da2f"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_folds.csv": {
+      "bytes": 302,
+      "sha256": "04c9812e2b62789e52fa282a2cd843531bf6cc18264827f7405fbcf215de5307"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_test_effects.csv": {
+      "bytes": 399,
+      "sha256": "c4404092699ebe6f1cc855160d32e83e81baab81183a8e77f4954752c6c95e29"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_test_metrics.csv": {
+      "bytes": 278,
+      "sha256": "4b9aff27d740a6910be8697809979d353344a356af709faad0bb3896b8f5a10d"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_test_predictions.csv": {
+      "bytes": 160852,
+      "sha256": "33425b829faf54df262679b80ddfb7edeab06b16dd91e0abcdb7dfc64a011313"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_test_top_rare_full.csv": {
+      "bytes": 1202,
+      "sha256": "050d67b501d0d40114fb00c8ef8cb2dcfe2e0128a6455ceb116ac31cc0a040b0"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_test_top_rare_general.csv": {
+      "bytes": 1181,
+      "sha256": "d484d231e2daa9ba4223e3316d220fdb04ce701b708482766ab52bdb64608dd2"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_training_effects.csv": {
+      "bytes": 399,
+      "sha256": "110d7af79de69d66327551003b66ce4e3522f8f71bf5813e4bb36bc37023addf"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_training_metrics.csv": {
+      "bytes": 276,
+      "sha256": "91a16fb809ba0e24586d70e38c955b912853d572f3e02740db8dbc1ad5d5106c"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_training_predictions.csv": {
+      "bytes": 321828,
+      "sha256": "a8c6b572734e64e60793dfc01b7c6eb987afcbc2d0186c0a038912df8b8b6f9a"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_training_top_rare_full.csv": {
+      "bytes": 1192,
+      "sha256": "daa83cf749e43fac8ed3d38fadbaa368e747261c79a7762717d863155f12fd79"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_training_top_rare_general.csv": {
+      "bytes": 1184,
+      "sha256": "003258217bc6871907a196447808940a6a4ede0c8cafda6d8d27c261a93eb552"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/more_training_weights.csv": {
+      "bytes": 238,
+      "sha256": "1322d1e0f31b1df795daa11917bed99fb029bf4d4e06fa6ac6476e0f5f677978"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/seed_metrics.csv": {
+      "bytes": 1180,
+      "sha256": "aa82265697bc828b581f482c26db5b7200d910adbd4591252614c0e87616be38"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/saved_results/sep_c_more_kde_tables/seed_summary.csv": {
+      "bytes": 644,
+      "sha256": "db34b52c1b51845af29145f59619c31fc59f956e7880701e3146f9a8e7d50fc2"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/sep_10mev_testing_pseudo_labeled.csv": {
+      "bytes": 177163,
+      "sha256": "736f2e0eaf86d0ef7460fdd8d5638edd4ad217180cabe10e99abad707a434bc7"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/sep_10mev_training_pseudo_labeled.csv": {
+      "bytes": 353132,
+      "sha256": "ed88c6c7ad915ba428555423382b1d91c173450ef0e7305beb30514758f50432"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/sep_c_data.py": {
+      "bytes": 1931,
+      "sha256": "d87e80df43b1c56073f8cd78ca50fc7724ab5e3121712b4875143dc49634830f"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/sep_c_experiment.py": {
+      "bytes": 15057,
+      "sha256": "56a6b37616526b8b4171a192472c6cc2b4cb2f876175c7cddc9e8b1c7583d298"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/sep_c_metrics.py": {
+      "bytes": 7396,
+      "sha256": "019bb4e65ea136136f53cc1e353b242ea67babd17d8eb8c41b68fa795b99dde2"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/sep_c_models.py": {
+      "bytes": 11067,
+      "sha256": "4617d0c8e827230d2b0690f2925ba31675997d9b44eb5c13b713c1469a6e1e76"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/sep_c_settings.py": {
+      "bytes": 4152,
+      "sha256": "33b4a8e9c601ca563abf11a0f42388d67bfd8fcf51dc37c806076bff537befa5"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/sep_c_training.py": {
+      "bytes": 5729,
+      "sha256": "628da7fc9d77586d34caea1235e5403e08d65ef979030face55f433f8c213b49"
+    },
+    "development-tests/12-2026/12-1-2026-Dan/test_more.py": {
+      "bytes": 13528,
+      "sha256": "3f07b455b414036fa4f27f02db566796448b98720e5c5ae53c813dbbdb3ac875"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/gated-ensemble-classification-gate-sep-e-density-uncertainty.py": {
+      "bytes": 1675,
+      "sha256": "65f1cce1341d08bdb5d6a12a5ba2e286216ccab4264f18b70a39ed848dad296f"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/gated-ensemble-classification-gate-sep-e-uncertainty.py": {
+      "bytes": 1649,
+      "sha256": "0d7b7b0fa7be3b823ac8bea6c7bcb21b96add6a162a2b28546ea93bfac2040eb"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/gated-ensemble-regression-gate-sep-e-density-uncertainty-ensemble-pcc.py": {
+      "bytes": 1960,
+      "sha256": "9f6b3bbae05f6a9b441f0e4034f1c53e6306d25f4cce4223228de4ff80764ba5"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/gated-ensemble-regression-gate-sep-e-density-uncertainty.py": {
+      "bytes": 1666,
+      "sha256": "ce199a1495b0029f700b4928efcd8bb4f6cf918c159a946b67a5d68e2f1fbe77"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/gated-ensemble-regression-gate-sep-e-uncertainty.py": {
+      "bytes": 1640,
+      "sha256": "8bcb45ed48c348aa1caf807475b1536d8d8bc4e1fa8b00e738c0aa0f0e976b38"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/README.md": {
+      "bytes": 3933,
+      "sha256": "3d3fd2026cffb35263a4b05bab59a3c1b40e9e54d98e8a051aff51388851991a"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_density_uncertainty/common_expert.keras": {
+      "bytes": 88106,
+      "sha256": "560ecd361c021f0ecc400851e850188bd4ff984dacb5905084ad0e640d0b7fcc"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_density_uncertainty/ensemble.keras": {
+      "bytes": 1083797,
+      "sha256": "3b78b2800d7500a0ff453a8cef611c6821230948488a636b096f63c6a292da91"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_density_uncertainty/gate.keras": {
+      "bytes": 71169,
+      "sha256": "65f1ab400b3d0ef8fecb08c699bb822c4fff9d461d154b34cdd7482e6c87a68a"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_density_uncertainty/rare_expert.keras": {
+      "bytes": 88046,
+      "sha256": "33a8606dab0d0e5cc383067af554a99ff9ecb3f7126ddae0f935559a78aca5cf"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_uncertainty/common_expert.keras": {
+      "bytes": 88106,
+      "sha256": "174adc30e7f04717a2207b4edf8aadf326ae81702bc4c7058af148ff16ebdf6c"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_uncertainty/ensemble.keras": {
+      "bytes": 263688,
+      "sha256": "decf21936cd228d93ddeb041395bea7b414f10c245122664ee34f782e09c0736"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_uncertainty/gate.keras": {
+      "bytes": 71169,
+      "sha256": "1c74e542c2d1ddab676e13e84eab10777600316d32f23abc083f0a525f52c096"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_uncertainty/rare_expert.keras": {
+      "bytes": 88046,
+      "sha256": "b4faa37f3a11594f9008dfcc5c6869d3b67e918b87a87b0dd94f504930aaa7d8"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty/common_expert.keras": {
+      "bytes": 88105,
+      "sha256": "07e37a5f4ee5fe586e9ec300d95512c2b502bc82e4d5fc6685db3cc3479c6718"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty/ensemble.keras": {
+      "bytes": 1049934,
+      "sha256": "364857c1c50808c792597783ff44dec3575783e94b7419d937e849926fff1dad"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty/gate.keras": {
+      "bytes": 37228,
+      "sha256": "5be2b8309722a9ff7ec97cc1c19e5482e06765e6dab937958d26fa8daa8399df"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty/rare_expert.keras": {
+      "bytes": 88045,
+      "sha256": "f50bf730c1ee351563ffe742b724214a28bb2df222efa5190af22fbab6def5fe"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty_ensemble_pcc/common_expert.keras": {
+      "bytes": 88105,
+      "sha256": "31c9c92479f31d0c6c7b58ed3f0637d28d3a6be1ff0826b5c3c10b974037e634"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty_ensemble_pcc/ensemble.keras": {
+      "bytes": 1049934,
+      "sha256": "2f8132a95bbad535dab87c0fd9a211f346b30f347ce6c35ac960a7e56a00c695"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty_ensemble_pcc/gate.keras": {
+      "bytes": 37228,
+      "sha256": "0ce82fae57fbe6f5bfa3dbcb52863b6157506f9a4b190c5aecaccfee9eeda36e"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty_ensemble_pcc/rare_expert.keras": {
+      "bytes": 88045,
+      "sha256": "f9135b70c40b75ac20c9a1aa6da5061b9a988b460b64710c117bc8d2ae10e1d0"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty_ensemble_pcc/training_objective.json": {
+      "bytes": 235,
+      "sha256": "e47efe76198102475a1061bcf9f3bdf0a3913d83ac3274de2c77b7df0389302f"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/common_expert.keras": {
+      "bytes": 88105,
+      "sha256": "84d61f1e17ca231c46393da11d3814e8e50444e02ea9d4b3b571b3e03f45d046"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/ensemble.keras": {
+      "bytes": 229825,
+      "sha256": "9c4c0a0905cb444ad37cd022844c5115e9f5121038fefd00741a238f5aeba663"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/gate.keras": {
+      "bytes": 37228,
+      "sha256": "d6b9d9872fe1f4206f7fe7df459701f6a1374071fb90b07aab23b6150e485f92"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/rare_expert.keras": {
+      "bytes": 88045,
+      "sha256": "a220f83c48fa8ab6050844b39119b732b16e7bc7a9014cd69478db2983f5c892"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_results/sep_e_classification_gate_density_uncertainty.json": {
+      "bytes": 767,
+      "sha256": "d9fd5770e2a68fd8bd618b3b7f2ccb2ece8bc03ecffd77de4c2c8ed3e83d1d51"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_results/sep_e_classification_gate_uncertainty.json": {
+      "bytes": 742,
+      "sha256": "9a8c64bd736dfec685868a2053ab0ba39a0fa740392e3f66738d328f15482e12"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_results/sep_e_regression_gate_density_uncertainty.json": {
+      "bytes": 757,
+      "sha256": "1596ed8259d47103bd9819b59a27ab51bcc7a6bbd0ed4a138667d84351f4fef7"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_results/sep_e_regression_gate_density_uncertainty_ensemble_pcc.json": {
+      "bytes": 1107,
+      "sha256": "43a8814b51d87ad3df70668a79448651cf1c597b263e6ac41cb96e72d4d7894e"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/saved_results/sep_e_regression_gate_uncertainty.json": {
+      "bytes": 731,
+      "sha256": "2a6832b9105d8c62bf431f26a363824ee4a5411c290fadfc15bd0495300a3bca"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/sep_e_ensemble_pcc.py": {
+      "bytes": 12681,
+      "sha256": "bfbc7e7db1675dad42eb1003850a2796f984b9a7441c657b8622807d304dcf1f"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/sep_e_experiment.py": {
+      "bytes": 9178,
+      "sha256": "32b2f600f482b4960555d31b4cffd7efcefb6cdc7d70d84f177b2fc59280e744"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/sep_e_models.py": {
+      "bytes": 16532,
+      "sha256": "4b7d25fa179b4709473c1af2ff100b9efbc75c8a3eb6935a5c95f568fbdfb3de"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/sep_e_settings.py": {
+      "bytes": 2673,
+      "sha256": "d9fabf27e7866a55633ba6f80c8fb41c57d0ae269c6bd40fc26f8d0855bfb5ff"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/sep_e_training.py": {
+      "bytes": 21097,
+      "sha256": "153d06ecffc79715a834cc436db500b2265b018eca0026d1ffcfa8752d3035fd"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/test_ensemble_pcc.py": {
+      "bytes": 12131,
+      "sha256": "51b43473518017723ba08ef0b2a6f547d994c70d35c54802fc3d6eeae79bc899"
+    },
+    "development-tests/12-2026/12-10-2026-Dan/test_uncertainty_gates.py": {
+      "bytes": 10114,
+      "sha256": "6d981281de52d2e106c417a0cc9fb85ef42ab6e2b9b60155a1eb94cd6c65853d"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/more_runner_sep_e.py": {
+      "bytes": 1251,
+      "sha256": "2e0d8f74721b173ab5cf26f013624520c1c834d5df64ed4f90e255e5c61bf370"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/more_runner_sep_e_kde.py": {
+      "bytes": 1283,
+      "sha256": "3aa67d3feafac2a1492ff37284f5260127f9f6d164c31b2d8b5bbb59fec7b96d"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/more_runner_sep_e_kde_common_only.py": {
+      "bytes": 1319,
+      "sha256": "b58f40239a67dc32ae2e8da860b8c9da070e33fe9c0baeb2f54c76e0a4a3af88"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/README.md": {
+      "bytes": 12280,
+      "sha256": "3135ebc5b9798614f69cd337e4744fe0b0c1ca3e13d677b520d8323602d10120"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/requirements.txt": {
+      "bytes": 161,
+      "sha256": "b3b89da1867130d30e92624bad4792a7c742776edb595a4f04b0e25eaf910d5d"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/median.zip": {
+      "bytes": 35791,
+      "sha256": "e353352c816d2ec4e98cd510f033c1053b00ee6eb7e223d6f241e914b0c606bb"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/median_merged.keras": {
+      "bytes": 41009,
+      "sha256": "79a32e84e3190d4f027b1cb1eba61abe20c879395c674888eb48187fd66c4475"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_42.zip": {
+      "bytes": 35791,
+      "sha256": "e353352c816d2ec4e98cd510f033c1053b00ee6eb7e223d6f241e914b0c606bb"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_42_merged.keras": {
+      "bytes": 41009,
+      "sha256": "79a32e84e3190d4f027b1cb1eba61abe20c879395c674888eb48187fd66c4475"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_43.zip": {
+      "bytes": 48878,
+      "sha256": "2723964f3b755ed60645a8f689f3d8ecdad1571685aa8fbcdf1b82c76e391a48"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_43_merged.keras": {
+      "bytes": 41009,
+      "sha256": "c49f59121917e534e311d21592133a378d9f485ab9be5c4e1482832031d35058"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_44.zip": {
+      "bytes": 41667,
+      "sha256": "d932ed147a2c84b1d5835b572176b1b46eb288aa564fec86d25d2adf8cad8cef"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_44_merged.keras": {
+      "bytes": 41009,
+      "sha256": "8df9bcac7985e5edaa8ac4ffa83ba11edf49b6acd5686623f458ac22b40c51ed"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_45.zip": {
+      "bytes": 41093,
+      "sha256": "cb77cca48e1cd662dc131524b884a6e03c29fe2d3e4b5c6cfb1e8fe01b8ae335"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_45_merged.keras": {
+      "bytes": 41009,
+      "sha256": "c809ed20f0566a36492d83af257be2ec95d0d5d2fe742c2283bc9b157c809e55"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_46.zip": {
+      "bytes": 57600,
+      "sha256": "9461dff6b3ab2856d2be78c8cf84affc718e8a4d2d169680548b51ccce6f341c"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_46_merged.keras": {
+      "bytes": 41009,
+      "sha256": "49e45c1ee1b27340fe0b107a3e46bed8acc7ed17d5392eff163e5fbf62d5dcaa"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/median.zip": {
+      "bytes": 75655,
+      "sha256": "a9f0cef9ac350adea9ac8470d76e77c3db3f027c686c72e8cd6872861f3519dd"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/median_merged.keras": {
+      "bytes": 41009,
+      "sha256": "6ff1b0b9989c4154da346977bf355b19428a6abf22cf4bbf33b1ba822d3dd6ce"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/seed_42.zip": {
+      "bytes": 75655,
+      "sha256": "a9f0cef9ac350adea9ac8470d76e77c3db3f027c686c72e8cd6872861f3519dd"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/seed_42_merged.keras": {
+      "bytes": 41009,
+      "sha256": "6ff1b0b9989c4154da346977bf355b19428a6abf22cf4bbf33b1ba822d3dd6ce"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/seed_43.zip": {
+      "bytes": 63340,
+      "sha256": "4e9912cf3a48a95afa7137d0423be9cab4e21477bdb1e59069456ab755e68c46"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/seed_43_merged.keras": {
+      "bytes": 41009,
+      "sha256": "9afb7e50086c5241e573c1b7632cb2524c7e67979e369491dad9260cce3413e9"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/seed_44.zip": {
+      "bytes": 43222,
+      "sha256": "d03118e0ef5346c1e97dc850e845919aa0db4743e21bdbad84fa23d948c42e0f"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/seed_44_merged.keras": {
+      "bytes": 41009,
+      "sha256": "b95e389dfa46c8ae3b319a73cfabdb6eb7432e9132a5cfc9d06316086ba135ed"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/seed_45.zip": {
+      "bytes": 71231,
+      "sha256": "3d9b0eabb2031c765cd4326c672ad4321b3c48ad7036a3cbeb28bee9bbf23025"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/seed_45_merged.keras": {
+      "bytes": 41009,
+      "sha256": "41390c924defb4ed7b6b2e0e36061ed4a7d6b793cbdf79839e3565431ed68763"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/seed_46.zip": {
+      "bytes": 58738,
+      "sha256": "494a613de1e828b1f4853411cc570622890fe48094fb85a5858cdcda3f90b320"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/decomposed/seed_46_merged.keras": {
+      "bytes": 41009,
+      "sha256": "16d33306c85452acd6dabd97089823a58c31086560667789586d6f2103f80f9e"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/median.zip": {
+      "bytes": 89874,
+      "sha256": "9b51452bb1c043f24fdf53855f33bff2d44fdfbaa12416b243f5061ca38ce45f"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/median_merged.keras": {
+      "bytes": 41009,
+      "sha256": "0eb558d406f31f0655c6de652d2d1704963d97820356ae7afcc08c9ce5d40a2f"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_42.zip": {
+      "bytes": 74234,
+      "sha256": "9892521e2acc1f2f3e37cdd38a120b57cc438d09cc800501fdbfb62e4d68e21d"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_42_merged.keras": {
+      "bytes": 41009,
+      "sha256": "9af06de5ead12b0be9a9b0b39b66d72f7ec545af163b6d2ff0e96cecc4fcc5db"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_43.zip": {
+      "bytes": 89874,
+      "sha256": "9b51452bb1c043f24fdf53855f33bff2d44fdfbaa12416b243f5061ca38ce45f"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_43_merged.keras": {
+      "bytes": 41009,
+      "sha256": "0eb558d406f31f0655c6de652d2d1704963d97820356ae7afcc08c9ce5d40a2f"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_44.zip": {
+      "bytes": 95489,
+      "sha256": "73ab6ecbc0fbd0208d458d8e225c5138d68ef45b2ee84c732b2b5cde0afe1efe"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_44_merged.keras": {
+      "bytes": 41009,
+      "sha256": "cd82124d3e81ed91aad21c1a58cf1705ab8594955775985ad1df95d2d4b83d4d"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_45.zip": {
+      "bytes": 109198,
+      "sha256": "50509b21df4312ded28d6074e91bdab72e42d4eca66cd8e75a5106113e513344"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_45_merged.keras": {
+      "bytes": 41009,
+      "sha256": "71a21cb5a3aea32847d943f31073bd0da6e4bc8e7755b496fc1cde4c11eb0d72"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_46.zip": {
+      "bytes": 81971,
+      "sha256": "11e935a138a77406475a89a3fa9ffe2f821ff93380ca558cba162f91c4ca4977"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_46_merged.keras": {
+      "bytes": 41009,
+      "sha256": "3b0593f0427c34313696f22a602e9a81097efb22800dc062630f98b79cdb657b"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/median.zip": {
+      "bytes": 409388,
+      "sha256": "4e229ed2d042c7a9ee221846c432622231193b49574b91a4889d51739a5c97ad"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/median_merged.keras": {
+      "bytes": 41009,
+      "sha256": "1b38ac4d677890d7f125d3c551d7a8aed41621e02b251d6826d1a4c85a2b949c"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_42.zip": {
+      "bytes": 407278,
+      "sha256": "ef5d6a34f3fef53bd17f41be689bf5acb9c2e989b69da183643a2bba556b82c8"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_42_merged.keras": {
+      "bytes": 41009,
+      "sha256": "7ae062b979991c884436638c7064d5b74511c8b82ce07446e577ef0d755d7f63"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_43.zip": {
+      "bytes": 405063,
+      "sha256": "25cb3d80a684b250c838d46ff71f6c068cf9a574712287ec9f404efdf5d85fd5"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_43_merged.keras": {
+      "bytes": 41009,
+      "sha256": "fa619f7361b45f0f6a25efb62238f470657789d79cbb72b6de2ade5c483a259b"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_44.zip": {
+      "bytes": 409388,
+      "sha256": "4e229ed2d042c7a9ee221846c432622231193b49574b91a4889d51739a5c97ad"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_44_merged.keras": {
+      "bytes": 41009,
+      "sha256": "1b38ac4d677890d7f125d3c551d7a8aed41621e02b251d6826d1a4c85a2b949c"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_45.zip": {
+      "bytes": 418770,
+      "sha256": "9f1500ebe89ccc582f0b5aa3315992c02cafdaa43710b0da0aca04c7a9cd9a91"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_45_merged.keras": {
+      "bytes": 41009,
+      "sha256": "bdf260055432ee09171da2d08a8328b7cb170c561af92e9dc8ee32a97ae8ca89"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_46.zip": {
+      "bytes": 415598,
+      "sha256": "1709f7af6047fd1a4a10ea94e14d09fa27490469d8f35f8b1f1a4dc3e2bf1c62"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_46_merged.keras": {
+      "bytes": 41009,
+      "sha256": "2b6e6e6f0159081468d21b0e400ce4e1dcf1f7ef73ed7fc5339060859a0eb993"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/median.zip": {
+      "bytes": 419859,
+      "sha256": "56466cf67a1699419811005366d7019d3f1941d16ec7edcac2cfdf6b571832eb"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/median_merged.keras": {
+      "bytes": 41009,
+      "sha256": "4182724fe82ad39608648dd845e9a91e4fde8f742849214a47c5a9c53808cbb5"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_42.zip": {
+      "bytes": 419859,
+      "sha256": "56466cf67a1699419811005366d7019d3f1941d16ec7edcac2cfdf6b571832eb"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_42_merged.keras": {
+      "bytes": 41009,
+      "sha256": "4182724fe82ad39608648dd845e9a91e4fde8f742849214a47c5a9c53808cbb5"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_43.zip": {
+      "bytes": 406021,
+      "sha256": "7278774277462e14c0c6d5c58b766a84560a4998158c484fddd7cd0df67f4de5"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_43_merged.keras": {
+      "bytes": 41009,
+      "sha256": "e446b20a654ba95dc6cdceee2873de9b05b06e195f28ecd8645ba7bc2aee6b88"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_44.zip": {
+      "bytes": 399364,
+      "sha256": "ff22be3ac292fa6c48b1f9755b214f278928f8bc39b98ad7ab17039b2ef4cd32"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_44_merged.keras": {
+      "bytes": 41009,
+      "sha256": "ba221c52943a29b5d64f084681675e301f91796a81f3de59df2d2d3daff3d42b"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_45.zip": {
+      "bytes": 421471,
+      "sha256": "930d75bb1b41296ef164a778c373878c6ba94f48531758b09c6b8b928b1ab0c7"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_45_merged.keras": {
+      "bytes": 41009,
+      "sha256": "1b3357315cc0a72a927d5b34316c1e52fa0aa1cc68848a5c37bc87d81792b38d"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_46.zip": {
+      "bytes": 423187,
+      "sha256": "2e9868afaa694b58ea7426f75f738cb3a60cc32f8f2a71ecda99ce4a0848609d"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_46_merged.keras": {
+      "bytes": 41009,
+      "sha256": "b6cb686fbdf1f3a241e51ae3a49b52eea8ef96b6b11494f8063868e52291d27b"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more.json": {
+      "bytes": 4953792,
+      "sha256": "fe0ba755bfe7abc833985874ee7a60fd8e41858fe944f72ec486760efc2e2919"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde.json": {
+      "bytes": 8673728,
+      "sha256": "2c511b4e48042bc99cf79ca6370bae916f71444c2e013fc6715fd140a6c97e32"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde.txt": {
+      "bytes": 8213,
+      "sha256": "5d3d1d5ca2c4abe3b4909cba69573f1ac66f329c9c31af91aed43fda21ebd8cd"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only.json": {
+      "bytes": 8748426,
+      "sha256": "7491af0eb3971dad880da3c2563b2a56f365edadf51637be98cb7d04a62d6c6f"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only.txt": {
+      "bytes": 8225,
+      "sha256": "3734b2065a27d0b13dd64abca213a54b0572b3d2d99402e69902ac4a86444e23"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_folds.csv": {
+      "bytes": 305,
+      "sha256": "bd83a2c7f2783a574e630abcc499e581b8e303698d05a3e8ae47028ad870de4e"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_test_effects.csv": {
+      "bytes": 397,
+      "sha256": "b0a12d45121e393fb0e6ee0528eed3072c54f814c8c733d7d5818c70302fb552"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_test_metrics.csv": {
+      "bytes": 279,
+      "sha256": "4842f52c1525743353097a88c471cae9b13f9cb20e58bb96a99390b83c94ea2c"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_test_predictions.csv": {
+      "bytes": 1777285,
+      "sha256": "1f87c1576afb23d179152a190b26e394a1911781acd079bb8b72658715613cc1"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_test_top_rare_full.csv": {
+      "bytes": 1113,
+      "sha256": "50a12a771945e06b19e7c8b4497ad4044bae5f3d36924484e5604e8cdcb3d0f9"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_test_top_rare_general.csv": {
+      "bytes": 1107,
+      "sha256": "bcab8501e225c195d6fcc8c808c8b1d2724878f7be7e40131e42892afa5baf34"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_training_effects.csv": {
+      "bytes": 398,
+      "sha256": "38ff26613d88d4d3e196ab1994f62e5da98ddd1d662d859fcf59813d5d02114e"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_training_metrics.csv": {
+      "bytes": 277,
+      "sha256": "d8207f6d94012ab684631084e841a97f6faac93f158ded02e157cc520514e992"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_training_predictions.csv": {
+      "bytes": 8667693,
+      "sha256": "93a3a36450ac3b92e67a09bcdfb2a8baa19ba32260c6fbb1008681cbb565ffe8"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_training_top_rare_full.csv": {
+      "bytes": 1123,
+      "sha256": "569a2d10526ca5e2fa1b35fbc8e7bb655e3cccc4a87a7bc94a18e5f9d485d28f"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_training_top_rare_general.csv": {
+      "bytes": 1123,
+      "sha256": "569a2d10526ca5e2fa1b35fbc8e7bb655e3cccc4a87a7bc94a18e5f9d485d28f"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/more_training_weights.csv": {
+      "bytes": 159,
+      "sha256": "14ac72af1623b0f49ba2c61196aec28bed6492a831a0c0a42cc9651c89a4ae02"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/seed_metrics.csv": {
+      "bytes": 1201,
+      "sha256": "1473ce65742ff575670d80a3bc6792c773845ed1fe240c29c7cb1e06e87d40ea"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_common_only_tables/seed_summary.csv": {
+      "bytes": 645,
+      "sha256": "a2febea21315511ab6371e4cffcd57ff5a4b367e63f37526847cb4b454c311a0"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_folds.csv": {
+      "bytes": 306,
+      "sha256": "a6cb07e714189ca2460da14090929688fbc1d78e9d3d314d0f9afbb481795ea8"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_test_effects.csv": {
+      "bytes": 414,
+      "sha256": "6ede2bfe459d1150917420edf1c8daa9aeec3d51fc07d05e35606fcb967888af"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_test_metrics.csv": {
+      "bytes": 279,
+      "sha256": "b3dc292bba67815f0261d364e38a85f6444df1c65813f170bb36771ef9cce5e0"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_test_predictions.csv": {
+      "bytes": 1811275,
+      "sha256": "aff15f6081c9c7bd93a4e338f9c314c1f3732fdcaa279701c89b14488fb5038b"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_test_top_rare_full.csv": {
+      "bytes": 1240,
+      "sha256": "38eebcb6053710b4ab45723f5d8ae258d1389a3d6f9304cd325837f08d26fa34"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_test_top_rare_general.csv": {
+      "bytes": 1240,
+      "sha256": "38eebcb6053710b4ab45723f5d8ae258d1389a3d6f9304cd325837f08d26fa34"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_training_effects.csv": {
+      "bytes": 421,
+      "sha256": "268e63b5844936caf84ba7ba6c6611d3e192c795344a7faa21ab365045dce244"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_training_metrics.csv": {
+      "bytes": 279,
+      "sha256": "86c9d8d85c9da38571fc68d5a67e588b1e3da5bc5b4c6022b71e21e6f41f80ae"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_training_predictions.csv": {
+      "bytes": 8754479,
+      "sha256": "869ef290dacf93bf026508ac29a0c569d32bf6d9b4d3e3fd0526bdcf83e9ebdb"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_training_top_rare_full.csv": {
+      "bytes": 1267,
+      "sha256": "12a37be8b02ba4c8bf93aaeac5d4dcce72152f3efd7c30d6514aaa76512c279e"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_training_top_rare_general.csv": {
+      "bytes": 1267,
+      "sha256": "12a37be8b02ba4c8bf93aaeac5d4dcce72152f3efd7c30d6514aaa76512c279e"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/more_training_weights.csv": {
+      "bytes": 240,
+      "sha256": "4fecca21537afd2d876853b86621cc8a5093c4b03b947486184b61f54847f708"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/seed_metrics.csv": {
+      "bytes": 1194,
+      "sha256": "af8ecc81aaed715ae1413fa9c29eeac7bb9c8f538862612fde86e5941eeff101"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/saved_results/sep_e_more_kde_tables/seed_summary.csv": {
+      "bytes": 646,
+      "sha256": "5fc0483e2560d819887e8ddc54755e929df795cfbf2c3fbc021d699a3c38b86c"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/sep_e_data.py": {
+      "bytes": 2154,
+      "sha256": "8a53367c7f775fc498137dd2b90899e08ca565ba9487f409ac982a99eebd8756"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/sep_e_experiment.py": {
+      "bytes": 15057,
+      "sha256": "25e6e36486f2cfc5d21a83d9eeb564a277e208e43be4fa8fafc5c3eb58115ccb"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/sep_e_log_normalized_test.csv": {
+      "bytes": 26020485,
+      "sha256": "490ae3993ec2f7e95d1545566249a16ecea080d2757ecc3fe0dcc2f1de2a9d49"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/sep_e_log_normalized_training.csv": {
+      "bytes": 96954194,
+      "sha256": "84bf684894f1fb8d4c66ed0c86c5edc2570ea4c3fab1f98208fb716847a576b9"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/sep_e_log_normalized_validation.csv": {
+      "bytes": 27954487,
+      "sha256": "4b6cafbaef80b39b30c001865cec9de1fa5a00168b1f970a42468618db862170"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/sep_e_metrics.py": {
+      "bytes": 7396,
+      "sha256": "019bb4e65ea136136f53cc1e353b242ea67babd17d8eb8c41b68fa795b99dde2"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/sep_e_models.py": {
+      "bytes": 11274,
+      "sha256": "ee5ac2b68b01d8b87322257b8af5785aad1f467dc3fa0d620e115fd2090f1679"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/sep_e_settings.py": {
+      "bytes": 4152,
+      "sha256": "b64f1ceaf93d13c7d5c18b4364a919c80d67da73cb5f8c30c0ec648b603bd76f"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/sep_e_training.py": {
+      "bytes": 5729,
+      "sha256": "ec59fe54ef94e11b0cd2fcdec42994d70288e6ecb17a18eb47cf0206b1b3c12a"
+    },
+    "development-tests/12-2026/12-2-2026-Dan/test_more.py": {
+      "bytes": 13529,
+      "sha256": "5dd01f2c286bba888bd66da8898bbe44011042c78a859e74b0f18ac9851c03fd"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/gated-ensemble-classification-gate-sep-c-density-uncertainty.py": {
+      "bytes": 1675,
+      "sha256": "6f431a32d5fbb270cc865eeb545b971c3ca17ef1da87541e0cfe921f7c3df6f3"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/gated-ensemble-classification-gate-sep-c-uncertainty.py": {
+      "bytes": 1649,
+      "sha256": "4651068fda433f6ee5c80a625ad411c6ac3b87d76fe8ee0d833a911ad9dd3470"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/gated-ensemble-regression-gate-sep-c-density-uncertainty-ensemble-pcc.py": {
+      "bytes": 1960,
+      "sha256": "14b9fc99723836b123aaa7370c4d6fdc65ffd41b4483dcb937705537e193d359"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/gated-ensemble-regression-gate-sep-c-density-uncertainty.py": {
+      "bytes": 1666,
+      "sha256": "50b8285b6d0e5ef616597fad1eb3cd1eea99af0cf29e1d29d1a1da9c7f5f315b"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/gated-ensemble-regression-gate-sep-c-uncertainty.py": {
+      "bytes": 1640,
+      "sha256": "f67f30264b385d72cb83b8e61cbf6c7a4ca71d925c3ee7287a73d3587f99354e"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/README.md": {
+      "bytes": 3891,
+      "sha256": "029d40463b7049b7cc5e16f44eda308d201a537f6abd09ebea58ece745dc8f6b"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_density_uncertainty/common_expert.keras": {
+      "bytes": 59159,
+      "sha256": "cac57c431de61f14873c4ff2266f369eca59c8073a4332045011b3182a66a7c2"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_density_uncertainty/ensemble.keras": {
+      "bytes": 218747,
+      "sha256": "a0c358726797ab59ed090ed06638c9e2de3b1a13b711bfff63d6dd34a038d54f"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_density_uncertainty/gate.keras": {
+      "bytes": 42222,
+      "sha256": "976ae70b18373cef1b322dfacc7f4a681527274a1a64313777694bf19b2479d4"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_density_uncertainty/rare_expert.keras": {
+      "bytes": 59099,
+      "sha256": "afc1f5129dd35c4de0ca9b5903b712518b5450564bb316303df323ec122d3694"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_uncertainty/common_expert.keras": {
+      "bytes": 59159,
+      "sha256": "6f6e1bac7b3a27b0e679b68299a7ea97e92a409c11d0c3d14031168756cae096"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_uncertainty/ensemble.keras": {
+      "bytes": 176843,
+      "sha256": "50270adef49393f010c7d7a4f14dfce144f03ef5f58daf720e5f16c425a5c621"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_uncertainty/gate.keras": {
+      "bytes": 42222,
+      "sha256": "ed2b157eb9ad38aceb89485833230edef0d3c185e3d3347393086695e4186643"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_uncertainty/rare_expert.keras": {
+      "bytes": 59099,
+      "sha256": "49d399f7d2b357af14e103b47a2b09abb708cf6094443cd1541bcdbf9ff4f437"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/common_expert.keras": {
+      "bytes": 59158,
+      "sha256": "141995093329234bd9d10bfe7502e991b46fc446628c1e1e4261db0db17e2eea"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/ensemble.keras": {
+      "bytes": 204180,
+      "sha256": "e427c5e20b611b834630541eea645f9831bd2196015a965d24e88df83e9e6850"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/gate.keras": {
+      "bytes": 27577,
+      "sha256": "99bdec1af078db0b5c7f6c2942704264a76747edd17d6ddc5b1d65345a81f6ee"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/rare_expert.keras": {
+      "bytes": 59098,
+      "sha256": "8af8da9ce21f15b20cf47e12f3d4905f401eff0d3f72a6837a15671682eed349"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc/common_expert.keras": {
+      "bytes": 59158,
+      "sha256": "2ae0b5daaa6276f22b479dd390eadebe15240f964e62826a77ea5d62560e08a3"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc/ensemble.keras": {
+      "bytes": 204180,
+      "sha256": "893731bb36544cf6c0fb216687c0d50ece5e7c7c27ee94987c250296a9c46492"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc/gate.keras": {
+      "bytes": 27577,
+      "sha256": "ad48c9f62b4727382acabd88be69db57521a39df399f7d835713db2a64c48472"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc/rare_expert.keras": {
+      "bytes": 59098,
+      "sha256": "f266fd80357132d7163414d04c72ae4e53462adef8682a33537c70ec4f4aa0f9"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc/training_objective.json": {
+      "bytes": 235,
+      "sha256": "e47efe76198102475a1061bcf9f3bdf0a3913d83ac3274de2c77b7df0389302f"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc_shuffled_audit/common_expert.keras": {
+      "bytes": 44033,
+      "sha256": "bf5408b4199a698835de1e2699d2bf962e44573221577d1dc3d4ec9f0a9289b6"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc_shuffled_audit/ensemble.keras": {
+      "bytes": 174410,
+      "sha256": "68d2c45e074e8c7d5f3b18b557fa6e5bf7681193ba5266e5bdb94e576274c2a8"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc_shuffled_audit/gate.keras": {
+      "bytes": 27577,
+      "sha256": "e0ad647dbd04a3fded48679f5452e78918a7dd89880e5a974c491d6c2d840710"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc_shuffled_audit/rare_expert.keras": {
+      "bytes": 43973,
+      "sha256": "ab79a669441274846303847acae6e2d761165cebf664252562068f7d06fa4a7c"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc_shuffled_audit/training_objective.json": {
+      "bytes": 235,
+      "sha256": "e47efe76198102475a1061bcf9f3bdf0a3913d83ac3274de2c77b7df0389302f"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_uncertainty/common_expert.keras": {
+      "bytes": 59158,
+      "sha256": "37a3167cb2c22164d6104633be320674ba299cc8e779de0e0e12a917c04ba5a0"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_uncertainty/ensemble.keras": {
+      "bytes": 162276,
+      "sha256": "47aabcefb5deca878bffa352e9860dd82f8eb888d1fd4bad2baa815b47e75e28"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_uncertainty/gate.keras": {
+      "bytes": 27577,
+      "sha256": "910fb99a8b1ed4906652e54af8074700497824bf5a81a130b61dc2aebc901349"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_uncertainty/rare_expert.keras": {
+      "bytes": 59098,
+      "sha256": "d8361aa4940d7876a8bb2fdbe56bf8e37e614f7f634c186706d8424aa29699c9"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_results/sep_c_classification_gate_density_uncertainty.json": {
+      "bytes": 764,
+      "sha256": "972f4495bcea21fcafb44b82d4875f97fa367f94f8e23f4ce33379e90a464991"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_results/sep_c_classification_gate_uncertainty.json": {
+      "bytes": 736,
+      "sha256": "398ec918b6cdbb6bb1dd4d49fe3f71c63e4ab1c035f352ccfa285e6b9d605efd"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_results/sep_c_regression_gate_density_uncertainty.json": {
+      "bytes": 749,
+      "sha256": "72cc32587f78a398412d9e61f4f4c5201e41c71804c3ab78193eddbffa94be03"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_results/sep_c_regression_gate_density_uncertainty_ensemble_pcc.json": {
+      "bytes": 1103,
+      "sha256": "0231dc01007e19361ecfd208c284f509477be396aca64b6e542b8a8af2f27817"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_results/sep_c_regression_gate_density_uncertainty_ensemble_pcc_shuffled_audit.json": {
+      "bytes": 1538,
+      "sha256": "e8d09faf195d19d8a965a37bdf0b75c80ab0daa2615ec301f8b341f1baadc876"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/saved_results/sep_c_regression_gate_uncertainty.json": {
+      "bytes": 727,
+      "sha256": "a12404b7174aa8b58538ecf56e2b0bd70c70782adfcb73ca7e7b0c65168c16b1"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/sep_c_ensemble_pcc.py": {
+      "bytes": 12681,
+      "sha256": "238ac34f1817b5b2450b2927406c069b6ecc381ff05335994a3b4e77c335409a"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/sep_c_experiment.py": {
+      "bytes": 8993,
+      "sha256": "c182e09ea8d07c34afe7afab2204e760ce52e0cc25eab76adb0d4d1f6f370224"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/sep_c_models.py": {
+      "bytes": 16532,
+      "sha256": "9659ccf12e4c2cd2176e1a36e67c921327039eebb132e6382c9ab48822a7e64d"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/sep_c_settings.py": {
+      "bytes": 2671,
+      "sha256": "b97b21ea6397ed915073e54c5a998b0611ed5a011bf00f1d63672db89cb03d19"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/sep_c_training.py": {
+      "bytes": 21097,
+      "sha256": "bae1e67194b298fb82d1e449f5aab30ae8486a2c339dc35d8fbeb4fc11b2034b"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/test_ensemble_pcc.py": {
+      "bytes": 11921,
+      "sha256": "bc4c6bba0546c90cfe34eff2431b65add083b62cbaf6df2c2fda6c26070b3058"
+    },
+    "development-tests/12-2026/12-9-2026-Dan/test_uncertainty_gates.py": {
+      "bytes": 10114,
+      "sha256": "7e915428227e0b9fabb8ea77bd7ed97a5986fac5335cbc4ea1164e1f6b767224"
+    },
+    "imbal/regression/plot_true_vs_predictions.py": {
+      "bytes": 3349,
+      "sha256": "6f390507f80111edb40306cb1d7f651de98e5e2974a8eebfef0a0b364b9cd344"
+    }
+  }
+}

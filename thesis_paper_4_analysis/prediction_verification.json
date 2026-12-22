@@ -1,0 +1,163 @@
+{
+  "sep_c": {
+    "run_name": "sep_c_regression_gate_density_uncertainty",
+    "seed": 42,
+    "model_file": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/ensemble.keras",
+    "training_counts": {
+      "total": 1531,
+      "common_including_elevated": 1501,
+      "common_below_zero": 1476,
+      "elevated": 25,
+      "rare": 30
+    },
+    "test_counts": {
+      "total": 766,
+      "common_including_elevated": 751,
+      "common_below_zero": 738,
+      "elevated": 13,
+      "rare": 15
+    },
+    "input_count": 22,
+    "saved_metrics": {
+      "overall_mae": 0.2843339145183563,
+      "rare_mae": 1.44092857837677,
+      "aore": 0.8626312464475632
+    },
+    "recalculated_metrics": {
+      "overall_mae": 0.2843339145183563,
+      "common_mae": 0.26123282313346863,
+      "rare_mae": 1.44092857837677,
+      "aore": 0.8626312464475632
+    },
+    "metric_differences": {
+      "overall_mae": 0.0,
+      "rare_mae": 0.0,
+      "aore": 0.0
+    },
+    "csv_float64_recalculated_metrics": {
+      "overall_mae": 0.2843339085170401,
+      "rare_mae": 1.4409283638000487,
+      "aore": 0.8626311361585444
+    },
+    "prediction_tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05
+    },
+    "metric_absolute_tolerance": 2e-06,
+    "reconstruction_max_absolute_difference": 4.76837158203125e-07,
+    "reporting_cache_max_absolute_difference": 0.0,
+    "weight_cache_max_absolute_difference": 0.0,
+    "standalone_component_max_absolute_differences": {
+      "common": 0.0,
+      "rare": 0.0,
+      "gate": 0.0
+    },
+    "density_profiles": {
+      "common": {
+        "reference_count": 1501,
+        "bandwidth": 0.08687946491871085,
+        "maximum_density": 3.974450649213525,
+        "references_match_training_region": true,
+        "construction_rule_matches_saved_profile": true,
+        "test_floor_count": 8,
+        "test_ceiling_count": 2
+      },
+      "rare": {
+        "reference_count": 30,
+        "bandwidth": 0.885928625677304,
+        "maximum_density": 0.2512358575355936,
+        "references_match_training_region": true,
+        "construction_rule_matches_saved_profile": true,
+        "test_floor_count": 0,
+        "test_ceiling_count": 13
+      }
+    },
+    "log_scale_clipping": {
+      "common": {
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "test_clipped_count": 0
+      },
+      "rare": {
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "test_clipped_count": 0
+      }
+    },
+    "gate_activation": "sigmoid",
+    "density_used": true,
+    "preprocessing_artifacts_missing": [],
+    "retraining_performed": false
+  },
+  "sep_e": {
+    "run_name": "sep_e_regression_gate_uncertainty",
+    "seed": 42,
+    "model_file": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/ensemble.keras",
+    "training_counts": {
+      "total": 39667,
+      "common_including_elevated": 36791,
+      "common_below_zero": 25954,
+      "elevated": 10837,
+      "rare": 2876
+    },
+    "test_counts": {
+      "total": 8260,
+      "common_including_elevated": 6920,
+      "common_below_zero": 4885,
+      "elevated": 2035,
+      "rare": 1340
+    },
+    "input_count": 156,
+    "saved_metrics": {
+      "overall_mae": 0.33438509702682495,
+      "rare_mae": 0.3072632849216461,
+      "aore": 0.32082419097423553
+    },
+    "recalculated_metrics": {
+      "overall_mae": 0.33438509702682495,
+      "common_mae": 0.33963701128959656,
+      "rare_mae": 0.3072632849216461,
+      "aore": 0.32082419097423553
+    },
+    "metric_differences": {
+      "overall_mae": 0.0,
+      "rare_mae": 0.0,
+      "aore": 0.0
+    },
+    "csv_float64_recalculated_metrics": {
+      "overall_mae": 0.33438511650580727,
+      "rare_mae": 0.30726326481619876,
+      "aore": 0.320824190661003
+    },
+    "prediction_tolerance": {
+      "atol": 1e-05,
+      "rtol": 1e-05
+    },
+    "metric_absolute_tolerance": 2e-06,
+    "reconstruction_max_absolute_difference": 2.384185791015625e-07,
+    "reporting_cache_max_absolute_difference": 0.0,
+    "weight_cache_max_absolute_difference": 0.0,
+    "standalone_component_max_absolute_differences": {
+      "common": 0.0,
+      "rare": 0.0,
+      "gate": 0.0
+    },
+    "density_profiles": {},
+    "log_scale_clipping": {
+      "common": {
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "test_clipped_count": 0
+      },
+      "rare": {
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "test_clipped_count": 0
+      }
+    },
+    "gate_activation": "sigmoid",
+    "density_used": false,
+    "preprocessing_artifacts_missing": [],
+    "retraining_performed": false
+  }
+}

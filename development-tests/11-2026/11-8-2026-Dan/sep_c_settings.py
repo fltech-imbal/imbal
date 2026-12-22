@@ -32,6 +32,7 @@ class ExperimentSettings:
     show_visualizations: bool = False
     expert_mode: str = "direct"
     rarity_candidates: tuple = ()
+    expert_epoch_selection: str = "standalone"
 
     @property
     def rarity_weighted(self):
@@ -42,6 +43,10 @@ class ExperimentSettings:
         return self.expert_mode != "direct"
 
     def __post_init__(self):
+        if self.expert_epoch_selection not in ("standalone", "ensemble_mean"):
+            raise ValueError("Expert epoch selection must be standalone or ensemble_mean.")
+        if self.expert_epoch_selection == "ensemble_mean" and self.expert_mode != "direct":
+            raise ValueError("Ensemble-mean epoch selection requires direct averaging experts.")
         if self.rarity_weighted:
             if not self.rarity_candidates:
                 raise ValueError("A rarity-weighted experiment needs at least one candidate.")

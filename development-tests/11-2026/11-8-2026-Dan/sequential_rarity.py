@@ -1,6 +1,6 @@
 """Expert 1 rarity search for the sequential summed-expert experiments."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -10,6 +10,7 @@ class CandidateFit:
     epochs: int
     fold_predictions: list
     validation_predictions: np.ndarray
+    fold_selection: list = field(default_factory=list)
 
 
 def rarity_grid(targets, mode, candidates, rare_threshold):

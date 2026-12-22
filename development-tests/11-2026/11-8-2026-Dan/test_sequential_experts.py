@@ -1,7 +1,15 @@
 """Regression checks for sample weighting, future-prefix labels, and lazy routing."""
 
 import unittest
+import importlib
+import io
+import json
+import runpy
+import sys
+from contextlib import redirect_stdout
 from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -235,6 +243,195 @@ class SequentialExpertTests(unittest.TestCase):
                 self.assertIn(reason, message)
                 if stopped_epoch:
                     self.assertIn("restored best weights", message)
+
+
+class EnsembleValidationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.modules = []
+        root = Path(__file__).resolve().parent.parent
+        for dataset, folder in (("sep_c", "11-8-2026-Dan"), ("sep_e", "11-9-2026-Dan")):
+            directory = root / folder
+            sys.path.insert(0, str(directory))
+            cls.modules.append((
+                dataset, directory,
+                importlib.import_module(f"{dataset}_training"),
+                importlib.import_module(f"sequential_ensemble_validation_runner_{dataset}"),
+                importlib.import_module(f"{dataset}_experiment"),
+                importlib.import_module(f"{dataset}_models"),
+            ))
+
+    def test_monitor_selects_and_restores_complementary_checkpoint(self):
+        # Exercise real Keras EarlyStopping with deterministic epoch predictions.
+        from tensorflow import keras
+
+        class ScriptedModel:
+            name = "expert_2"
+
+            def __init__(self):
+                self.value, self.stop_training = 0., False
+
+            def get_weights(self):
+                return [np.array([self.value])]
+
+            def set_weights(self, weights):
+                self.value = float(weights[0][0])
+
+            def __call__(self, features, training=False):
+                return np.full((len(features), 1), self.value, dtype="float32")
+
+            def fit(self, *args, **kwargs):
+                history = keras.callbacks.History()
+                callbacks = keras.callbacks.CallbackList([*kwargs["callbacks"], history], model=self)
+                callbacks.on_train_begin()
+                for epoch, prediction in enumerate([10., 14., 16.][:kwargs["epochs"]]):
+                    self.value = prediction
+                    logs = {"val_loss": (prediction - 10.) ** 2}
+                    callbacks.on_epoch_end(epoch, logs)
+                    if self.stop_training:
+                        break
+                callbacks.on_train_end()
+                return history
+
+        x, y = np.zeros((2, 1), dtype="float32"), np.full((2, 1), 10., dtype="float32")
+        for dataset, _, training, runner, _, _ in self.modules:
+            for cap, previous, expected_epoch, expected_prediction in (
+                (3, np.full((2, 1), 6.), 2, 14.),
+                (3, np.empty((2, 0)), 1, 10.),
+                (3, None, 1, 10.),  # Router/legacy path ignores the expert setting.
+                (2, np.full((2, 1), 6.), 2, 14.),  # Restore at epoch limit too.
+            ):
+                with self.subTest(dataset=dataset, cap=cap, previous=previous):
+                    settings = replace(runner.create_settings(), maximum_epochs=cap,
+                                       early_stopping_patience=1)
+                    model, selection = ScriptedModel(), {}
+                    with redirect_stdout(io.StringIO()):
+                        epoch = training.fit_for_validation(
+                            model, x, y, None, (x, y), settings,
+                            previous_validation_predictions=previous, selection=selection)
+                    self.assertEqual(epoch, expected_epoch)
+                    self.assertEqual(model.value, expected_prediction)
+                    self.assertEqual(selection["best_epoch"], expected_epoch)
+                    self.assertEqual(selection["monitor"],
+                                     "val_loss" if previous is None else "val_ensemble_mse")
+                    if previous is not None and previous.shape[1]:
+                        np.testing.assert_allclose(selection["val_ensemble_mse"],
+                                                   [4., 0., 1.][:cap])
+                        self.assertEqual(selection["val_loss"][expected_epoch - 1], 16.)
+
+    def test_mean_counts_all_experts_and_freezes_cached_predictions(self):
+        for dataset, _, training, _, _, _ in self.modules:
+            with self.subTest(dataset=dataset):
+                x, y = np.zeros((2, 1)), np.full((2, 1), 10.)
+                previous = np.tile([2., 6.], (2, 1))
+                callback = training.EnsembleValidationMSE((x, y), previous, 128)
+                previous[:] = 99.  # The cached fold predictions must be a snapshot.
+                callback.set_model(lambda features, training=False: np.full((len(features), 1), 22.))
+                logs = {"val_loss": 144.}
+                callback.on_epoch_end(0, logs)
+                self.assertEqual(logs["val_ensemble_mse"], 0.)
+                with self.assertRaises(ValueError):
+                    training.EnsembleValidationMSE((x, y), np.zeros((3, 1)), 128)
+                with patch.object(training, "predict_in_batches",
+                                  return_value=np.full((2, 1), np.nan)):
+                    with self.assertRaises(ValueError):
+                        callback.on_epoch_end(1, {})
+
+    def test_candidate_monitor_receives_only_fold_validation_rows(self):
+        for dataset, _, training, runner, _, _ in self.modules:
+            with self.subTest(dataset=dataset):
+                x = np.arange(4, dtype="float32").reshape(-1, 1)
+                y = x + 3
+                folds = [training.ValidationFold(np.array(a), np.array(b), x + 10)
+                         for a, b in (([0, 2], [1, 3]), ([1, 3], [0, 2]))]
+                observed = []
+
+                def fit(model, features, targets, weights, validation_data, settings, **options):
+                    observed.append((features.copy(), validation_data,
+                                     options["previous_validation_predictions"].copy()))
+                    options["selection"].update(best_epoch=2, epochs_run=3,
+                                                monitor="val_ensemble_mse",
+                                                val_loss=[3., 4., 5.],
+                                                val_ensemble_mse=[2., 1., 3.])
+                    return 2
+
+                with patch.object(training, "build_expert", return_value=object()), \
+                     patch.object(training, "fit_for_validation", side_effect=fit), \
+                     patch.object(training, "predict_in_batches", return_value=y), \
+                     redirect_stdout(io.StringIO()):
+                    candidate = training.fit_expert_candidate(
+                        x, y, folds, 42, runner.create_settings(), 2)
+                for fold, (train_x, validation, previous) in zip(folds, observed):
+                    np.testing.assert_array_equal(train_x, x[fold.training_indices])
+                    np.testing.assert_array_equal(validation[0], x[fold.validation_indices])
+                    np.testing.assert_array_equal(validation[1], y[fold.validation_indices])
+                    np.testing.assert_array_equal(previous, (x + 10)[fold.validation_indices])
+                    np.testing.assert_array_equal(fold.predictions, x + 10)
+                self.assertEqual(candidate.epochs, 2)
+                self.assertEqual([row["fold"] for row in candidate.fold_selection], [1, 2])
+                np.testing.assert_allclose(candidate.validation_predictions, (x + 6.5).ravel())
+
+    def test_runners_are_directly_runnable_with_separate_outputs(self):
+        for dataset, directory, _, runner, experiment, _ in self.modules:
+            with self.subTest(dataset=dataset):
+                original = importlib.import_module(f"sequential_ensemble_runner_{dataset}").create_settings()
+                settings = runner.create_settings()
+                self.assertEqual(original.expert_epoch_selection, "standalone")
+                self.assertEqual(settings.expert_epoch_selection, "ensemble_mean")
+                self.assertFalse(settings.load_saved_model)
+                self.assertFalse(settings.residual)
+                self.assertNotEqual(settings.model_directory, original.model_directory)
+                self.assertNotEqual(settings.result_path, original.result_path)
+                for name in ("seeds", "fold_count", "maximum_epochs", "early_stopping_patience",
+                             "learning_rate", "training_batch_size", "maximum_experts",
+                             "minimum_relative_improvement", "data_directory"):
+                    self.assertEqual(getattr(settings, name), getattr(original, name))
+                with self.assertRaises(ValueError):
+                    replace(settings, expert_mode="residual_ones")
+                with self.assertRaises(ValueError):
+                    replace(settings, expert_epoch_selection="typo")
+                sentinel = (object(), object(), object())
+                loader = f"load_{dataset}_dataset"
+                with patch.object(experiment, loader, return_value=sentinel) as load, \
+                     patch.object(experiment, "run_experiment") as run, \
+                     redirect_stdout(io.StringIO()):
+                    runpy.run_path(str(directory / f"sequential_ensemble_validation_runner_{dataset}.py"),
+                                   run_name="__main__")
+                load.assert_called_once_with(settings.data_directory)
+                run.assert_called_once_with(settings, *sentinel)
+
+    def test_tiny_runs_save_curves_and_reload_models_for_both_datasets(self):
+        from tensorflow import keras
+        for dataset, _, _, runner, experiment, models in self.modules:
+            with self.subTest(dataset=dataset), TemporaryDirectory() as temporary:
+                keras.backend.clear_session()
+                rng = np.random.default_rng(12)
+                x = rng.normal(size=(24, 3)).astype("float32")
+                y = (3. + x[:, :1] * 0.1).astype("float32")
+                settings = replace(runner.create_settings(), experiment_directory=Path(temporary),
+                                   seeds=(42,), fold_count=2, maximum_epochs=2,
+                                   early_stopping_patience=1, maximum_experts=2)
+                with redirect_stdout(io.StringIO()):
+                    ensemble = experiment.run_experiment(
+                        settings, (x[:16], y[:16]), (x[16:], y[16:]), {"synthetic": True})
+                saved = json.loads(settings.result_path.read_text())
+                history = saved["runs"][0]["validation_history"]
+                self.assertEqual(len(history), 2)
+                for candidate in history:
+                    self.assertGreaterEqual(candidate["refit_epochs"], 1)
+                    self.assertEqual(len(candidate["fold_selection"]), 2)
+                    for fold in candidate["fold_selection"]:
+                        self.assertEqual(fold["monitor"], "val_ensemble_mse")
+                        self.assertEqual(fold["best_epoch"],
+                                         int(np.argmin(fold["val_ensemble_mse"]) + 1))
+                        self.assertEqual(len(fold["val_loss"]), fold["epochs_run"])
+                for fold in history[0]["fold_selection"]:
+                    np.testing.assert_array_equal(fold["val_loss"], fold["val_ensemble_mse"])
+                reloaded, metadata = models.SequentialEnsemble.load(
+                    settings.model_directory / "median.zip")
+                self.assertEqual(metadata["settings"]["expert_epoch_selection"], "ensemble_mean")
+                np.testing.assert_allclose(ensemble.predict_full(x), reloaded.predict_full(x))
+                self.assertEqual(set(saved["runs"][0]["test"]), {"routed", "full_mean"})
 
 
 if __name__ == "__main__":

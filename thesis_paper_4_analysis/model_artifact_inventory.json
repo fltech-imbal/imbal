@@ -1,0 +1,976 @@
+[
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/11-2026/11-29-2026-Dan/saved_models/sep_c_sequential_weighted_kde/seed_42.zip",
+    "seed": 42,
+    "expert_count": 1,
+    "members": [
+      "experiment.json",
+      "expert_1.keras",
+      "density_1.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/11-2026/11-29-2026-Dan/saved_models/sep_c_sequential_weighted_kde/seed_43.zip",
+    "seed": 43,
+    "expert_count": 1,
+    "members": [
+      "experiment.json",
+      "expert_1.keras",
+      "density_1.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/11-2026/11-29-2026-Dan/saved_models/sep_c_sequential_weighted_kde/seed_44.zip",
+    "seed": 44,
+    "expert_count": 1,
+    "members": [
+      "experiment.json",
+      "expert_1.keras",
+      "density_1.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/11-2026/11-29-2026-Dan/saved_models/sep_c_sequential_weighted_kde/seed_45.zip",
+    "seed": 45,
+    "expert_count": 1,
+    "members": [
+      "experiment.json",
+      "expert_1.keras",
+      "density_1.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/11-2026/11-29-2026-Dan/saved_models/sep_c_sequential_weighted_kde/seed_46.zip",
+    "seed": 46,
+    "expert_count": 1,
+    "members": [
+      "experiment.json",
+      "expert_1.keras",
+      "density_1.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_42.zip",
+    "seed": 42,
+    "method": "baseline",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_43.zip",
+    "seed": 43,
+    "method": "baseline",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_44.zip",
+    "seed": 44,
+    "method": "baseline",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_45.zip",
+    "seed": 45,
+    "method": "baseline",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/baseline/seed_46.zip",
+    "seed": 46,
+    "method": "baseline",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_42.zip",
+    "seed": 42,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_43.zip",
+    "seed": 43,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_44.zip",
+    "seed": 44,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_45.zip",
+    "seed": 45,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more/more/seed_46.zip",
+    "seed": 46,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_42.zip",
+    "seed": 42,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_43.zip",
+    "seed": 43,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_44.zip",
+    "seed": 44,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_45.zip",
+    "seed": 45,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde/more/seed_46.zip",
+    "seed": 46,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_42.zip",
+    "seed": 42,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_43.zip",
+    "seed": 43,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_44.zip",
+    "seed": 44,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_45.zip",
+    "seed": 45,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-1-2026-Dan/saved_models/sep_c_more_kde_common_only/more/seed_46.zip",
+    "seed": 46,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_uncertainty/common_expert.keras",
+    "seed": 42,
+    "model_name": "common_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_uncertainty/rare_expert.keras",
+    "seed": 42,
+    "model_name": "rare_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_uncertainty/gate.keras",
+    "seed": 42,
+    "model_name": "gate",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_uncertainty/ensemble.keras",
+    "seed": 42,
+    "model_name": "two_expert_uncertainty_ensemble",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_density_uncertainty/common_expert.keras",
+    "seed": 42,
+    "model_name": "common_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_density_uncertainty/rare_expert.keras",
+    "seed": 42,
+    "model_name": "rare_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_density_uncertainty/gate.keras",
+    "seed": 42,
+    "model_name": "gate",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_classification_gate_density_uncertainty/ensemble.keras",
+    "seed": 42,
+    "model_name": "two_expert_uncertainty_ensemble",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_uncertainty/common_expert.keras",
+    "seed": 42,
+    "model_name": "common_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_uncertainty/rare_expert.keras",
+    "seed": 42,
+    "model_name": "rare_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_uncertainty/gate.keras",
+    "seed": 42,
+    "model_name": "gate",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_uncertainty/ensemble.keras",
+    "seed": 42,
+    "model_name": "two_expert_uncertainty_ensemble",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/common_expert.keras",
+    "seed": 42,
+    "model_name": "common_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/rare_expert.keras",
+    "seed": 42,
+    "model_name": "rare_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/gate.keras",
+    "seed": 42,
+    "model_name": "gate",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/ensemble.keras",
+    "seed": 42,
+    "model_name": "two_expert_uncertainty_ensemble",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc/common_expert.keras",
+    "seed": 42,
+    "model_name": "common_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc/rare_expert.keras",
+    "seed": 42,
+    "model_name": "rare_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc/gate.keras",
+    "seed": 42,
+    "model_name": "gate",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_c",
+    "path": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty_ensemble_pcc/ensemble.keras",
+    "seed": 42,
+    "model_name": "two_expert_uncertainty_ensemble",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/11-2026/11-30-2026-Dan/saved_models/sep_e_sequential_weighted_kde/seed_42.zip",
+    "seed": 42,
+    "expert_count": 5,
+    "members": [
+      "experiment.json",
+      "expert_1.keras",
+      "density_1.npz",
+      "expert_2.keras",
+      "density_2.npz",
+      "expert_3.keras",
+      "density_3.npz",
+      "expert_4.keras",
+      "density_4.npz",
+      "expert_5.keras",
+      "density_5.npz",
+      "router_1.keras",
+      "router_2.keras",
+      "router_3.keras",
+      "router_4.keras"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/11-2026/11-30-2026-Dan/saved_models/sep_e_sequential_weighted_kde/seed_43.zip",
+    "seed": 43,
+    "expert_count": 1,
+    "members": [
+      "experiment.json",
+      "expert_1.keras",
+      "density_1.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/11-2026/11-30-2026-Dan/saved_models/sep_e_sequential_weighted_kde/seed_44.zip",
+    "seed": 44,
+    "expert_count": 5,
+    "members": [
+      "experiment.json",
+      "expert_1.keras",
+      "density_1.npz",
+      "expert_2.keras",
+      "density_2.npz",
+      "expert_3.keras",
+      "density_3.npz",
+      "expert_4.keras",
+      "density_4.npz",
+      "expert_5.keras",
+      "density_5.npz",
+      "router_1.keras",
+      "router_2.keras",
+      "router_3.keras",
+      "router_4.keras"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/11-2026/11-30-2026-Dan/saved_models/sep_e_sequential_weighted_kde/seed_45.zip",
+    "seed": 45,
+    "expert_count": 1,
+    "members": [
+      "experiment.json",
+      "expert_1.keras",
+      "density_1.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/11-2026/11-30-2026-Dan/saved_models/sep_e_sequential_weighted_kde/seed_46.zip",
+    "seed": 46,
+    "expert_count": 1,
+    "members": [
+      "experiment.json",
+      "expert_1.keras",
+      "density_1.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_42.zip",
+    "seed": 42,
+    "method": "baseline",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_43.zip",
+    "seed": 43,
+    "method": "baseline",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_44.zip",
+    "seed": 44,
+    "method": "baseline",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_45.zip",
+    "seed": 45,
+    "method": "baseline",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/baseline/seed_46.zip",
+    "seed": 46,
+    "method": "baseline",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_42.zip",
+    "seed": 42,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_43.zip",
+    "seed": 43,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_44.zip",
+    "seed": 44,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_45.zip",
+    "seed": 45,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more/more/seed_46.zip",
+    "seed": 46,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_42.zip",
+    "seed": 42,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_43.zip",
+    "seed": 43,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_44.zip",
+    "seed": 44,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_45.zip",
+    "seed": 45,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde/more/seed_46.zip",
+    "seed": 46,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_42.zip",
+    "seed": 42,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_43.zip",
+    "seed": 43,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_44.zip",
+    "seed": 44,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_45.zip",
+    "seed": 45,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-2-2026-Dan/saved_models/sep_e_more_kde_common_only/more/seed_46.zip",
+    "seed": 46,
+    "method": "more",
+    "members": [
+      "metadata.json",
+      "weights.npz"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_uncertainty/common_expert.keras",
+    "seed": 42,
+    "model_name": "common_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_uncertainty/rare_expert.keras",
+    "seed": 42,
+    "model_name": "rare_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_uncertainty/gate.keras",
+    "seed": 42,
+    "model_name": "gate",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_uncertainty/ensemble.keras",
+    "seed": 42,
+    "model_name": "two_expert_uncertainty_ensemble",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_density_uncertainty/common_expert.keras",
+    "seed": 42,
+    "model_name": "common_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_density_uncertainty/rare_expert.keras",
+    "seed": 42,
+    "model_name": "rare_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_density_uncertainty/gate.keras",
+    "seed": 42,
+    "model_name": "gate",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_classification_gate_density_uncertainty/ensemble.keras",
+    "seed": 42,
+    "model_name": "two_expert_uncertainty_ensemble",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/common_expert.keras",
+    "seed": 42,
+    "model_name": "common_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/rare_expert.keras",
+    "seed": 42,
+    "model_name": "rare_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/gate.keras",
+    "seed": 42,
+    "model_name": "gate",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/ensemble.keras",
+    "seed": 42,
+    "model_name": "two_expert_uncertainty_ensemble",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty/common_expert.keras",
+    "seed": 42,
+    "model_name": "common_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty/rare_expert.keras",
+    "seed": 42,
+    "model_name": "rare_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty/gate.keras",
+    "seed": 42,
+    "model_name": "gate",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty/ensemble.keras",
+    "seed": 42,
+    "model_name": "two_expert_uncertainty_ensemble",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty_ensemble_pcc/common_expert.keras",
+    "seed": 42,
+    "model_name": "common_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty_ensemble_pcc/rare_expert.keras",
+    "seed": 42,
+    "model_name": "rare_expert",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty_ensemble_pcc/gate.keras",
+    "seed": 42,
+    "model_name": "gate",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  },
+  {
+    "dataset": "sep_e",
+    "path": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_density_uncertainty_ensemble_pcc/ensemble.keras",
+    "seed": 42,
+    "model_name": "two_expert_uncertainty_ensemble",
+    "members": [
+      "metadata.json",
+      "config.json",
+      "model.weights.h5"
+    ]
+  }
+]

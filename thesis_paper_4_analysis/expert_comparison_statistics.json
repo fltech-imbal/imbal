@@ -1,0 +1,350 @@
+{
+  "sep_c": {
+    "common (including elevated)": {
+      "sample_count": 751,
+      "common_expert_more_accurate": {
+        "count": 748,
+        "percent": 99.6005326231691
+      },
+      "rare_expert_more_accurate": {
+        "count": 3,
+        "percent": 0.3994673768308921
+      },
+      "expert_absolute_error_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "more_accurate_expert_receives_larger_weight": {
+        "count": 714,
+        "percent": 95.07323568575234
+      },
+      "final_weight_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "ensemble_more_accurate_than_both_experts": {
+        "count": 196,
+        "percent": 26.098535286284953
+      },
+      "ensemble_less_accurate_than_better_expert": {
+        "count": 355,
+        "percent": 47.270306258322236
+      },
+      "ensemble_ties_better_expert": {
+        "count": 200,
+        "percent": 26.63115845539281
+      },
+      "aligned_weight_percent_excluding_accuracy_ties": 95.07323568575234,
+      "common_scale_error_pearson_r": 0.6976405700040055,
+      "common_mae": 0.12069175067976534,
+      "common_mean_weight": 0.9555143713951111,
+      "rare_scale_error_pearson_r": 0.716400109412946,
+      "rare_mae": 4.15497127941223,
+      "rare_mean_weight": 0.0444856733083725,
+      "ensemble_mae": 0.2612328221016971
+    },
+    "rare": {
+      "sample_count": 15,
+      "common_expert_more_accurate": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "rare_expert_more_accurate": {
+        "count": 15,
+        "percent": 100.0
+      },
+      "expert_absolute_error_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "more_accurate_expert_receives_larger_weight": {
+        "count": 13,
+        "percent": 86.66666666666667
+      },
+      "final_weight_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "ensemble_more_accurate_than_both_experts": {
+        "count": 6,
+        "percent": 40.0
+      },
+      "ensemble_less_accurate_than_better_expert": {
+        "count": 9,
+        "percent": 60.0
+      },
+      "ensemble_ties_better_expert": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "aligned_weight_percent_excluding_accuracy_ties": 86.66666666666667,
+      "common_scale_error_pearson_r": -0.755359077053764,
+      "common_mae": 4.610372241338094,
+      "common_mean_weight": 0.13620060682296753,
+      "rare_scale_error_pearson_r": 0.4757749526982631,
+      "rare_mae": 1.157053804397583,
+      "rare_mean_weight": 0.8637993335723877,
+      "ensemble_mae": 1.4409283638000487
+    },
+    "elevated (subset of common)": {
+      "sample_count": 13,
+      "common_expert_more_accurate": {
+        "count": 10,
+        "percent": 76.92307692307692
+      },
+      "rare_expert_more_accurate": {
+        "count": 3,
+        "percent": 23.076923076923077
+      },
+      "expert_absolute_error_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "more_accurate_expert_receives_larger_weight": {
+        "count": 4,
+        "percent": 30.76923076923077
+      },
+      "final_weight_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "ensemble_more_accurate_than_both_experts": {
+        "count": 4,
+        "percent": 30.76923076923077
+      },
+      "ensemble_less_accurate_than_better_expert": {
+        "count": 9,
+        "percent": 69.23076923076923
+      },
+      "ensemble_ties_better_expert": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "aligned_weight_percent_excluding_accuracy_ties": 30.76923076923077,
+      "common_scale_error_pearson_r": -0.7691884553264062,
+      "common_mae": 1.5515962082606096,
+      "common_mean_weight": 0.549765944480896,
+      "rare_scale_error_pearson_r": 0.897696310566144,
+      "rare_mae": 2.6250423926573534,
+      "rare_mean_weight": 0.450234055519104,
+      "ensemble_mae": 2.2297720427696524
+    },
+    "common below zero (excluding elevated)": {
+      "sample_count": 738,
+      "common_expert_more_accurate": {
+        "count": 738,
+        "percent": 100.0
+      },
+      "rare_expert_more_accurate": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "expert_absolute_error_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "more_accurate_expert_receives_larger_weight": {
+        "count": 710,
+        "percent": 96.2059620596206
+      },
+      "final_weight_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "ensemble_more_accurate_than_both_experts": {
+        "count": 192,
+        "percent": 26.016260162601625
+      },
+      "ensemble_less_accurate_than_better_expert": {
+        "count": 346,
+        "percent": 46.883468834688344
+      },
+      "ensemble_ties_better_expert": {
+        "count": 200,
+        "percent": 27.100271002710027
+      },
+      "aligned_weight_percent_excluding_accuracy_ties": 96.2059620596206,
+      "common_scale_error_pearson_r": 0.8334161643765049,
+      "common_mae": 0.09548611660313801,
+      "common_mean_weight": 0.9626616835594177,
+      "rare_scale_error_pearson_r": 0.9837354294273385,
+      "rare_mae": 4.181921246252085,
+      "rare_mean_weight": 0.037338342517614365,
+      "ensemble_mae": 0.22655665696797977
+    }
+  },
+  "sep_e": {
+    "common (including elevated)": {
+      "sample_count": 6920,
+      "common_expert_more_accurate": {
+        "count": 6543,
+        "percent": 94.55202312138728
+      },
+      "rare_expert_more_accurate": {
+        "count": 377,
+        "percent": 5.4479768786127165
+      },
+      "expert_absolute_error_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "more_accurate_expert_receives_larger_weight": {
+        "count": 6614,
+        "percent": 95.57803468208093
+      },
+      "final_weight_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "ensemble_more_accurate_than_both_experts": {
+        "count": 1910,
+        "percent": 27.601156069364162
+      },
+      "ensemble_less_accurate_than_better_expert": {
+        "count": 1349,
+        "percent": 19.49421965317919
+      },
+      "ensemble_ties_better_expert": {
+        "count": 3661,
+        "percent": 52.90462427745665
+      },
+      "aligned_weight_percent_excluding_accuracy_ties": 95.57803468208093,
+      "common_scale_error_pearson_r": 0.7176468185236371,
+      "common_mae": 0.35367731778610584,
+      "common_mean_weight": 0.903967022895813,
+      "rare_scale_error_pearson_r": 0.8968957572536124,
+      "rare_mae": 4.086101348818727,
+      "rare_mean_weight": 0.09603308886289597,
+      "ensemble_mae": 0.33963703584525534
+    },
+    "rare": {
+      "sample_count": 1340,
+      "common_expert_more_accurate": {
+        "count": 25,
+        "percent": 1.8656716417910448
+      },
+      "rare_expert_more_accurate": {
+        "count": 1315,
+        "percent": 98.13432835820896
+      },
+      "expert_absolute_error_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "more_accurate_expert_receives_larger_weight": {
+        "count": 1319,
+        "percent": 98.43283582089552
+      },
+      "final_weight_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "ensemble_more_accurate_than_both_experts": {
+        "count": 39,
+        "percent": 2.91044776119403
+      },
+      "ensemble_less_accurate_than_better_expert": {
+        "count": 175,
+        "percent": 13.059701492537313
+      },
+      "ensemble_ties_better_expert": {
+        "count": 1126,
+        "percent": 84.02985074626865
+      },
+      "aligned_weight_percent_excluding_accuracy_ties": 98.43283582089552,
+      "common_scale_error_pearson_r": 0.2760527377054254,
+      "common_mae": 1.1839979463548802,
+      "common_mean_weight": 0.013645644299685955,
+      "rare_scale_error_pearson_r": -0.03602889097459838,
+      "rare_mae": 0.30741786867824955,
+      "rare_mean_weight": 0.9863543510437012,
+      "ensemble_mae": 0.30726326481619876
+    },
+    "elevated (subset of common)": {
+      "sample_count": 2035,
+      "common_expert_more_accurate": {
+        "count": 1658,
+        "percent": 81.47420147420148
+      },
+      "rare_expert_more_accurate": {
+        "count": 377,
+        "percent": 18.525798525798525
+      },
+      "expert_absolute_error_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "more_accurate_expert_receives_larger_weight": {
+        "count": 1729,
+        "percent": 84.96314496314497
+      },
+      "final_weight_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "ensemble_more_accurate_than_both_experts": {
+        "count": 1161,
+        "percent": 57.05159705159705
+      },
+      "ensemble_less_accurate_than_better_expert": {
+        "count": 802,
+        "percent": 39.41031941031941
+      },
+      "ensemble_ties_better_expert": {
+        "count": 72,
+        "percent": 3.538083538083538
+      },
+      "aligned_weight_percent_excluding_accuracy_ties": 84.96314496314497,
+      "common_scale_error_pearson_r": 0.15853698513805695,
+      "common_mae": 0.21684640439488084,
+      "common_mean_weight": 0.6828582882881165,
+      "rare_scale_error_pearson_r": 0.2636706844386662,
+      "rare_mae": 1.0146946068477865,
+      "rare_mean_weight": 0.3171417713165283,
+      "ensemble_mae": 0.17054174906203493
+    },
+    "common below zero (excluding elevated)": {
+      "sample_count": 4885,
+      "common_expert_more_accurate": {
+        "count": 4885,
+        "percent": 100.0
+      },
+      "rare_expert_more_accurate": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "expert_absolute_error_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "more_accurate_expert_receives_larger_weight": {
+        "count": 4885,
+        "percent": 100.0
+      },
+      "final_weight_tie": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "ensemble_more_accurate_than_both_experts": {
+        "count": 749,
+        "percent": 15.33265097236438
+      },
+      "ensemble_less_accurate_than_better_expert": {
+        "count": 547,
+        "percent": 11.19754350051177
+      },
+      "ensemble_ties_better_expert": {
+        "count": 3589,
+        "percent": 73.46980552712385
+      },
+      "aligned_weight_percent_excluding_accuracy_ties": 100.0,
+      "common_scale_error_pearson_r": 0.738182588783013,
+      "common_mae": 0.4106785273564524,
+      "common_mean_weight": 0.9960766434669495,
+      "rare_scale_error_pearson_r": 0.9383285626868327,
+      "rare_mae": 5.365592181963223,
+      "rare_mean_weight": 0.003923340700566769,
+      "ensemble_mae": 0.41007898233529705
+    }
+  }
+}

@@ -78,35 +78,79 @@ class ValidationFold:
     rarity: np.ndarray | None = None  # Aligned with training_indices.
 
 
-def fit_for_validation(model, features, targets, weights, validation_data, settings):
+class EnsembleValidationMSE(keras.callbacks.Callback):
+    """Observe the candidate mean with frozen, fold-local previous predictions."""
+
+    def __init__(self, validation_data, previous_predictions, batch_size):
+        super().__init__()
+        self.features, targets = validation_data
+        self.targets = np.asarray(targets, dtype="float64").reshape(-1)
+        self.previous = np.asarray(previous_predictions).copy()
+        self.batch_size = batch_size
+        if self.previous.ndim != 2 or self.previous.shape[0] != len(self.targets):
+            raise ValueError("Previous predictions must align with the validation rows.")
+        if not len(self.targets) or not np.isfinite(self.previous).all():
+            raise ValueError("Ensemble validation requires nonempty, finite predictions.")
+
+    def on_epoch_end(self, epoch, logs=None):
+        if logs is None:
+            raise ValueError("Ensemble validation requires epoch logs.")
+        if self.previous.shape[1] == 0:
+            # Expert 1 is the whole ensemble: preserve its exact original monitor.
+            score = float(logs["val_loss"])
+        else:
+            current = predict_in_batches(self.model, self.features, self.batch_size)
+            mean = prefix_prediction(np.column_stack((self.previous, current)), residual=False)
+            score = float(np.mean(np.square(self.targets - mean.ravel())))
+        if not np.isfinite(score):
+            raise ValueError("Nonfinite ensemble validation MSE.")
+        logs["val_ensemble_mse"] = score
+
+
+def fit_for_validation(model, features, targets, weights, validation_data, settings,
+                       *, previous_validation_predictions=None, selection=None):
+    monitor, description, callbacks = "val_loss", "validation loss", []
+    if previous_validation_predictions is not None:
+        monitor, description = "val_ensemble_mse", "ensemble validation MSE"
+        callbacks.append(EnsembleValidationMSE(
+            validation_data, previous_validation_predictions, settings.prediction_batch_size))
     stopping = keras.callbacks.EarlyStopping(
-        monitor="val_loss", patience=settings.early_stopping_patience,
+        monitor=monitor, patience=settings.early_stopping_patience,
         mode="min", restore_best_weights=True,
     )
     history = model.fit(
         features, targets, sample_weight=weights, validation_data=validation_data,
         epochs=settings.maximum_epochs, batch_size=settings.training_batch_size,
-        callbacks=[stopping], shuffle=False, verbose=0,
+        callbacks=[*callbacks, stopping], shuffle=False, verbose=0,
     )
-    losses = np.asarray(history.history["val_loss"])
+    losses = np.asarray(history.history[monitor])
     if not np.isfinite(losses).all():
-        raise ValueError(f"Nonfinite validation loss while fitting {model.name}.")
+        raise ValueError(f"Nonfinite {description} while fitting {model.name}.")
 
     best_epoch = int(np.argmin(losses) + 1)
+    if selection is not None:
+        selection.update(
+            monitor=monitor, best_epoch=best_epoch, epochs_run=len(losses),
+            best_score=float(losses[best_epoch - 1]),
+            val_loss=[float(value) for value in history.history["val_loss"]],
+        )
+        if monitor == "val_ensemble_mse":
+            selection["val_ensemble_mse"] = losses.tolist()
     if stopping.stopped_epoch > 0:
         print(f"{model.name}: training stopped at epoch {stopping.stopped_epoch + 1}: "
-              f"validation loss did not improve for {settings.early_stopping_patience} epochs. "
-              f"Best validation loss {losses[best_epoch - 1]:.6f} at epoch {best_epoch}; "
+              f"{description} did not improve for {settings.early_stopping_patience} epochs. "
+              f"Best {description} {losses[best_epoch - 1]:.6f} at epoch {best_epoch}; "
               "restored best weights.")
     else:
         print(f"{model.name}: training stopped after reaching the epoch limit "
-              f"({settings.maximum_epochs}); best validation loss "
+              f"({settings.maximum_epochs}); best {description} "
               f"{losses[best_epoch - 1]:.6f} at epoch {best_epoch}.")
     return best_epoch
 
 
 def fit_expert_candidate(features, targets, folds, seed, settings, expert_number):
     fold_epochs = []
+    fold_selection = []
     candidate_predictions = []
     validation_predictions = np.empty(len(features), dtype="float64")
     for fold_number, fold in enumerate(folds, start=1):
@@ -118,16 +162,25 @@ def fit_expert_candidate(features, targets, folds, seed, settings, expert_number
         keras.utils.set_random_seed(seed + expert_number * (len(folds) + 1) + fold_number)
         expert = build_expert(expert_number, features.shape[1], settings)
         print(f"Expert {expert_number}: epoch-selection fold {fold_number}/{len(folds)}")
+        fit_options = {}
+        if settings.expert_epoch_selection == "ensemble_mean":
+            selection = {"fold": fold_number}
+            fold_selection.append(selection)
+            fit_options = {
+                "previous_validation_predictions": fold.predictions[validation],
+                "selection": selection,
+            }
         epoch_count = fit_for_validation(
             expert, features[training], labels[training], weights,
-            (features[validation], labels[validation]), settings,
+            (features[validation], labels[validation]), settings, **fit_options,
         )
         fold_epochs.append(epoch_count)
         predictions = predict_in_batches(expert, features, settings.prediction_batch_size)
         candidate = np.column_stack((fold.predictions, predictions))
         candidate_predictions.append(candidate)
         validation_predictions[validation] = prefix_prediction(candidate[validation], settings.residual).ravel()
-    return CandidateFit(int(np.round(np.mean(fold_epochs))), candidate_predictions, validation_predictions)
+    return CandidateFit(int(np.round(np.mean(fold_epochs))), candidate_predictions,
+                        validation_predictions, fold_selection)
 
 
 def select_experts(features, targets, folds, seed, settings):
@@ -145,6 +198,9 @@ def select_experts(features, targets, folds, seed, settings):
             )
         else:
             candidate = fit_candidate(expert_number)
+        if candidate.fold_selection:
+            step["fold_selection"] = candidate.fold_selection
+            step["refit_epochs"] = candidate.epochs
         validation_predictions = candidate.validation_predictions
         metrics = regression_metrics(targets, validation_predictions)
         score_name = "aore" if settings.rarity_weighted else "overall_mse"

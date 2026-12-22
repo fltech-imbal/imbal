@@ -1,0 +1,106 @@
+{
+  "original_source_files_unchanged": true,
+  "existing_prediction_outputs_unchanged": true,
+  "datasets": {
+    "sep_c": {
+      "run_name": "sep_c_regression_gate_density_uncertainty",
+      "seed": 42,
+      "model_file": "development-tests/12-2026/12-9-2026-Dan/saved_models/sep_c_regression_gate_density_uncertainty/ensemble.keras",
+      "model_sha256": "e427c5e20b611b834630541eea645f9831bd2196015a965d24e88df83e9e6850",
+      "test_sample_count": 766,
+      "density_used_by_model": true,
+      "neural_network_retrained": false,
+      "density_query": "each expert's own prediction",
+      "uncertainty": "Laplace scale b=exp(bounded log_scale)",
+      "experts": {
+        "common": {
+          "reference_count": 1501,
+          "bandwidth": 0.08687946491871085,
+          "maximum_density": 3.974450649213525,
+          "density_source": "saved ensemble density layer",
+          "plot_stem": "sep_c_regression_gate_density_uncertainty_seed_42_test_common_expert_density_vs_uncertainty",
+          "density_min": 1.0000000116860974e-07,
+          "density_max": 1.0,
+          "density_floor_count": 8,
+          "density_ceiling_count": 2,
+          "uncertainty_min": 0.0011948023457080126,
+          "uncertainty_max": 0.8368080854415894,
+          "pearson_r": -0.8045268026128172,
+          "spearman_rho": -0.3170981216519571,
+          "numpy_density_check_count": 18,
+          "numpy_density_check_max_absolute_difference": 1.3841030777062002e-07,
+          "prediction_max_difference_vs_existing_diagnostics": 2.220446049250313e-16
+        },
+        "rare": {
+          "reference_count": 30,
+          "bandwidth": 0.885928625677304,
+          "maximum_density": 0.2512358575355936,
+          "density_source": "saved ensemble density layer",
+          "plot_stem": "sep_c_regression_gate_density_uncertainty_seed_42_test_rare_expert_density_vs_uncertainty",
+          "density_min": 0.3657129108905792,
+          "density_max": 1.0,
+          "density_floor_count": 0,
+          "density_ceiling_count": 13,
+          "uncertainty_min": 1.5017114877700806,
+          "uncertainty_max": 3.170238733291626,
+          "pearson_r": 0.6080867482269702,
+          "spearman_rho": 0.936153571556296,
+          "numpy_density_check_count": 18,
+          "numpy_density_check_max_absolute_difference": 1.367419039111084e-07,
+          "prediction_max_difference_vs_existing_diagnostics": 8.881784197001252e-16
+        }
+      },
+      "csv_file": "sep_c_regression_gate_density_uncertainty_seed_42_test_density_vs_uncertainty.csv"
+    },
+    "sep_e": {
+      "run_name": "sep_e_regression_gate_uncertainty",
+      "seed": 42,
+      "model_file": "development-tests/12-2026/12-10-2026-Dan/saved_models/sep_e_regression_gate_uncertainty/ensemble.keras",
+      "model_sha256": "9c4c0a0905cb444ad37cd022844c5115e9f5121038fefd00741a238f5aeba663",
+      "test_sample_count": 8260,
+      "density_used_by_model": false,
+      "neural_network_retrained": false,
+      "density_query": "each expert's own prediction",
+      "uncertainty": "Laplace scale b=exp(bounded log_scale)",
+      "experts": {
+        "common": {
+          "reference_count": 36791,
+          "bandwidth": 0.39674565225216113,
+          "maximum_density": 0.21107598038022674,
+          "density_source": "post-hoc training-region KDE; not used by the saved ensemble",
+          "plot_stem": "sep_e_regression_gate_uncertainty_seed_42_test_common_expert_diagnostic_density_vs_uncertainty",
+          "density_min": 0.0030983188189566135,
+          "density_max": 0.9999999403953552,
+          "density_floor_count": 0,
+          "density_ceiling_count": 0,
+          "uncertainty_min": 0.10134813189506531,
+          "uncertainty_max": 1.030687928199768,
+          "pearson_r": -0.505884736141885,
+          "spearman_rho": -0.8458660622848744,
+          "numpy_density_check_count": 18,
+          "numpy_density_check_max_absolute_difference": 1.675768325215543e-07,
+          "prediction_max_difference_vs_existing_diagnostics": 1.7763568394002505e-15
+        },
+        "rare": {
+          "reference_count": 2876,
+          "bandwidth": 0.15815640534343323,
+          "maximum_density": 0.5557867297864066,
+          "density_source": "post-hoc training-region KDE; not used by the saved ensemble",
+          "plot_stem": "sep_e_regression_gate_uncertainty_seed_42_test_rare_expert_diagnostic_density_vs_uncertainty",
+          "density_min": 1.0000000116860974e-07,
+          "density_max": 0.9999960064888,
+          "density_floor_count": 97,
+          "density_ceiling_count": 0,
+          "uncertainty_min": 0.18430130183696747,
+          "uncertainty_max": 0.31429553031921387,
+          "pearson_r": 0.34919662855669853,
+          "spearman_rho": 0.7907328576689187,
+          "numpy_density_check_count": 18,
+          "numpy_density_check_max_absolute_difference": 8.897597247869982e-08,
+          "prediction_max_difference_vs_existing_diagnostics": 8.881784197001252e-16
+        }
+      },
+      "csv_file": "sep_e_regression_gate_uncertainty_seed_42_test_density_vs_uncertainty.csv"
+    }
+  }
+}

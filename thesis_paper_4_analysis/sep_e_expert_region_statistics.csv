@@ -1,0 +1,57 @@
+group,sample_count,quantity,mean,std_population
+common (including elevated),6920,common_expert_prediction,-1.4693430306637563,2.4594108684400964
+common (including elevated),6920,common_expert_absolute_error,0.35367731778610584,0.50388629206874891
+common (including elevated),6920,common_expert_laplace_scale,0.18173314244997812,0.1350127268528023
+common (including elevated),6920,common_expert_uncertainty_trust,6.887335899015727,2.1674688862244817
+common (including elevated),6920,common_expert_density_trust,,
+common (including elevated),6920,common_expert_normalized_weight,0.90396691333753942,0.2409482169928289
+common (including elevated),6920,rare_expert_prediction,2.4545927915011525,0.84332498933637956
+common (including elevated),6920,rare_expert_absolute_error,4.086101348818727,3.6016249995678078
+common (including elevated),6920,rare_expert_laplace_scale,0.21762042381515392,0.021020952956620476
+common (including elevated),6920,rare_expert_uncertainty_trust,4.6319472940326429,0.38342572486517507
+common (including elevated),6920,rare_expert_density_trust,,
+common (including elevated),6920,rare_expert_normalized_weight,0.096033086909334833,0.24094821726274812
+common (including elevated),6920,raw_common_gate_output,0.927202228475284,0.23358900672709945
+common (including elevated),6920,raw_rare_gate_output,0.12166743726249303,0.27917010901278211
+rare,1340,common_expert_prediction,2.5015844925126034,0.36955362632215671
+rare,1340,common_expert_absolute_error,1.1839979463548802,0.55152245055247362
+rare,1340,common_expert_laplace_scale,0.19583316613266716,0.020452914778554734
+rare,1340,common_expert_uncertainty_trust,5.1462313945613687,0.39680682270053519
+rare,1340,common_expert_density_trust,,
+rare,1340,common_expert_normalized_weight,0.013645643388289835,0.087857252597469335
+rare,1340,rare_expert_prediction,3.4166514160028143,0.84700035482343106
+rare,1340,rare_expert_absolute_error,0.30741786867824955,0.22197411920705243
+rare,1340,rare_expert_laplace_scale,0.24089028106918975,0.021465503771451993
+rare,1340,rare_expert_uncertainty_trust,4.1847065523489198,0.37629345682289567
+rare,1340,rare_expert_density_trust,,
+rare,1340,rare_expert_normalized_weight,0.98635435749901768,0.087857251740106945
+rare,1340,raw_common_gate_output,0.016453873125621344,0.10764603652979537
+rare,1340,raw_rare_gate_output,0.89973623043638729,0.1744685714064319
+elevated (subset of common),2035,common_expert_prediction,0.86731273288076571,0.6996137817497966
+elevated (subset of common),2035,common_expert_absolute_error,0.21684640439488084,0.20944620616886769
+elevated (subset of common),2035,common_expert_laplace_scale,0.15940210679019698,0.042863684897432253
+elevated (subset of common),2035,common_expert_uncertainty_trust,6.5487567093214176,1.1587610726336535
+elevated (subset of common),2035,common_expert_density_trust,,
+elevated (subset of common),2035,common_expert_normalized_weight,0.68285825959783486,0.35618903597678664
+elevated (subset of common),2035,rare_expert_prediction,2.0316293173984463,0.36252823909003851
+elevated (subset of common),2035,rare_expert_absolute_error,1.0146946068477865,0.69088486037895025
+elevated (subset of common),2035,rare_expert_laplace_scale,0.20738557869298452,0.0085131354869645032
+elevated (subset of common),2035,rare_expert_uncertainty_trust,4.8290546254385305,0.17531907439101907
+elevated (subset of common),2035,rare_expert_density_trust,,
+elevated (subset of common),2035,rare_expert_normalized_weight,0.317141740804326,0.35618903656968048
+elevated (subset of common),2035,raw_common_gate_output,0.7550542234394253,0.37774862164936585
+elevated (subset of common),2035,raw_rare_gate_output,0.39804346033270738,0.3920306339302041
+common below zero (excluding elevated),4885,common_expert_prediction,-2.442750293470942,2.2677167467360428
+common below zero (excluding elevated),4885,common_expert_absolute_error,0.41067852735645238,0.57475981871922233
+common below zero (excluding elevated),4885,common_expert_laplace_scale,0.19103583591316228,0.15736073683292626
+common below zero (excluding elevated),4885,common_expert_uncertainty_trust,7.0283816822353629,2.4551952413834393
+common below zero (excluding elevated),4885,common_expert_density_trust,,
+common below zero (excluding elevated),4885,common_expert_normalized_weight,0.99607665957301517,0.023209939321223401
+common below zero (excluding elevated),4885,rare_expert_prediction,2.6307914956565277,0.92040586190607121
+common below zero (excluding elevated),4885,rare_expert_absolute_error,5.3655921819632226,3.5510132839073449
+common below zero (excluding elevated),4885,rare_expert_laplace_scale,0.22188406963370352,0.023107403627260742
+common below zero (excluding elevated),4885,rare_expert_uncertainty_trust,4.5498360515738945,0.41536461462502722
+common below zero (excluding elevated),4885,rare_expert_density_trust,,
+common below zero (excluding elevated),4885,rare_expert_normalized_weight,0.0039233406091696175,0.023209938627254401
+common below zero (excluding elevated),4885,raw_common_gate_output,0.9989158805219519,0.019031964168567679
+common below zero (excluding elevated),4885,raw_rare_gate_output,0.0065343345095992249,0.036102477712601812

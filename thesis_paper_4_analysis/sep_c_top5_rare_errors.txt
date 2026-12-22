@@ -1,0 +1,69 @@
+SEP-C five largest rare-sample ensemble errors
+Index is the zero-based row in the original complete test CSV (not the rare subset).
+CSV physical line = index + 2, accounting for the header. Values are in logarithmic target units.
+The three aligned tables below form one diagnostic table keyed by that index.
+
+ test_sample_index  actual_target  common_expert_prediction  rare_expert_prediction  final_ensemble_prediction  signed_prediction_error  absolute_prediction_error
+               751       2.630305                 -1.448353                2.659827                  -1.448353                -4.078658                   4.078658
+               765       8.685957                 -0.548732                5.020412                   5.020382                -3.665575                   3.665575
+               764       6.930690                 -0.894801                4.959997                   4.958561                -1.972129                   1.972129
+               752       2.691785                  1.121894                3.951500                   1.122685                -1.569100                   1.569100
+               753       2.784085                 -0.644723                4.258806                   4.125694                 1.341609                   1.341609
+
+ test_sample_index  raw_common_gate_output  raw_rare_gate_output  common_expert_density_trust  rare_expert_density_trust  common_expert_normalized_weight  rare_expert_normalized_weight
+               751                0.933780           9.40074e-07                     0.993397                   0.792388                         1.000000                    1.60752e-08
+               765                0.000439              0.809084                     0.000256                   0.633669                      5.43005e-06                       0.999995
+               764                0.000600              0.844379                     0.005401                   0.655189                         0.000245                       0.999755
+               752                0.910687           3.78482e-06                     0.004502                   0.958508                         0.999720                       0.000280
+               753                0.041559              0.018685                     0.000988                   0.886862                         0.027146                       0.972854
+
+ test_sample_index  common_expert_laplace_scale  rare_expert_laplace_scale  common_expert_uncertainty_trust  rare_expert_uncertainty_trust  common_expert_absolute_error  rare_expert_absolute_error
+               751                     0.035091                   1.752958                        28.497343                       0.570464                      4.078658                    0.029523
+               765                     0.110749                   2.744489                         9.029439                       0.364367                      9.234690                    3.665545
+               764                     0.064808                   2.713181                        15.430238                       0.368571                      7.825491                    1.970693
+               752                     0.708433                   2.240282                         1.411566                       0.446372                      1.569892                    1.259715
+               753                     0.210828                   2.374913                         4.743198                       0.421068                      3.428808                    1.474721
+
+Numerical interpretation
+No absolute threshold for an 'accurate' expert was specified; accuracy below is relative to the other expert.
+Component preferences describe observed multipliers, not proven training causes. Gate outputs are independent sigmoid outputs, not normalized weights.
+
+Sample 751: actual=2.630305, common=-1.448353 (AE=4.078658), rare=2.659827 (AE=0.029523).
+The rare expert is closer; its final weight is 1.6075218e-08. Ensemble AE=4.078658; excess over the better expert=4.049135.
+The predictions bracket the target. A hindsight common weight of 0.007186 would interpolate the actual target (observed 1.000000); this is a diagnostic, not an available inference rule.
+Gate: common=0.9337796, rare=9.4007436e-07; favors common (less accurate expert).
+Uncertainty trust: common=28.497343, rare=0.57046437; favors common (less accurate expert).
+Density trust: common=0.99339682, rare=0.79238755; favors common (less accurate expert).
+The less accurate expert receives most final weight; the better expert is underweighted relative to choosing it alone. Adverse component preferences: gate, uncertainty trust, density trust.
+
+Sample 765: actual=8.685957, common=-0.548732 (AE=9.234690), rare=5.020412 (AE=3.665545).
+The rare expert is closer; its final weight is 0.99999458. Ensemble AE=3.665575; excess over the better expert=0.000030.
+Both experts underpredict. Any nonnegative normalized mixture of these two predictions has AE >= 3.665545; reweighting alone cannot remove that error.
+Gate: common=0.00043910128, rare=0.80908376; favors rare (more accurate expert).
+Uncertainty trust: common=9.029439, rare=0.36436659; favors common (less accurate expert).
+Density trust: common=0.00025584403, rare=0.63366884; favors rare (more accurate expert).
+The better expert receives most final weight despite the opposing preference of uncertainty trust.
+
+Sample 764: actual=6.930690, common=-0.894801 (AE=7.825491), rare=4.959997 (AE=1.970693).
+The rare expert is closer; its final weight is 0.99975479. Ensemble AE=1.972129; excess over the better expert=0.001436.
+Both experts underpredict. Any nonnegative normalized mixture of these two predictions has AE >= 1.970693; reweighting alone cannot remove that error.
+Gate: common=0.00060002552, rare=0.84437865; favors rare (more accurate expert).
+Uncertainty trust: common=15.430238, rare=0.36857113; favors common (less accurate expert).
+Density trust: common=0.0054012723, rare=0.65518874; favors rare (more accurate expert).
+The better expert receives most final weight despite the opposing preference of uncertainty trust.
+
+Sample 752: actual=2.691785, common=1.121894 (AE=1.569892), rare=3.951500 (AE=1.259715).
+The rare expert is closer; its final weight is 0.00027974322. Ensemble AE=1.569100; excess over the better expert=0.309385.
+The predictions bracket the target. A hindsight common weight of 0.445191 would interpolate the actual target (observed 0.999720); this is a diagnostic, not an available inference rule.
+Gate: common=0.91068715, rare=3.784816e-06; favors common (less accurate expert).
+Uncertainty trust: common=1.411566, rare=0.44637248; favors common (less accurate expert).
+Density trust: common=0.0045018033, rare=0.95850825; favors rare (more accurate expert).
+The less accurate expert receives most final weight; the better expert is underweighted relative to choosing it alone. Adverse component preferences: gate, uncertainty trust.
+
+Sample 753: actual=2.784085, common=-0.644723 (AE=3.428808), rare=4.258806 (AE=1.474721).
+The rare expert is closer; its final weight is 0.97285372. Ensemble AE=1.341609; excess over the better expert=-0.133112.
+The predictions bracket the target. A hindsight common weight of 0.300747 would interpolate the actual target (observed 0.027146); this is a diagnostic, not an available inference rule.
+Gate: common=0.04155926, rare=0.018684531; favors common (less accurate expert).
+Uncertainty trust: common=4.7431984, rare=0.42106801; favors common (less accurate expert).
+Density trust: common=0.00098767516, rare=0.88686174; favors rare (more accurate expert).
+The better expert receives most final weight despite the opposing preference of gate, uncertainty trust.
